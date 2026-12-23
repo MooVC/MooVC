@@ -61,6 +61,15 @@ namespace MooVC.Composition {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the configuration for the requested type..
+        /// </summary>
+        internal static string CreateConfigurationRequired {
+            get {
+                return ResourceManager.GetString("CreateConfigurationRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to No suitable instances of type `{0}` was found..
         /// </summary>
         internal static string CreateNoSuitableInstanceFound {

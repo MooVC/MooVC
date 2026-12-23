@@ -1,12 +1,15 @@
 namespace MooVC.Modelling
 {
+    using System;
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.IO;
     using System.Text;
     using System.Threading;
     using System.Threading.Tasks;
+    using Light.GuardClauses;
     using Microsoft.Extensions.Options;
+    using static MooVC.Modelling.FileSystemWriter_Resources;
 
     /// <summary>
     /// Writes modelling files to the local file system.
@@ -25,15 +28,28 @@ namespace MooVC.Modelling
         /// <param name="options">The configured writer options.</param>
         public FileSystemWriter(IFileSystem fileSystem, IOptionsSnapshot<FileSystemWriter.Options> options)
         {
-            _fileSystem = fileSystem;
-            _options = options;
+            _fileSystem = fileSystem.MustNotBeNull(message: WriteFileSystemRequired);
+            _options = options.MustNotBeNull(message: WriteOptionsRequired);
         }
 
         /// <summary>
-        /// Writes the provided files to the target stream location.
+        /// Writes each file as UTF-8 text in the file system.
         /// </summary>
+        /// <param name="files">The asynchronous sequence of files to write.</param>
+        /// <param name="stream">
+        /// A stream used to determine the output root. The writer uses the directory of a <see cref="FileStream"/>
+        /// when available and the current directory otherwise. The stream itself receives no data.
+        /// </param>
+        /// <param name="cancellationToken">A token that can cancel file enumeration and writing.</param>
+        /// <returns>A task that completes when all files have been written.</returns>
+        /// <exception cref="OperationCanceledException">Cancellation was requested before or during writing.</exception>
         public async Task Write(IAsyncEnumerable<File> files, Stream stream, CancellationToken cancellationToken)
         {
+            _ = files.MustNotBeNull(message: WriteFilesRequired);
+            _ = stream.MustNotBeNull(message: WriteStreamRequired);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
             string rootPath = ResolveRootPath(stream);
             IAsyncEnumerator<File> enumerator = files.GetAsyncEnumerator(cancellationToken);
 
@@ -41,7 +57,11 @@ namespace MooVC.Modelling
             {
                 while (await enumerator.MoveNextAsync().ConfigureAwait(false))
                 {
-                    await Write(enumerator.Current, rootPath, cancellationToken)
+                    cancellationToken.ThrowIfCancellationRequested();
+
+                    File file = enumerator.Current ?? throw new ArgumentNullException(nameof(files), WriteFileRequired);
+
+                    await Write(file, rootPath, cancellationToken)
                         .ConfigureAwait(false);
                 }
             }
@@ -84,8 +104,11 @@ namespace MooVC.Modelling
 
             using (Stream stream = _fileSystem.CreateFileStream(filePath, _options.Value.BufferSize))
             {
-                await stream.WriteAsync(contentBytes, 0, contentBytes.Length, cancellationToken)
-                    .ConfigureAwait(false);
+#if NETSTANDARD2_0
+                await stream.WriteAsync(contentBytes, 0, contentBytes.Length, cancellationToken).ConfigureAwait(false);
+#else
+                await stream.WriteAsync(contentBytes, cancellationToken).ConfigureAwait(false);
+#endif
             }
         }
 

@@ -61,6 +61,24 @@ namespace MooVC.Syntax.CSharp {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the operator body..
+        /// </summary>
+        internal static string OperatorBodyRequired {
+            get {
+                return ResourceManager.GetString("OperatorBodyRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Specify the operator to declare..
+        /// </summary>
+        internal static string OperatorTypeRequired {
+            get {
+                return ResourceManager.GetString("OperatorTypeRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The `{0}` formatting options must be provided..
         /// </summary>
         internal static string ToSnippetOptionsRequired {
@@ -84,6 +102,15 @@ namespace MooVC.Syntax.CSharp {
         internal static string ValidateBodyRequired {
             get {
                 return ResourceManager.GetString("ValidateBodyRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
             }
         }
     }

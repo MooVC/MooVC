@@ -2,6 +2,7 @@ namespace MooVC.Syntax.CSharp.Chaining.ParenthesesTests;
 
 using System.Collections.Immutable;
 using MooVC.Syntax.CSharp.Chaining;
+using static MooVC.Syntax.CSharp.Chaining.Parentheses_Resources;
 
 public sealed class WhenChainIsCalled
 {
@@ -129,6 +130,20 @@ public sealed class WhenChainIsCalled
         // Assert
         _ = await Assert.That(result.Length).IsEqualTo(expected.Length);
         _ = await Assert.That(result).IsEquivalentTo(expected);
+    }
+
+    [Test]
+    public async Task GivenNullOptionsWhenLineIsEmptyThenThrows()
+    {
+        // Arrange
+        Snippet.Options.IChain subject = Parentheses.Instance;
+        Snippet.Options? options = default;
+
+        // Act
+        Action act = () => _ = subject.Chain(string.Empty, options!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), ChainFormattingRequired);
     }
 
     [Test]

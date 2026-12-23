@@ -1,5 +1,6 @@
 ﻿namespace MooVC.Syntax.CSharp.ResultTests;
 
+using static MooVC.Syntax.CSharp.Result_Resources;
 using Type = System.Type;
 
 public sealed class WhenAsIsCalled
@@ -48,9 +49,12 @@ public sealed class WhenAsIsCalled
         Type? wrapper = default;
 
         // Act
-        Action action = () => _ = subject.As(wrapper!);
+        Action act = () => _ = subject.As(wrapper!);
 
         // Assert
-        _ = await Assert.That(action).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(wrapper),
+            AsWrapperRequired.Format(typeof(Type), typeof(Result)));
     }
 }

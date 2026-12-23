@@ -7,8 +7,8 @@ namespace MooVC.Syntax
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
@@ -74,7 +74,7 @@ namespace MooVC.Syntax
         /// <returns>The qualifier.</returns>
         public static implicit operator Qualifier(Type type)
         {
-            Guard.Against.Conversion<Type, Qualifier>(type);
+            _ = type.MustNotBeNullForConversionTo(typeof(Qualifier));
 
             return type.Namespace;
         }
@@ -86,7 +86,7 @@ namespace MooVC.Syntax
         /// <returns>The qualifier.</returns>
         public static implicit operator Qualifier(string value)
         {
-            Guard.Against.Conversion<string, Qualifier>(value);
+            _ = value.MustNotBeNullForConversionTo(typeof(Qualifier));
 
             return value
                 .Split(new[] { Separator }, StringSplitOptions.RemoveEmptyEntries)
@@ -101,7 +101,7 @@ namespace MooVC.Syntax
         /// <returns>The qualifier.</returns>
         public static implicit operator Qualifier(Name[] values)
         {
-            Guard.Against.Conversion<Name[], Qualifier>(values);
+            _ = values.MustNotBeNullForConversionTo(typeof(Qualifier));
 
             if (values.Length == 0)
             {
@@ -118,7 +118,7 @@ namespace MooVC.Syntax
         /// <returns>The segment.</returns>
         public static implicit operator Name[](Qualifier qualifier)
         {
-            Guard.Against.Conversion<Qualifier, Name[]>(qualifier);
+            _ = qualifier.MustNotBeNullForConversionTo(typeof(Name[]));
 
             return qualifier._value.ToArray();
         }
@@ -130,7 +130,7 @@ namespace MooVC.Syntax
         /// <returns>The string.</returns>
         public static implicit operator string(Qualifier qualifier)
         {
-            Guard.Against.Conversion<Qualifier, string>(qualifier);
+            _ = qualifier.MustNotBeNullForConversionTo(typeof(string));
 
             return qualifier.ToString();
         }
@@ -142,7 +142,7 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public static implicit operator Snippet(Qualifier qualifier)
         {
-            Guard.Against.Conversion<Qualifier, Snippet>(qualifier);
+            _ = qualifier.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(qualifier);
         }
@@ -208,8 +208,7 @@ namespace MooVC.Syntax
         /// <returns>A new qualifier that includes the specified segment appended to the end of the current sequence.</returns>
         public Qualifier Append(Name segment)
         {
-            _ = Guard.Against.Null(segment, message: AppendSegmentRequired.Format(typeof(Name)));
-            _ = Guard.Against.InvalidInput(segment, nameof(segment), _ => !segment.IsUnnamed, message: AppendSegmentRequired.Format(typeof(Name)));
+            ValidateSegment(segment, AppendSegmentRequired.Format(typeof(Name)));
 
             return _value
                 .Append(segment)
@@ -266,8 +265,7 @@ namespace MooVC.Syntax
         /// <returns>A new qualifier that includes the specified segment prepended to the end of the current sequence.</returns>
         public Qualifier Prepend(Name segment)
         {
-            _ = Guard.Against.Null(segment, message: PrependSegmentRequired.Format(typeof(Name)));
-            _ = Guard.Against.InvalidInput(segment, nameof(segment), _ => !segment.IsUnnamed, message: PrependSegmentRequired.Format(typeof(Name)));
+            ValidateSegment(segment, PrependSegmentRequired.Format(typeof(Name)));
 
             return _value
                 .Prepend(segment)
@@ -284,7 +282,7 @@ namespace MooVC.Syntax
         /// </returns>
         public bool StartsWith(Qualifier other)
         {
-            _ = Guard.Against.Null(other, message: StartsWithOtherRequired.Format(typeof(Qualifier)));
+            _ = other.MustNotBeNull(message: StartsWithOtherRequired.Format(typeof(Qualifier)));
 
             if (other._value.Length > _value.Length)
             {
@@ -328,7 +326,7 @@ namespace MooVC.Syntax
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Snippet.Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Qualifier)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Qualifier)));
 
             if (IsUnqualified)
             {
@@ -345,6 +343,8 @@ namespace MooVC.Syntax
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUnqualified)
             {
                 return Enumerable.Empty<ValidationResult>();
@@ -398,6 +398,16 @@ namespace MooVC.Syntax
             }
 
             return results;
+        }
+
+        private static void ValidateSegment(Name segment, string message)
+        {
+            _ = segment.MustNotBeNull(message: message);
+
+            if (segment.IsUnnamed)
+            {
+                throw new ArgumentException(message, nameof(segment));
+            }
         }
 
         private int CompareUnqualified(Qualifier other)

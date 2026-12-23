@@ -5,10 +5,10 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using MooVC.Syntax.Validation;
     using Valuify;
-    using static MooVC.Syntax.CSharp.Base_Resources;
+    using static MooVC.Syntax.CSharp.Token_Resources;
     using CType = System.Type;
 
     /// <summary>
@@ -39,17 +39,20 @@ namespace MooVC.Syntax.CSharp
         /// <summary>
         /// Gets a value indicating whether this instance is <see cref="Unspecified" />.
         /// </summary>
+        /// <value><see langword="true" /> when the token has neither a name nor a symbol.</value>
         [Ignore]
         public bool IsUnspecified => this == Unspecified;
 
         /// <summary>
         /// Gets the token name.
         /// </summary>
+        /// <value>The generic parameter name, or <see cref="Name.Unnamed" /> if no name is supplied.</value>
         public Name Name { get; private set; } = Name.Unnamed;
 
         /// <summary>
         /// Gets the token symbol.
         /// </summary>
+        /// <value>The referenced type, or <see cref="Symbol.Undefined" /> if no symbol is supplied.</value>
         public Symbol Symbol { get; private set; } = Symbol.Undefined;
 
         /// <summary>
@@ -59,7 +62,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Token token)
         {
-            Guard.Against.Conversion<Token, string>(token);
+            _ = token.MustNotBeNullForConversionTo(typeof(string));
 
             return token.ToString();
         }
@@ -71,7 +74,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Token token)
         {
-            Guard.Against.Conversion<Token, Snippet>(token);
+            _ = token.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return token.ToSnippet(Type.Options.Default);
         }
@@ -113,7 +116,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Token" /> value.</returns>
         public static implicit operator Token(CType type)
         {
-            Guard.Against.Conversion<CType, Token>(type);
+            _ = type.MustNotBeNullForConversionTo(typeof(Token));
 
             return (Symbol)type;
         }
@@ -134,7 +137,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Qualification.Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Token)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Token)));
 
             if (IsUnspecified)
             {
@@ -162,6 +165,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results for this instance.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUnspecified)
             {
                 return Enumerable.Empty<ValidationResult>();

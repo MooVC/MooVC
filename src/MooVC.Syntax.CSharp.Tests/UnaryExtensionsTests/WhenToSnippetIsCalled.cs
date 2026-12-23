@@ -4,6 +4,7 @@ using System;
 using System.Collections.Immutable;
 using MooVC.Syntax.CSharp;
 using MooVC.Syntax.CSharp.UnaryTests;
+using static MooVC.Syntax.CSharp.Unary_Resources;
 using Type = MooVC.Syntax.CSharp.Type;
 
 public sealed class WhenToSnippetIsCalled
@@ -52,11 +53,13 @@ public sealed class WhenToSnippetIsCalled
         OperatorsTestsData.TestType? type = default;
 
         // Act
-        Func<Snippet> act = () => _ = unaries.ToSnippet(Type.Options.Default, type!);
+        Action act = () => _ = unaries.ToSnippet(Type.Options.Default, type!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(type));
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(type),
+            ToSnippetTypeRequired.Format(nameof(Type), nameof(Unary)));
     }
 
     [Test]
@@ -68,11 +71,13 @@ public sealed class WhenToSnippetIsCalled
         Type.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = unaries.ToSnippet(options!, type);
+        Action act = () => _ = unaries.ToSnippet(options!, type);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Unary)));
     }
 
     [Test]

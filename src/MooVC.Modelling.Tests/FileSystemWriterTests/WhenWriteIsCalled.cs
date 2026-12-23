@@ -3,6 +3,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.Extensions.Options;
+using static MooVC.Modelling.FileSystemWriter_Resources;
 using FileObject = System.IO.File;
 
 public sealed class WhenWriteIsCalled
@@ -13,6 +14,68 @@ public sealed class WhenWriteIsCalled
     private const string Name = "example";
     private const string PathValue = "Models";
     private const string StreamName = "stream";
+
+    [Test]
+    public async Task GivenACancelledRequestThenWritingDoesNotStart()
+    {
+        // Arrange
+        IFileSystem fileSystem = Substitute.For<IFileSystem>();
+        var writer = new FileSystemWriter(fileSystem, CreateOptionsSnapshot());
+        IAsyncEnumerable<File> files = Substitute.For<IAsyncEnumerable<File>>();
+        await using var stream = new MemoryStream();
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+
+        // Act
+        Func<Task> act = () => writer.Write(files, stream, cancellation.Token);
+
+        // Assert
+        await GuardAssert.ThrowsCancellation(act, cancellation.Token);
+        _ = files.DidNotReceive().GetAsyncEnumerator(Arg.Any<CancellationToken>());
+        _ = await Assert.That(fileSystem.ReceivedCalls()).IsEmpty();
+        _ = await Assert.That(stream.Length).IsEqualTo(0L);
+    }
+
+    [Test]
+    public async Task GivenCancellationDuringEnumerationThenNoFileIsCreated()
+    {
+        // Arrange
+        IFileSystem fileSystem = Substitute.For<IFileSystem>();
+        var writer = new FileSystemWriter(fileSystem, CreateOptionsSnapshot());
+        await using var stream = new MemoryStream();
+        using var cancellation = new CancellationTokenSource();
+
+        async IAsyncEnumerable<File> Files()
+        {
+            await cancellation.CancelAsync();
+
+            yield return new File(Content, Extension, Name, PathValue);
+        }
+
+        // Act
+        Func<Task> act = () => writer.Write(Files(), stream, cancellation.Token);
+
+        // Assert
+        await GuardAssert.ThrowsCancellation(act, cancellation.Token);
+        fileSystem.DidNotReceive().CreateDirectory(Arg.Any<string>());
+        _ = fileSystem.DidNotReceive().CreateFileStream(Arg.Any<string>(), Arg.Any<int>());
+    }
+
+    [Test]
+    public async Task GivenANullFileThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var writer = new FileSystemWriter(new InMemoryFileSystem(), CreateOptionsSnapshot());
+        File? file = default;
+        IAsyncEnumerable<File> files = CreateFiles(file!);
+        await using var stream = new MemoryStream();
+
+        // Act
+        Func<Task> act = () => writer.Write(files, stream, CancellationToken.None);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(files), WriteFileRequired);
+    }
 
     [Test]
     public async Task GivenFilesThenContentIsWritten()
@@ -138,6 +201,34 @@ public sealed class WhenWriteIsCalled
 
         // Assert
         _ = await Assert.That(fileSystem.CreatedDirectories).IsEmpty();
+    }
+
+    [Test]
+    public async Task GivenNullFilesThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var writer = new FileSystemWriter(new InMemoryFileSystem(), CreateOptionsSnapshot());
+        IAsyncEnumerable<File>? files = default;
+
+        // Act
+        Func<Task> act = () => writer.Write(files!, Stream.Null, CancellationToken.None);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(files), WriteFilesRequired);
+    }
+
+    [Test]
+    public async Task GivenANullStreamThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var writer = new FileSystemWriter(new InMemoryFileSystem(), CreateOptionsSnapshot());
+        Stream? stream = default;
+
+        // Act
+        Func<Task> act = () => writer.Write(CreateFiles(), stream!, CancellationToken.None);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(stream), WriteStreamRequired);
     }
 
     private static IOptionsSnapshot<FileSystemWriter.Options> CreateOptionsSnapshot()

@@ -2,9 +2,11 @@ namespace MooVC.Syntax
 {
     using System.Collections.Generic;
     using System.Xml.Linq;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.IdentifierExtensions_Resources;
 
     /// <summary>
-    /// Represents a syntax element identifier extensions.
+    /// Converts identifiers to XML attributes and element names.
     /// </summary>
     internal static partial class IdentifierExtensions
     {
@@ -16,6 +18,9 @@ namespace MooVC.Syntax
         /// <returns>The XML attributes.</returns>
         public static IEnumerable<XAttribute> ToXmlAttribute(this Identifier value, string name)
         {
+            _ = value.MustNotBeNull(message: XmlIdentifierRequired);
+            _ = name.MustNotBeNullOrWhiteSpace(message: XmlAttributeNameRequired);
+
             if (value.IsUnnamed)
             {
                 return XAttribute.EmptySequence;

@@ -4,7 +4,7 @@ namespace MooVC.Modelling
     using Microsoft.Extensions.DependencyInjection;
 
     /// <summary>
-    /// Provides service collection extensions for modelling services.
+    /// Registers file system and ZIP archive writers with the service collection.
     /// </summary>
     public static partial class ServiceCollectionExtensions
     {

@@ -120,4 +120,7 @@
   <data name="PathValidateValueInvalid" xml:space="preserve">
     <value>The `{0}` value of `{1}` is invalid. The value must be expressed as a solution-relative path that starts and ends with a forward slash, uses forward slashes as separators, and contains one or more valid folder segments without empty, . or .. segments.</value>
   </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

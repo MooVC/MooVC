@@ -132,4 +132,7 @@
   <data name="AttributeTypeInvalid" xml:space="preserve">
     <value>Type `{0}` does not derive from System.Attribute.</value>
   </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

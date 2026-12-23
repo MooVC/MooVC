@@ -2,17 +2,10 @@ namespace MooVC.Linq
 {
     using System;
     using System.Collections.Generic;
-    using System.IO;
     using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Linq.IEnumerableExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="IEnumerable{T}" />.
-    /// </summary>
-    /// <typeparam name="T">Specifies the type of elements in the enumeration.</typeparam>
     public static partial class IEnumerableExtensions
     {
         private const int Default = -1;
@@ -32,7 +25,7 @@ namespace MooVC.Linq
                 return Default;
             }
 
-            _ = Guard.Against.Null(predicate, message: IndexOfPredicateRequired);
+            _ = predicate.MustNotBeNull(message: IndexOfPredicateRequired);
 
             return enumeration
                 .Select((item, index) => new { Index = index, Item = item })

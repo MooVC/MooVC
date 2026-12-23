@@ -1,12 +1,11 @@
 ﻿namespace MooVC.Compression
 {
+    using Light.GuardClauses;
     using Microsoft.Extensions.Configuration;
     using MooVC.Composition;
     using MooVC.Compression.Configuration;
+    using static MooVC.Compression.DeflateCompressor_Resources;
 
-    /// <summary>
-    /// Defines a factory for creating instances of <see cref="DeflateCompressor"/>.
-    /// </summary>
     public partial class DeflateCompressor
     {
         /// <summary>
@@ -26,6 +25,8 @@
             {
                 if (type == Deflate)
                 {
+                    _ = configuration.MustNotBeNull(message: CreateConfigurationRequired);
+
                     Options options = configuration.Get<Options>();
                     instance = new DeflateCompressor(options);
 

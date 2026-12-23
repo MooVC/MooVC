@@ -7,9 +7,11 @@ namespace MooVC.Syntax.Project
     using System.Linq;
     using System.Xml.Linq;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.Validation;
     using Valuify;
+    using static MooVC.Syntax.Project.Sdk_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
     /// <summary>
@@ -100,6 +102,8 @@ namespace MooVC.Syntax.Project
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUnspecified)
             {
                 return Enumerable.Empty<ValidationResult>();

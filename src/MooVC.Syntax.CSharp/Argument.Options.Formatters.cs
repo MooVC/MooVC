@@ -1,18 +1,11 @@
 namespace MooVC.Syntax.CSharp
 {
-    using Ardalis.GuardClauses;
     using Fluentify;
     using Monify;
     using MooVC.Syntax.Validation;
 
-    /// <summary>
-    /// Represents an argument expression used in generated C# member invocations.
-    /// </summary>
     public partial class Argument
     {
-        /// <summary>
-        /// Defines formatting and naming options used when rendering arguments.
-        /// </summary>
         public partial class Options
         {
             /// <summary>
@@ -56,7 +49,7 @@ namespace MooVC.Syntax.CSharp
                 /// <returns>The converted <see cref="string" /> value.</returns>
                 public static implicit operator string(Formatters formatter)
                 {
-                    Guard.Against.Conversion<Formatters, string>(formatter);
+                    _ = formatter.MustNotBeNullForConversionTo(typeof(string));
 
                     return formatter.ToString();
                 }
@@ -68,7 +61,7 @@ namespace MooVC.Syntax.CSharp
                 /// <returns>The converted <see cref="Snippet" /> value.</returns>
                 public static implicit operator Snippet(Formatters formatter)
                 {
-                    Guard.Against.Conversion<Formatters, Snippet>(formatter);
+                    _ = formatter.MustNotBeNullForConversionTo(typeof(Snippet));
 
                     return Snippet.From(formatter);
                 }

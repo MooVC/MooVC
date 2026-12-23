@@ -120,4 +120,19 @@
   <data name="GetValueFailure" xml:space="preserve">
     <value>The value for {0} on instance of type {1} could not be retrieved.</value>
   </data>
+  <data name="PageConversionTypeRequired" xml:space="preserve">
+    <value>Provide the type to check for page conversion.</value>
+  </data>
+  <data name="PageOptionsRequired" xml:space="preserve">
+    <value>Provide the JSON options for the page.</value>
+  </data>
+  <data name="PageTypeRequired" xml:space="preserve">
+    <value>A closed generic Page&lt;T&gt; type is required.</value>
+  </data>
+  <data name="PageValueRequired" xml:space="preserve">
+    <value>Provide the page to serialize.</value>
+  </data>
+  <data name="PageWriterRequired" xml:space="preserve">
+    <value>Provide the JSON writer for the page.</value>
+  </data>
 </root>

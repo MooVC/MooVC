@@ -2,6 +2,7 @@
 
 using System.Collections.Immutable;
 using MooVC.Syntax.CSharp.Chaining;
+using static MooVC.Syntax.Snippet_Resources;
 
 public sealed class WhenChainIsCalled
 {
@@ -167,5 +168,19 @@ public sealed class WhenChainIsCalled
         // Assert
         _ = await Assert.That(result.Length).IsEqualTo(expected.Length);
         _ = await Assert.That(result).IsEquivalentTo(expected);
+    }
+
+    [Test]
+    public async Task GivenNullOptionsThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        Snippet subject = Snippet.Empty;
+        Snippet.Options? options = default;
+
+        // Act
+        Action act = () => subject.Chain(options!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), ChainOptionsRequired);
     }
 }

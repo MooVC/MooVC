@@ -2,19 +2,14 @@ namespace MooVC.Syntax
 {
     using System.Collections.Immutable;
     using System.Diagnostics;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using MooVC.Syntax.Validation;
+    using static MooVC.Syntax.Snippet_Resources;
 
-    /// <summary>
-    /// Represents a syntax element snippet.
-    /// </summary>
     public partial class Snippet
     {
-        /// <summary>
-        /// Defines options for the Snippet syntax element.
-        /// </summary>
         public partial class Options
         {
             /// <summary>
@@ -34,6 +29,10 @@ namespace MooVC.Syntax
                 /// </summary>
                 public static readonly Strategies Default = ImmutableArray<IChain>.Empty;
 
+                /// <summary>
+                /// Initializes a new instance of the <see cref="Strategies"/> class.
+                /// </summary>
+                /// <param name="value">The strategies in the order they are tried when wrapping a line.</param>
                 internal Strategies(ImmutableArray<IChain> value)
                 {
                     _value = value;
@@ -42,6 +41,7 @@ namespace MooVC.Syntax
                 /// <summary>
                 /// Gets a value indicating whether the current instance is the default options instance.
                 /// </summary>
+                /// <value><see langword="true"/> if the strategy sequence equals <see cref="Default"/>.</value>
                 public bool IsDefault => this == Default;
 
                 /// <summary>
@@ -51,7 +51,8 @@ namespace MooVC.Syntax
                 /// <returns>The created <see cref="Strategies"/> instance.</returns>
                 public static implicit operator Strategies(IChain[] options)
                 {
-                    Guard.Against.Conversion<IChain[], Strategies>(options);
+                    _ = options.MustNotBeNullForConversionTo(typeof(Strategies));
+                    _ = options.MustNotContainNull(message: SnippetChainsRequired);
 
                     if (options.Length == 0)
                     {

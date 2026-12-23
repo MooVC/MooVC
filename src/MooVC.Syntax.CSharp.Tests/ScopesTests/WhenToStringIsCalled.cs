@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.ScopesTests;
 
+using static MooVC.Syntax.CSharp.Scopes_Resources;
+
 public sealed class WhenToStringIsCalled
 {
     public static IEnumerable<(Scopes Scope, string Expected)> GivenScopeThenLiteralValueReturnedData()
@@ -12,6 +14,20 @@ public sealed class WhenToStringIsCalled
         yield return (Scopes.Protected, "protected");
         yield return (Scopes.Protected + Scopes.Internal, "protected internal");
         yield return (Scopes.Unspecified, string.Empty);
+    }
+
+    [Test]
+    public async Task GivenNullImpliedScopeThenThrows()
+    {
+        // Arrange
+        Scopes subject = Scopes.Public;
+        Scopes? implied = default;
+
+        // Act
+        Action act = () => _ = subject.ToString(implied!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(implied), RenderImpliedScopeRequired);
     }
 
     [Test]

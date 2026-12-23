@@ -6,8 +6,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
     using Valuify;
@@ -89,7 +89,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Parameter parameter)
         {
-            Guard.Against.Conversion<Parameter, string>(parameter);
+            _ = parameter.MustNotBeNullForConversionTo(typeof(string));
 
             return parameter.ToString();
         }
@@ -101,7 +101,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Parameter parameter)
         {
-            Guard.Against.Conversion<Parameter, Snippet>(parameter);
+            _ = parameter.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(parameter.ToString());
         }
@@ -113,7 +113,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Parameter" /> value.</returns>
         public static implicit operator Parameter((Variable Name, Symbol Type) parameter)
         {
-            Guard.Against.Conversion<(Variable Name, Symbol Type), Parameter>(parameter);
+            _ = parameter.Name.MustNotBeNull(message: ParameterNameRequired);
+            _ = parameter.Type.MustNotBeNull(message: ParameterTypeRequired);
 
             return new Parameter()
                 .Named(parameter.Name)
@@ -155,7 +156,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The parameter declaration snippet.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToStringOptionsRequired.Format(typeof(Parameter)));
+            _ = options.MustNotBeNull(message: ToStringOptionsRequired.Format(typeof(Parameter)));
 
             if (IsUndefined)
             {
@@ -175,6 +176,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();
@@ -205,6 +208,13 @@ namespace MooVC.Syntax.CSharp
             return GetEnumerator();
         }
 
+        /// <summary>
+        /// Renders a parameter, filling in a missing type or name from the enclosing declaration.
+        /// </summary>
+        /// <param name="options">The formatting options for the parameter.</param>
+        /// <param name="fallbackType">The type syntax to use when the parameter type is undefined.</param>
+        /// <param name="fallbackName">The name to use when the parameter is unnamed.</param>
+        /// <returns>The parameter declaration, including any attributes, modifier, and default value.</returns>
         internal Snippet ToSnippet(Options options, Snippet fallbackType, string fallbackName)
         {
             const string separator = " ";

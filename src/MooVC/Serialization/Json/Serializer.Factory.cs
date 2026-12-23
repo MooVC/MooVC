@@ -10,9 +10,6 @@ namespace MooVC.Serialization.Json
     using Compression = MooVC.Compression.Configuration.Type;
     using Serialization = MooVC.Serialization.Configuration.Type;
 
-    /// <summary>
-    /// Represents a serializer that uses JSON as the serialization format.
-    /// </summary>
     public partial class Serializer
     {
         /// <summary>

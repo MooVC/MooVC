@@ -2,7 +2,7 @@ namespace MooVC.Composition
 {
     using System;
     using System.Collections.Generic;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using Microsoft.Extensions.Configuration;
     using MooVC.Configuration;
     using static MooVC.Composition.InstanceFactory_Resources;
@@ -25,7 +25,7 @@ namespace MooVC.Composition
         /// <param name="strategies">The strategies to use for creating the instance.</param>
         public InstanceFactory(IEnumerable<IInstanceStrategy<T, TType>> strategies)
         {
-            _strategies = Guard.Against.Null(strategies, message: StrategiesRequired);
+            _strategies = strategies.MustNotBeNull(message: StrategiesRequired);
         }
 
         /// <summary>
@@ -36,6 +36,8 @@ namespace MooVC.Composition
         /// <exception cref="InvalidOperationException">Thrown when no suitable instance can be created.</exception>
         public T Create(IConfiguration configuration)
         {
+            _ = configuration.MustNotBeNull(message: CreateConfigurationRequired);
+
             TType type = configuration.GetValue<TType>(nameof(Options<TType>.Type));
             IConfigurationSection inner = configuration.GetSection(type.ToString());
 

@@ -1,13 +1,9 @@
 namespace MooVC.Syntax.CSharp
 {
-    using Ardalis.GuardClauses;
     using Fluentify;
     using Monify;
     using MooVC.Syntax.Validation;
 
-    /// <summary>
-    /// Represents a C# attribute usage that can be attached to declarations.
-    /// </summary>
     public partial class Attribute
     {
         /// <summary>
@@ -119,7 +115,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="string" /> value.</returns>
             public static implicit operator string(Specifiers specifiers)
             {
-                Guard.Against.Conversion<Specifiers, string>(specifiers);
+                _ = specifiers.MustNotBeNullForConversionTo(typeof(string));
 
                 return specifiers.ToString();
             }
@@ -131,7 +127,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Snippet" /> value.</returns>
             public static implicit operator Snippet(Specifiers specifiers)
             {
-                Guard.Against.Conversion<Specifiers, Snippet>(specifiers);
+                _ = specifiers.MustNotBeNullForConversionTo(typeof(Snippet));
 
                 return Snippet.From(specifiers);
             }

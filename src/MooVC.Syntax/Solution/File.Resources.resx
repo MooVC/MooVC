@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
   <data name="ValidateValueInvalid" xml:space="preserve">
     <value>The `{1}` value of `{2}` provided for the `{0}` is invalid. The value must be relative (i.e. not include a drive letter or UNC path), use folder separators between segments, and have no leading slash, no empty segments, and no invalid characters such as &lt; &gt; : " | ? *.</value>
   </data>

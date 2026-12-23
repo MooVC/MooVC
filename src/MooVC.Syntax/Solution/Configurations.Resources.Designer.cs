@@ -61,6 +61,15 @@ namespace MooVC.Syntax.Solution {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The value of `{1}` provided for the `{0}` does not adhere to the required standard. The name may use letters, numbers, spaces, hyphens, underscores, and dots, but must not have any leading or trailing spaces..
         /// </summary>
         internal static string ValidateValueInvalid {

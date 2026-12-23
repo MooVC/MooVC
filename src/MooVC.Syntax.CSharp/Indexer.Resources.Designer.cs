@@ -61,6 +61,15 @@ namespace MooVC.Syntax.CSharp {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the scope of the accessor..
+        /// </summary>
+        internal static string AccessorScopeRequired {
+            get {
+                return ResourceManager.GetString("AccessorScopeRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The `{0}` formatting options must be provided..
         /// </summary>
         internal static string MethodsToStringOptionsRequired {
@@ -105,6 +114,15 @@ namespace MooVC.Syntax.CSharp {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to `{0}` of type `{1}` is not permitted for `{2}`..
         /// </summary>

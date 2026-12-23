@@ -70,20 +70,20 @@ namespace MooVC.Compression {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The compression level must be provided..
-        /// </summary>
-        internal static string LevelRequired {
-            get {
-                return ResourceManager.GetString("LevelRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The configuration options must be provided..
         /// </summary>
         internal static string OptionsRequired {
             get {
                 return ResourceManager.GetString("OptionsRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a readable source stream..
+        /// </summary>
+        internal static string ReadSourceRequired {
+            get {
+                return ResourceManager.GetString("ReadSourceRequired", resourceCulture);
             }
         }
     }

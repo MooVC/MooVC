@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.QualifierTests;
 
 using System.Collections.Immutable;
+using static MooVC.Syntax.Validation.ObjectExtensions_Resources;
 
 public sealed class WhenImplicitOperatorToStringIsCalled
 {
@@ -11,13 +12,14 @@ public sealed class WhenImplicitOperatorToStringIsCalled
     public async Task GivenNullSubjectThenArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Qualifier? subject = default;
+        Qualifier? from = default;
+        string expected = ConversionSourceRequired.Format(typeof(Qualifier), typeof(string));
 
         // Act
-        Func<string> result = () => subject;
+        Action act = () => _ = (string)from!;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(from), expected);
     }
 
     [Test]

@@ -4,9 +4,9 @@ namespace MooVC.Syntax.CSharp
     using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.ComponentModel.DataAnnotations;
-    using System.Diagnostics.CodeAnalysis;
     using System.Linq;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.CSharp.Syntax;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
@@ -21,6 +21,11 @@ namespace MooVC.Syntax.CSharp
         private readonly Variable.Options _options;
         private readonly string _type;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Reference" /> class.
+        /// </summary>
+        /// <param name="options">The naming conventions for primary constructor parameters.</param>
+        /// <param name="type">The declaration keyword, such as <c>class</c> or <c>record</c>.</param>
         private protected Reference(Variable.Options options, string type)
         {
             _options = options;
@@ -88,6 +93,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();

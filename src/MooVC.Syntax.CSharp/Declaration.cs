@@ -7,8 +7,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Declaration_Resources;
@@ -69,7 +69,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Declaration declaration)
         {
-            Guard.Against.Conversion<Declaration, string>(declaration);
+            _ = declaration.MustNotBeNullForConversionTo(typeof(string));
 
             return declaration.ToString();
         }
@@ -81,7 +81,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Declaration declaration)
         {
-            Guard.Against.Conversion<Declaration, Snippet>(declaration);
+            _ = declaration.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return declaration.ToSnippet(Snippet.Options.Default);
         }
@@ -93,7 +93,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Declaration" /> value.</returns>
         public static implicit operator Declaration(string name)
         {
-            Guard.Against.Conversion<string, Declaration>(name);
+            _ = name.MustNotBeNullForConversionTo(typeof(Declaration));
 
             return new Declaration()
                 .Named(name);
@@ -106,7 +106,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Declaration" /> value.</returns>
         public static implicit operator Declaration(Name name)
         {
-            Guard.Against.Conversion<Name, Declaration>(name);
+            _ = name.MustNotBeNullForConversionTo(typeof(Declaration));
 
             return new Declaration()
                 .Named(name);
@@ -231,6 +231,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUnspecified)
             {
                 return Enumerable.Empty<ValidationResult>();
@@ -259,7 +261,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The formatted declaration.</returns>
         internal Snippet ToSnippet(Snippet.Options options, Func<Generic, string> formatParameter)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Declaration)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Declaration)));
 
             if (IsUnspecified)
             {

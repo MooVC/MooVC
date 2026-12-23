@@ -3,6 +3,8 @@
     using System.Collections.Immutable;
     using System.Text;
     using System.Xml.Linq;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.XElementExtensions_Resources;
 
     /// <summary>
     /// Represents a syntax helper x element extensions.
@@ -16,6 +18,8 @@
         /// <returns>The string.</returns>
         public static string Merge(this ImmutableArray<XElement> elements)
         {
+            _ = elements.MustNotContainNull(message: XmlElementsRequired);
+
             if (elements.IsDefaultOrEmpty)
             {
                 return string.Empty;

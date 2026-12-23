@@ -1,12 +1,7 @@
 namespace MooVC
 {
     using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using MooVC.Linq;
     using static MooVC.ExceptionExtensions_Resources;
 
@@ -23,7 +18,7 @@ namespace MooVC
         /// <exception cref="ArgumentNullException">The <paramref name="handler" /> parameter is <see langword="null" />.</exception>
         public static void Explode(this Exception exception, Action<Exception> handler)
         {
-            _ = Guard.Against.Null(handler, message: ExplodeHandlerRequired);
+            _ = handler.MustNotBeNull(message: ExplodeHandlerRequired);
 
             exception.PerformExplode(handler);
         }

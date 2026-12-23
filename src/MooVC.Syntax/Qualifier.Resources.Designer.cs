@@ -97,6 +97,15 @@ namespace MooVC.Syntax {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to `{1}` `{0}` for `{2}` with a preceding value of `{3}` is not defined..
         /// </summary>
         internal static string ValidateSegmentRequired {

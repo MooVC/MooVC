@@ -1,20 +1,10 @@
 namespace MooVC
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
-
 #if NET6_0_OR_GREATER
     using System.Diagnostics.CodeAnalysis;
 #endif
     using System.Runtime.CompilerServices;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="object" />.
-    /// </summary>
     public static partial class ObjectExtensions
     {
         /// <summary>

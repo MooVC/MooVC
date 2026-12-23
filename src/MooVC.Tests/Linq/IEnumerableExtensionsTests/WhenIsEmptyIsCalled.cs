@@ -1,7 +1,22 @@
 ﻿namespace MooVC.Linq.IEnumerableExtensionsTests;
 
+using static MooVC.Linq.IEnumerableExtensions_Resources;
+
 public sealed class WhenIsEmptyIsCalled
 {
+    [Test]
+    public async Task GivenANullSourceThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        IEnumerable<int>? source = default;
+
+        // Act
+        Action act = () => source!.IsEmpty();
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(source), IsEmptySourceRequired);
+    }
+
     [Test]
     public async Task GivenAnEmptySourceThenAPositiveResponseIsReturned()
     {

@@ -117,6 +117,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ArgumentNameRequired" xml:space="preserve">
+    <value>Provide the argument name.</value>
+  </data>
+  <data name="ArgumentValueRequired" xml:space="preserve">
+    <value>Provide the argument value.</value>
+  </data>
   <data name="OptionsFormatterRequired" xml:space="preserve">
     <value>The Formatting options must be provided.</value>
   </data>
@@ -128,6 +134,9 @@
   </data>
   <data name="ToSnippetOptionsRequired" xml:space="preserve">
     <value>The `{0}` formatting options must be provided.</value>
+  </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
   </data>
   <data name="ValidateValueInvalid" xml:space="preserve">
     <value>The `{0}` for `{1}` cannot contain more than one line.</value>

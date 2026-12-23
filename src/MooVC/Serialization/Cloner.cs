@@ -3,11 +3,9 @@ namespace MooVC.Serialization
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
-    using System.IO;
-    using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Serialization.Cloner_Resources;
 
     /// <summary>
@@ -29,7 +27,7 @@ namespace MooVC.Serialization
         /// <exception cref="ArgumentNullException">The <paramref name="serializer" /> is <see langword="null" />.</exception>
         public Cloner(ISerializer serializer)
         {
-            _serializer = Guard.Against.Null(serializer, message: SerializerRequired);
+            _serializer = serializer.MustNotBeNull(message: SerializerRequired);
         }
 
         /// <summary>
@@ -42,13 +40,18 @@ namespace MooVC.Serialization
         /// A <see cref="Task{TResult}" /> that represents the asynchronous clone operation.
         /// The task result contains the cloned object.
         /// </returns>
+        /// <exception cref="OperationCanceledException">Cancellation was requested before or during cloning.</exception>
         public async Task<T> Clone<T>(T original, CancellationToken cancellationToken)
         {
-            _ = Guard.Against.Null(original, message: CloneAsyncOriginalRequired);
+            _ = original.MustNotBeNullReference(message: CloneAsyncOriginalRequired);
+
+            cancellationToken.ThrowIfCancellationRequested();
 
             IEnumerable<byte> data = await _serializer
                 .Serialize(original, cancellationToken)
                 .ConfigureAwait(false);
+
+            cancellationToken.ThrowIfCancellationRequested();
 
             return await _serializer
                 .Deserialize<T>(data, cancellationToken)

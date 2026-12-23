@@ -77,5 +77,14 @@ namespace MooVC.Syntax.Solution {
                 return ResourceManager.GetString("RelativePathValidateValueInvalid", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
     }
 }

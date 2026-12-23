@@ -4,19 +4,10 @@ namespace MooVC.Syntax.CSharp
     using Fluentify;
     using Monify;
 
-    /// <summary>
-    /// Represents a property declaration model.
-    /// </summary>
     public partial class Property
     {
-        /// <summary>
-        /// Represents accessor methods used by indexers, properties, and events.
-        /// </summary>
         public partial class Methods
         {
-            /// <summary>
-            /// Represents a property setter accessor configuration.
-            /// </summary>
             public partial class Setter
             {
                 /// <summary>

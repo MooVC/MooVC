@@ -5,8 +5,8 @@ namespace MooVC.Syntax.CSharp
     using System.Diagnostics;
     using System.Linq;
     using System.Text;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
@@ -53,7 +53,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Variable variable)
         {
-            Guard.Against.Conversion<Variable, string>(variable);
+            _ = variable.MustNotBeNullForConversionTo(typeof(string));
 
             return variable.ToString();
         }
@@ -65,7 +65,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Variable variable)
         {
-            Guard.Against.Conversion<Variable, Snippet>(variable);
+            _ = variable.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return variable.ToSnippet(Options.Camel);
         }
@@ -77,7 +77,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Variable" /> value.</returns>
         public static implicit operator Variable(Name name)
         {
-            Guard.Against.Conversion<Name, Variable>(name);
+            _ = name.MustNotBeNullForConversionTo(typeof(Variable));
 
             return name.ToString();
         }
@@ -98,7 +98,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Variable)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Variable)));
 
             string value = _value.ToSnippet(options);
 
@@ -131,14 +131,21 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if (IsUnnamed || Aliases.IsSystem(_value))
-            {
-                yield break;
-            }
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
 
-            foreach (ValidationResult result in _value.Validate(validationContext))
+            return Validate();
+
+            IEnumerable<ValidationResult> Validate()
             {
-                yield return new ValidationResult(result.ErrorMessage, new[] { nameof(Variable) });
+                if (IsUnnamed || Aliases.IsSystem(_value))
+                {
+                    yield break;
+                }
+
+                foreach (ValidationResult result in _value.Validate(validationContext))
+                {
+                    yield return new ValidationResult(result.ErrorMessage, new[] { nameof(Variable) });
+                }
             }
         }
 

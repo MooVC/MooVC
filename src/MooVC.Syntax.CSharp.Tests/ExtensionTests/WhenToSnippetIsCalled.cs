@@ -1,6 +1,7 @@
 namespace MooVC.Syntax.CSharp.ExtensionTests;
 
 using System.Runtime.InteropServices;
+using static MooVC.Syntax.CSharp.Extension_Resources;
 
 public sealed class WhenToSnippetIsCalled
 {
@@ -133,12 +134,16 @@ public sealed class WhenToSnippetIsCalled
     {
         // Arrange
         Extension subject = Extension.Undefined.Extends(parameter => parameter.OfType(typeof(string)));
+        Type.Options? options = default;
 
         // Act
-        Func<Snippet> action = () => subject.ToSnippet(options: default);
+        Action act = () => _ = subject.ToSnippet(options!);
 
         // Assert
-        _ = await Assert.That(action).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Extension)));
     }
 
     [Test]

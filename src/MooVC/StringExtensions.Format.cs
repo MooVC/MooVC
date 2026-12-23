@@ -1,14 +1,8 @@
 namespace MooVC
 {
-    using System;
-    using System.Collections.Generic;
     using System.Globalization;
-    using System.IO;
-    using System.Linq;
     using System.Runtime.CompilerServices;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.StringExtensions_Resources;
 
     /// <summary>
@@ -27,7 +21,8 @@ namespace MooVC
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static string Format(this string value, params object[] arguments)
         {
-            _ = Guard.Against.Null(value, message: FormatValueRequired);
+            _ = value.MustNotBeNull(message: FormatValueRequired);
+            _ = arguments.MustNotBeNull(message: FormatArgumentsRequired);
 
             return string.Format(CultureInfo.CurrentCulture, value, arguments);
         }

@@ -2,7 +2,7 @@ namespace MooVC.Composition
 {
     using System;
     using System.Collections.Generic;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using Microsoft.Extensions.Configuration;
     using MooVC.Configuration;
     using static MooVC.Composition.CollectionFactory_Resources;
@@ -27,7 +27,7 @@ namespace MooVC.Composition
         /// <param name="strategies">The strategies available for creating instances.</param>
         public CollectionFactory(IEnumerable<ICollectionStrategy<T, TOptions, TType>> strategies)
         {
-            _strategies = Guard.Against.Null(strategies, message: StrategiesRequired);
+            _strategies = strategies.MustNotBeNull(message: StrategiesRequired);
         }
 
         /// <summary>
@@ -37,6 +37,8 @@ namespace MooVC.Composition
         /// <returns>The collection of created instances.</returns>
         public IEnumerable<T> Create(IConfiguration configuration)
         {
+            _ = configuration.MustNotBeNull(message: CreateConfigurationRequired);
+
             TType type = configuration.GetValue<TType>(nameof(Options<TType>.Type));
 
             TOptions inner = configuration

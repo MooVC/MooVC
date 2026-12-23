@@ -1,12 +1,27 @@
 namespace MooVC.Composition.IInstanceStrategyExtensionsTests;
 
 using Microsoft.Extensions.Configuration;
+using static MooVC.Composition.IInstanceStrategyExtensions_Resources;
 
 public sealed class WhenTryCreateIsCalled
 {
     private const int ExpectedCalls = 1;
     private const int OutArgumentIndex = 2;
     private const int SelectedType = 13;
+
+    [Test]
+    public async Task GivenANullStrategyThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        IEnumerable<IInstanceStrategy<object, int>> strategies = [null!];
+        IConfigurationSection configuration = Substitute.For<IConfigurationSection>();
+
+        // Act
+        Action act = () => strategies.TryCreate(configuration, SelectedType, out _);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(strategies), CreateStrategyRequired);
+    }
 
     [Test]
     public async Task GivenNullStrategiesThenAnArgumentNullExceptionIsThrown()
@@ -16,11 +31,10 @@ public sealed class WhenTryCreateIsCalled
         IConfigurationSection configuration = Substitute.For<IConfigurationSection>();
 
         // Act
-        Func<bool> act = () => strategies.TryCreate(configuration, SelectedType, out _);
+        Action act = () => strategies.TryCreate(configuration, SelectedType, out _);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(strategies));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(strategies), GetStrategiesRequired);
     }
 
     [Test]
@@ -32,11 +46,10 @@ public sealed class WhenTryCreateIsCalled
         IConfigurationSection configuration = null!;
 
         // Act
-        Func<bool> act = () => strategies.TryCreate(configuration, SelectedType, out _);
+        Action act = () => strategies.TryCreate(configuration, SelectedType, out _);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(configuration));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(configuration), GetConfigurationRequired);
         _ = strategy.DidNotReceiveWithAnyArgs().TryCreate(default!, default, out _);
     }
 

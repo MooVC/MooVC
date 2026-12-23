@@ -4,9 +4,6 @@ namespace MooVC.Syntax.Formatting
     using System.Collections.Immutable;
     using System.Linq;
 
-    /// <summary>
-    /// Represents a formatting helper string extensions.
-    /// </summary>
     public static partial class StringExtensions
     {
         /// <summary>

@@ -8,10 +8,11 @@ namespace MooVC.Infrastructure.Serialization.Bson.Newtonsoft
     using System.Text;
     using global::Newtonsoft.Json;
     using global::Newtonsoft.Json.Bson;
+    using Light.GuardClauses;
     using MooVC.Compression;
     using MooVC.Serialization;
     using static System.String;
-    using static MooVC.Infrastructure.Serialization.Bson.Newtonsoft.Resources;
+    using static MooVC.Infrastructure.Serialization.Bson.Newtonsoft.Serializer_Resources;
     using Serialization = MooVC.Serialization.Configuration.Type;
 
     /// <summary>
@@ -49,25 +50,29 @@ namespace MooVC.Infrastructure.Serialization.Bson.Newtonsoft
             : base(compressor: compressor)
         {
             Encoding = encoding ?? DefaultEncoding;
-            Kind = kind;
+            Kind = kind.MustBeValidEnumValue(message: SerializerKindInvalid);
             Json = JsonSerializer.CreateDefault(settings);
         }
 
         /// <summary>
         /// Gets the configured text encoding.
         /// </summary>
+        /// <value>The encoding for the binary reader and writer. The default is <see cref="DefaultEncoding"/>.</value>
         public Encoding Encoding { get; }
 
         /// <summary>
         /// Gets the configured date time kind handling.
         /// </summary>
+        /// <value>The date and time kind used when reading and writing BSON. The default is <see cref="DateTimeKind.Unspecified"/>.</value>
         public DateTimeKind Kind { get; }
 
         /// <summary>
         /// Gets the underlying Newtonsoft JSON serializer instance.
         /// </summary>
+        /// <value>The serializer that maps objects to and from BSON using the configured JSON settings.</value>
         public JsonSerializer Json { get; }
 
+        /// <inheritdoc/>
         protected override T PerformDeserialize<T>(Stream source)
         {
             Type type = typeof(T);
@@ -87,6 +92,7 @@ namespace MooVC.Infrastructure.Serialization.Bson.Newtonsoft
             }
         }
 
+        /// <inheritdoc/>
         protected override void PerformSerialize<T>(T instance, Stream target)
         {
             using (var binary = new BinaryWriter(target, Encoding, true))

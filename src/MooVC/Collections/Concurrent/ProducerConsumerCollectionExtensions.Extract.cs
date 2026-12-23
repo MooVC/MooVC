@@ -3,15 +3,10 @@ namespace MooVC.Collections.Concurrent
     using System;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
 
     /// <summary>
     /// Provides extensions relating to <see cref="IProducerConsumerCollection{T}"/>.
     /// </summary>
-    /// <typeparam name="T">Specifies the type of elements in the collection.</typeparam>
     public static partial class ProducerConsumerCollectionExtensions
     {
         /// <summary>
@@ -32,7 +27,7 @@ namespace MooVC.Collections.Concurrent
 
             if (count.HasValue)
             {
-                total = Math.Min(total, (int)count.Value);
+                total = (int)Math.Min((ulong)total, count.Value);
             }
 
             var taken = new T[total];

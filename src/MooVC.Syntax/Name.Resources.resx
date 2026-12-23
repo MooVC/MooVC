@@ -120,6 +120,9 @@
   <data name="ConvertFromTypeInvalid" xml:space="preserve">
     <value>Type `{0}` contains generic arguments which are not supported by `{1}`.</value>
   </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
   <data name="ValidateValueRequired" xml:space="preserve">
     <value>The value '{0}' is not valid for '{1}'. Please use a valid C# identifier, starting with an uppercase letter, containing letters, digits, or underscores, and excluding spaces or reserved keywords.</value>
   </data>

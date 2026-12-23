@@ -3,6 +3,8 @@ namespace MooVC.Syntax
     using System;
     using System.Collections.Generic;
     using System.Xml.Linq;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.BooleanExtensions_Resources;
 
     /// <summary>
     /// Represents a syntax helper boolean extensions.
@@ -19,6 +21,8 @@ namespace MooVC.Syntax
         /// <returns>The XML attributes.</returns>
         public static IEnumerable<XAttribute> ToXmlAttribute(this bool value, string name, Predicate<bool> include = default, bool toLower = false)
         {
+            _ = name.MustNotBeNullOrWhiteSpace(message: XmlAttributeNameRequired);
+
             if (!value || !(include is null || include(value)))
             {
                 return XAttribute.EmptySequence;

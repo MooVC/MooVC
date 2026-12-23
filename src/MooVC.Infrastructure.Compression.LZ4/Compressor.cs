@@ -1,12 +1,7 @@
 namespace MooVC.Infrastructure.Compression.LZ4
 {
-    using System;
-    using System.Collections.Generic;
     using System.Diagnostics;
     using System.IO;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
     using K4os.Compression.LZ4.Streams;
     using MooVC.Compression;
 
@@ -34,11 +29,13 @@ namespace MooVC.Infrastructure.Compression.LZ4
         /// <summary>
         /// Gets the decoder settings used when decompressing streams.
         /// </summary>
+        /// <value>The supplied decoder settings or a new <see cref="LZ4DecoderSettings"/> instance with default settings.</value>
         public LZ4DecoderSettings Decoder { get; }
 
         /// <summary>
         /// Gets the encoder settings used when compressing streams.
         /// </summary>
+        /// <value>The supplied encoder settings or a new <see cref="LZ4EncoderSettings"/> instance with default settings.</value>
         public LZ4EncoderSettings Encoder { get; }
 
         /// <summary>

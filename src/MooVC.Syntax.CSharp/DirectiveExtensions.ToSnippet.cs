@@ -23,6 +23,7 @@ namespace MooVC.Syntax.CSharp
         /// Creates a snippet representation of the C# member syntax.
         /// </summary>
         /// <param name="directives">The directives.</param>
+        /// <param name="namespace">The enclosing namespace. Ordinary imports of this namespace are omitted.</param>
         /// <param name="options">The options.</param>
         /// <returns>The generated snippet.</returns>
         internal static Snippet ToSnippet(this ImmutableArray<Directive> directives, Qualifier @namespace, Snippet.Options options)

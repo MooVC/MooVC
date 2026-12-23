@@ -8,12 +8,10 @@ namespace MooVC.Syntax.Solution
     using System.Text.RegularExpressions;
     using System.Xml.Linq;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using static MooVC.Syntax.Solution.Configurations_Resources;
 
-    /// <summary>
-    /// Provides configuration-related types and utilities for managing platform targets and build settings.
-    /// </summary>
     public partial class Configurations
     {
         /// <summary>
@@ -110,14 +108,21 @@ namespace MooVC.Syntax.Solution
             /// <returns>The validation results.</returns>
             public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
             {
-                if (IsUnspecified)
-                {
-                    yield break;
-                }
+                _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
 
-                if (!_rule.IsMatch(_value))
+                return Validate();
+
+                IEnumerable<ValidationResult> Validate()
                 {
-                    yield return new ValidationResult(ValidateValueInvalid.Format(nameof(Platform), _value), new[] { nameof(Platform) });
+                    if (IsUnspecified)
+                    {
+                        yield break;
+                    }
+
+                    if (!_rule.IsMatch(_value))
+                    {
+                        yield return new ValidationResult(ValidateValueInvalid.Format(nameof(Platform), _value), new[] { nameof(Platform) });
+                    }
                 }
             }
 

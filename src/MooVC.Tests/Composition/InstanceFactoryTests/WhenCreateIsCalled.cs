@@ -2,6 +2,7 @@ namespace MooVC.Composition.InstanceFactoryTests;
 
 using Microsoft.Extensions.Configuration;
 using MooVC.Configuration;
+using static MooVC.Composition.InstanceFactory_Resources;
 using SerializationType = MooVC.Serialization.Configuration.Type;
 
 public sealed class WhenCreateIsCalled
@@ -80,8 +81,8 @@ public sealed class WhenCreateIsCalled
         Func<object> act = () => factory.Create(configuration);
 
         // Assert
-        InvalidOperationException exception = await Assert.That(act).Throws<InvalidOperationException>().And.IsNotNull();
-        _ = await Assert.That(exception.Message).Contains(typeof(object).ToString());
+        InvalidOperationException exception = await Assert.That(act).ThrowsExactly<InvalidOperationException>().And.IsNotNull();
+        _ = await Assert.That(exception.Message).IsEqualTo(CreateNoSuitableInstanceFound.Format(typeof(object)));
     }
 
     [Test]
@@ -97,8 +98,8 @@ public sealed class WhenCreateIsCalled
         Func<object> act = () => factory.Create(configuration);
 
         // Assert
-        InvalidOperationException exception = await Assert.That(act).Throws<InvalidOperationException>().And.IsNotNull();
-        _ = await Assert.That(exception.Message).Contains(typeof(object).ToString());
+        InvalidOperationException exception = await Assert.That(act).ThrowsExactly<InvalidOperationException>().And.IsNotNull();
+        _ = await Assert.That(exception.Message).IsEqualTo(CreateNoSuitableInstanceFound.Format(typeof(object)));
         _ = first.Received(ExpectedCalls).TryCreate(Arg.Is<IConfigurationSection>(section => section.Path == SelectedTypeText && section[NameKey] == SelectedName), SelectedType, out Arg.Any<object?>());
         _ = second.Received(ExpectedCalls).TryCreate(Arg.Is<IConfigurationSection>(section => section.Path == SelectedTypeText && section[NameKey] == SelectedName), SelectedType, out Arg.Any<object?>());
     }
@@ -131,11 +132,10 @@ public sealed class WhenCreateIsCalled
         var factory = new InstanceFactory<object, int>([]);
 
         // Act
-        Func<object> act = () => factory.Create(configuration);
+        Action act = () => factory.Create(configuration);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(configuration));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(configuration), CreateConfigurationRequired);
     }
 
     [Test]
@@ -209,7 +209,7 @@ public sealed class WhenCreateIsCalled
         Func<object> act = () => factory.Create(configuration);
 
         // Assert
-        InvalidOperationException exception = await Assert.That(act).Throws<InvalidOperationException>().And.IsNotNull();
+        InvalidOperationException exception = await Assert.That(act).ThrowsExactly<InvalidOperationException>().And.IsNotNull();
         _ = await Assert.That(exception.Message).Contains(nameof(Options<int>.Type));
         _ = strategy.DidNotReceiveWithAnyArgs().TryCreate(default!, default, out _);
     }

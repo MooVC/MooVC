@@ -1,15 +1,11 @@
 namespace MooVC.Syntax.CSharp
 {
     using System.Diagnostics;
-    using Ardalis.GuardClauses;
     using Fluentify;
     using MooVC.Syntax.Validation;
     using Valuify;
     using Ignore = Valuify.IgnoreAttribute;
 
-    /// <summary>
-    /// Represents an identifier token used for names in generated C# code.
-    /// </summary>
     public partial class Variable
     {
         /// <summary>
@@ -64,7 +60,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Identifier.Options" /> value.</returns>
             public static implicit operator Identifier.Options(Options options)
             {
-                Guard.Against.Conversion<Options, Identifier.Options>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Identifier.Options));
 
                 return new Identifier.Options()
                     .WithCasing(options.Casing);
@@ -77,7 +73,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Identifier.Casing" /> value.</returns>
             public static implicit operator Identifier.Casing(Options options)
             {
-                Guard.Against.Conversion<Options, Identifier.Casing>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Identifier.Casing));
 
                 return options.Casing;
             }

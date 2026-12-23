@@ -7,8 +7,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.Validation;
     using Valuify;
@@ -84,7 +84,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToStringOptionsRequired.Format(nameof(Definition)));
+            _ = options.MustNotBeNull(message: ToStringOptionsRequired.Format(nameof(Definition)));
 
             if (IsUndefined)
             {
@@ -126,6 +126,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();

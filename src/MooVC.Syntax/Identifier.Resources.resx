@@ -126,4 +126,7 @@
   <data name="ValidateValueRequired" xml:space="preserve">
     <value>The value `{0}` is not valid for `{1}`. Please use PascalCase, starting with an uppercase letter, containing only letters or digits, and excluding underscores, spaces, or reserved keywords.</value>
   </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

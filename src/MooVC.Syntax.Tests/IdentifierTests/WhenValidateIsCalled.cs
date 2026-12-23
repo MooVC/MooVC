@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.IdentifierTests;
 
 using System.ComponentModel.DataAnnotations;
+using static MooVC.Syntax.Identifier_Resources;
 
 public sealed class WhenValidateIsCalled
 {
@@ -171,5 +172,19 @@ public sealed class WhenValidateIsCalled
         _ = await Assert.That(results).HasSingleItem();
         _ = await Assert.That(results[0].MemberNames).Contains(nameof(Identifier));
         _ = await Assert.That(results[0].ErrorMessage).IsNotNull().And.IsNotEmpty();
+    }
+
+    [Test]
+    public async Task GivenNullContextThenThrowsBeforeEnumeration()
+    {
+        // Arrange
+        var subject = new Identifier(Pascal);
+        ValidationContext? validationContext = default;
+
+        // Act
+        Action act = () => subject.Validate(validationContext!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(validationContext), ValidateContextRequired);
     }
 }

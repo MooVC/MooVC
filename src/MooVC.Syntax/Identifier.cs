@@ -5,8 +5,8 @@ namespace MooVC.Syntax
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Text.RegularExpressions;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using MooVC.Syntax.Validation;
     using static MooVC.Syntax.Identifier_Resources;
@@ -47,7 +47,7 @@ namespace MooVC.Syntax
         /// <summary>
         /// Initializes a new instance of the Identifier class.
         /// </summary>
-        /// <param name="value">The value.</param>
+        /// <param name="value">The identifier text, or <see langword="null"/> for an unnamed identifier.</param>
         public Identifier(string value)
         {
             _value = value ?? string.Empty;
@@ -66,7 +66,7 @@ namespace MooVC.Syntax
         /// <returns>The string.</returns>
         public static implicit operator string(Identifier identifier)
         {
-            Guard.Against.Conversion<Identifier, string>(identifier);
+            _ = identifier.MustNotBeNullForConversionTo(typeof(string));
 
             return identifier.ToString();
         }
@@ -78,7 +78,7 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public static implicit operator Snippet(Identifier identifier)
         {
-            Guard.Against.Conversion<Identifier, Snippet>(identifier);
+            _ = identifier.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(identifier.ToString());
         }
@@ -99,7 +99,7 @@ namespace MooVC.Syntax
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Identifier)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Identifier)));
 
             if (IsUnnamed)
             {
@@ -121,18 +121,25 @@ namespace MooVC.Syntax
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if (IsUnnamed)
-            {
-                yield break;
-            }
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
 
-            const int Unspecified = 0;
+            return Validate();
 
-            if (_value is null || _value.Length == Unspecified || !_rule.IsMatch(_value))
+            IEnumerable<ValidationResult> Validate()
             {
-                yield return new ValidationResult(
-                    ValidateValueRequired.Format(_value, nameof(Identifier)),
-                    new[] { nameof(Identifier) });
+                if (IsUnnamed)
+                {
+                    yield break;
+                }
+
+                const int Unspecified = 0;
+
+                if (_value is null || _value.Length == Unspecified || !_rule.IsMatch(_value))
+                {
+                    yield return new ValidationResult(
+                        ValidateValueRequired.Format(_value, nameof(Identifier)),
+                        new[] { nameof(Identifier) });
+                }
             }
         }
 

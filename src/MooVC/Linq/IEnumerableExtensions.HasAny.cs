@@ -3,18 +3,11 @@ namespace MooVC.Linq
     using System;
     using System.Collections.Generic;
     using System.Diagnostics.CodeAnalysis;
-    using System.IO;
     using System.Linq;
     using System.Runtime.CompilerServices;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Linq.IEnumerableExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="IEnumerable{T}" />.
-    /// </summary>
-    /// <typeparam name="T">Specifies the type of elements in the enumeration.</typeparam>
     public static partial class IEnumerableExtensions
     {
         /// <summary>
@@ -50,7 +43,7 @@ namespace MooVC.Linq
         public static bool HasAny<T>(this IEnumerable<T> source, Func<T, bool> predicate)
 #endif
         {
-            _ = Guard.Against.Null(predicate, message: HasAnyPredicateRequired);
+            _ = predicate.MustNotBeNull(message: HasAnyPredicateRequired);
 
             return source is object && source.Any(predicate);
         }

@@ -3,6 +3,8 @@ namespace MooVC.Syntax.CSharp.Chaining
     using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.Diagnostics;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.CSharp.Chaining.OneDotPerLine_Resources;
 
     /// <summary>
     /// Applies chaining by breaking method-call chains into one call per line.
@@ -30,6 +32,8 @@ namespace MooVC.Syntax.CSharp.Chaining
         /// <returns>The chained line fragments.</returns>
         public ImmutableArray<string> Chain(string line, Snippet.Options options)
         {
+            _ = options.MustNotBeNull(message: ChainFormattingRequired);
+
             if (IsUnchainable(line, options))
             {
                 return ImmutableArray.Create(line);

@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.QualifierTests;
 
 using System.Collections.Immutable;
+using static MooVC.Syntax.Validation.ObjectExtensions_Resources;
 
 public sealed class WhenImplicitOperatorToSegmentArrayIsCalled
 {
@@ -11,13 +12,14 @@ public sealed class WhenImplicitOperatorToSegmentArrayIsCalled
     public async Task GivenNullQualifierThenArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Qualifier? qualifier = default;
+        Qualifier? from = default;
+        string expected = ConversionSourceRequired.Format(typeof(Qualifier), typeof(Name[]));
 
         // Act
-        Func<Name[]> result = () => qualifier;
+        Action act = () => _ = (Name[])from!;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(from), expected);
     }
 
     [Test]

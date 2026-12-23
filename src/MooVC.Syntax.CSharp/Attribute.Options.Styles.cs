@@ -3,14 +3,8 @@ namespace MooVC.Syntax.CSharp
     using Fluentify;
     using Monify;
 
-    /// <summary>
-    /// Represents a parameter signature component used by members and delegates.
-    /// </summary>
     public partial class Attribute
     {
-        /// <summary>
-        /// Defines rendering options for attribute declarations.
-        /// </summary>
         public partial class Options
         {
             /// <summary>

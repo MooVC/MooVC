@@ -7,8 +7,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Generic_Resources;
@@ -68,8 +68,11 @@ namespace MooVC.Syntax.CSharp
         public bool IsUndefined => this == Undefined;
 
         /// <summary>
-        /// Gets the variance modifier used when declaring this type parameter on an interface.
+        /// Gets the variance modifier for an interface type parameter.
         /// </summary>
+        /// <value>
+        /// <c>in</c> for contravariance, <c>out</c> for covariance, or <see cref="Variances.None" /> for invariance.
+        /// </value>
         public Variances Variance { get; internal set; } = Variances.None;
 
         /// <summary>
@@ -79,7 +82,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Generic generic)
         {
-            Guard.Against.Conversion<Generic, string>(generic);
+            _ = generic.MustNotBeNullForConversionTo(typeof(string));
 
             return generic.ToString();
         }
@@ -91,14 +94,19 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Generic generic)
         {
-            Guard.Against.Conversion<Generic, Snippet>(generic);
+            _ = generic.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(generic);
         }
 
+        /// <summary>
+        /// Creates a generic type parameter from its name.
+        /// </summary>
+        /// <param name="name">The name used to declare the type parameter.</param>
+        /// <returns>A type parameter with no constraints or variance modifier.</returns>
         public static implicit operator Generic(Name name)
         {
-            Guard.Against.Conversion<Name, Generic>(name);
+            _ = name.MustNotBeNullForConversionTo(typeof(Generic));
 
             return new Generic()
                 .Named(name);
@@ -136,7 +144,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Qualification.Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Generic)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Generic)));
 
             if (Constraints.IsDefaultOrEmpty)
             {
@@ -158,6 +166,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();

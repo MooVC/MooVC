@@ -1,8 +1,8 @@
 namespace MooVC.Syntax.CSharp
 {
     using System;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using MooVC.Syntax.Validation;
     using static MooVC.Syntax.CSharp.Scopes_Resources;
@@ -57,7 +57,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Scopes scope)
         {
-            Guard.Against.Conversion<Scopes, string>(scope);
+            _ = scope.MustNotBeNullForConversionTo(typeof(string));
 
             return scope.ToString();
         }
@@ -69,7 +69,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Scopes scope)
         {
-            Guard.Against.Conversion<Scopes, Snippet>(scope);
+            _ = scope.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(scope.ToString());
         }
@@ -82,15 +82,15 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The combined accessibility modifier.</returns>
         public static Scopes operator +(Scopes left, Scopes right)
         {
-            _ = Guard.Against.Null(left, message: PlusOperatorLeftRequired.Format(nameof(Scopes), right));
-            _ = Guard.Against.Null(right, message: PlusOperatorRightRequired.Format(nameof(Scopes), left));
+            _ = left.MustNotBeNull(message: PlusOperatorLeftRequired.Format(nameof(Scopes), right));
+            _ = right.MustNotBeNull(message: PlusOperatorRightRequired.Format(nameof(Scopes), left));
 
             if (IsPrivateProtected(left, right) || IsProtectedInternal(left, right))
             {
                 return new Scopes($"{left} {right}");
             }
 
-            throw new InvalidOperationException(PlusOperatorNotSupported);
+            throw new InvalidOperationException(PlusOperatorNotSupported.Format(left, right));
         }
 
         /// <summary>
@@ -172,6 +172,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The string representation of the scope, or string.Empty if the instance matches the implied.</returns>
         public string ToString(Scopes implied)
         {
+            _ = implied.MustNotBeNull(message: RenderImpliedScopeRequired);
+
             if (this == implied)
             {
                 return string.Empty;

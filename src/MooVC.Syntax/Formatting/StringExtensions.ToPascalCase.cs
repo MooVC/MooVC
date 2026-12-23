@@ -1,12 +1,9 @@
 namespace MooVC.Syntax.Formatting
 {
     using System.Globalization;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Syntax.Formatting.StringExtensions_Resources;
 
-    /// <summary>
-    /// Represents a formatting helper string extensions.
-    /// </summary>
     public static partial class StringExtensions
     {
         /// <summary>
@@ -16,7 +13,7 @@ namespace MooVC.Syntax.Formatting
         /// <returns>The string.</returns>
         public static string ToPascalCase(this string value)
         {
-            _ = Guard.Against.NullOrWhiteSpace(value, message: ToPascalCaseValueRequired);
+            _ = value.MustNotBeNullOrWhiteSpace(input => CreateArgumentException(input, nameof(value), ToPascalCaseValueRequired));
 
             return ToCased(value, character => char.ToUpper(character, CultureInfo.InvariantCulture));
         }

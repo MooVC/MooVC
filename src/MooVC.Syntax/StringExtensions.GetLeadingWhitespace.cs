@@ -1,7 +1,7 @@
 namespace MooVC.Syntax
 {
     /// <summary>
-    /// Provides helpers for string analysis used by syntax generation.
+    /// Provides methods for inspecting whitespace and converting strings to snippets and XML attributes.
     /// </summary>
     public static partial class StringExtensions
     {

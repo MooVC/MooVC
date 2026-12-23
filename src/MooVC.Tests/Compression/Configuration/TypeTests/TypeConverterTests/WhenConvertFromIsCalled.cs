@@ -38,15 +38,16 @@ public sealed class WhenConvertFromIsCalled
     }
 
     [Test]
-    public async Task GivenNullThenNotSupportedExceptionIsThrown()
+    public async Task GivenNullThenTheIdentifierPreservesTheNullValue()
     {
         // Arrange
         ComponentTypeConverter converter = TypeDescriptor.GetConverter(typeof(Type));
 
         // Act
-        Func<object?> act = () => converter.ConvertFrom(null!);
+        object? result = converter.ConvertFrom(null!);
 
         // Assert
-        _ = await Assert.That(act).Throws<NotSupportedException>();
+        _ = await Assert.That(result).IsTypeOf<Type>();
+        _ = await Assert.That((string?)(Type)result!).IsNull();
     }
 }

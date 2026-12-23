@@ -2,6 +2,7 @@
 
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using static MooVC.Syntax.CSharp.Binary_Resources;
 
 public sealed class WhenValidateIsCalled
 {
@@ -19,6 +20,20 @@ public sealed class WhenValidateIsCalled
         // Assert
         _ = await Assert.That(valid).IsTrue();
         _ = await Assert.That(results).IsEmpty();
+    }
+
+    [Test]
+    public async Task GivenNullValidationContextThenThrowsBeforeEnumeration()
+    {
+        // Arrange
+        Binary subject = Binary.Undefined;
+        ValidationContext? validationContext = default;
+
+        // Act
+        Action act = () => _ = subject.Validate(validationContext!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(validationContext), ValidateContextRequired);
     }
 
     [Test]

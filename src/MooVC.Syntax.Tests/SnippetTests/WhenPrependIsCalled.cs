@@ -1,5 +1,8 @@
 ﻿namespace MooVC.Syntax.SnippetTests;
 
+using Light.GuardClauses.Exceptions;
+using static MooVC.Syntax.Snippet_Resources;
+
 public sealed class WhenPrependIsCalled
 {
     private const string Alpha = "alpha";
@@ -30,11 +33,10 @@ public sealed class WhenPrependIsCalled
         Snippet.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = subject.Prepend(options!, Beta);
+        Action act = () => subject.Prepend(options!, Beta);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), CombineOptionsRequired);
     }
 
     [Test]
@@ -68,5 +70,62 @@ public sealed class WhenPrependIsCalled
         // Assert
         string text = result.ToString();
         _ = await Assert.That(text).IsEqualTo(expected);
+    }
+
+    [Test]
+    public async Task GivenNullSnippetsThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var subject = Snippet.From(Alpha);
+        Snippet[]? values = default;
+
+        // Act
+        Action act = () => subject.Prepend(values!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(values), CombineSnippetsRequired);
+    }
+
+    [Test]
+    public async Task GivenNullStringValuesThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var subject = Snippet.From(Alpha);
+        string[]? values = default;
+        string expected = FromValueRequired.Format(nameof(values));
+
+        // Act
+        Action act = () => subject.Prepend(values!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(values), expected);
+    }
+
+    [Test]
+    public async Task GivenNullOptionsWithSnippetsThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var subject = Snippet.From(Alpha);
+        Snippet.Options? options = default;
+
+        // Act
+        Action act = () => subject.Prepend(options!, Snippet.Empty);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), CombineOptionsRequired);
+    }
+
+    [Test]
+    public async Task GivenSnippetsContainingNullThenExistingItemExceptionIsThrown()
+    {
+        // Arrange
+        Snippet subject = Snippet.Blank;
+        Snippet[] values = [Snippet.Empty, null!];
+
+        // Act
+        Action act = () => subject.Prepend(values);
+
+        // Assert
+        await GuardAssert.Throws<ExistingItemException>(act, nameof(values), CombineSnippetsRequired);
     }
 }

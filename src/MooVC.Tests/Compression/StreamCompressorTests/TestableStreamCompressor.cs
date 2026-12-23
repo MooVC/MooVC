@@ -20,8 +20,11 @@ internal sealed class TestableStreamCompressor
 
     public CompressionLevel DecompressionLevel { get; private set; }
 
+    public bool WasStreamFactoryCalled { get; private set; }
+
     protected override Stream CreateCompressor(CompressionLevel level, Stream source)
     {
+        WasStreamFactoryCalled = true;
         CompressionLevel = level;
 
         return new GZipStream(source, level, true);
@@ -29,6 +32,7 @@ internal sealed class TestableStreamCompressor
 
     protected override Stream CreateDecompressor(CompressionLevel level, Stream source)
     {
+        WasStreamFactoryCalled = true;
         DecompressionLevel = level;
 
         return new GZipStream(source, CompressionMode.Decompress, true);

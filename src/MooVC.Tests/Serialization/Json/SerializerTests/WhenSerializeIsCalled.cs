@@ -1,41 +1,48 @@
 ﻿#if NET6_0_OR_GREATER
 namespace MooVC.Serialization.Json.SerializerTests;
 
+using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using Serializer = MooVC.Serialization.Json.Serializer;
 
 public sealed class WhenSerializeIsCalled
 {
     [Test]
-    public async Task GivenACancellationThenOperationCanceledExceptionIsThrown()
+    public async Task GivenACancelledTokenThenByteSerializationDoesNotStart()
     {
         // Arrange
-        var serializer = new Serializer();
+        IJsonTypeInfoResolver resolver = Substitute.For<IJsonTypeInfoResolver>();
+        var serializer = new Serializer(new JsonSerializerOptions { TypeInfoResolver = resolver });
         var instance = new TestClass { Property = "Test" };
         using var cancellationTokenSource = new CancellationTokenSource();
         await cancellationTokenSource.CancelAsync();
 
         // Act
-        Func<Task> act = async () => await serializer.Serialize(instance, cancellationTokenSource.Token);
+        Func<Task> act = () => serializer.Serialize(instance, cancellationTokenSource.Token);
 
         // Assert
-        _ = await Assert.That(act).Throws<OperationCanceledException>();
+        await GuardAssert.ThrowsCancellation(act, cancellationTokenSource.Token);
+        _ = resolver.DidNotReceive().GetTypeInfo(Arg.Any<Type>(), Arg.Any<JsonSerializerOptions>());
     }
 
     [Test]
-    public async Task GivenACancellationThenOperationCanceledExceptionIsThrownAsync()
+    public async Task GivenACancelledTokenThenStreamSerializationDoesNotStart()
     {
         // Arrange
-        var serializer = new Serializer();
+        IJsonTypeInfoResolver resolver = Substitute.For<IJsonTypeInfoResolver>();
+        var serializer = new Serializer(new JsonSerializerOptions { TypeInfoResolver = resolver });
         var instance = new TestClass { Property = "Test" };
         using var stream = new MemoryStream();
         using var cancellationTokenSource = new CancellationTokenSource();
         await cancellationTokenSource.CancelAsync();
 
         // Act
-        Func<Task> act = async () => await serializer.Serialize(instance, stream, cancellationTokenSource.Token);
+        Func<Task> act = () => serializer.Serialize(instance, stream, cancellationTokenSource.Token);
 
         // Assert
-        _ = await Assert.That(act).Throws<OperationCanceledException>();
+        await GuardAssert.ThrowsCancellation(act, cancellationTokenSource.Token);
+        _ = resolver.DidNotReceive().GetTypeInfo(Arg.Any<Type>(), Arg.Any<JsonSerializerOptions>());
+        _ = await Assert.That(stream.Length).IsEqualTo(0L);
     }
 
     [Test]

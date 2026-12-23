@@ -120,10 +120,10 @@
   <data name="BufferSizeRequired" xml:space="preserve">
     <value>A non-zero positive buffer size must be provided.</value>
   </data>
-  <data name="LevelRequired" xml:space="preserve">
-    <value>The compression level must be provided.</value>
-  </data>
   <data name="OptionsRequired" xml:space="preserve">
     <value>The configuration options must be provided.</value>
+  </data>
+  <data name="ReadSourceRequired" xml:space="preserve">
+    <value>Provide a readable source stream.</value>
   </data>
 </root>

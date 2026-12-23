@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.Formatting.StringExtensionsTests;
 
 using System.Globalization;
+using static MooVC.Syntax.Formatting.StringExtensions_Resources;
 
 public sealed class WhenToCamelCaseIsCalled
 {
@@ -85,8 +86,7 @@ public sealed class WhenToCamelCaseIsCalled
         Action act = () => value.ToCamelCase();
 
         // Assert
-        ArgumentException exception = await Assert.That(act).Throws<ArgumentException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(value));
+        await GuardAssert.Throws<ArgumentException>(act, nameof(value), ToCamelCaseValueRequired);
     }
 
     [Test]
@@ -99,8 +99,7 @@ public sealed class WhenToCamelCaseIsCalled
         Action act = () => value.ToCamelCase();
 
         // Assert
-        ArgumentException exception = await Assert.That(act).Throws<ArgumentException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(value));
+        await GuardAssert.Throws<ArgumentException>(act, nameof(value), ToCamelCaseValueRequired);
     }
 
     [Test]
@@ -113,8 +112,7 @@ public sealed class WhenToCamelCaseIsCalled
         Action act = () => value!.ToCamelCase();
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(value));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(value), ToCamelCaseValueRequired);
     }
 
     [Test]

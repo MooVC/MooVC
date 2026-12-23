@@ -5,12 +5,10 @@ namespace MooVC.Syntax.Solution
     using System.ComponentModel.DataAnnotations;
     using System.Text.RegularExpressions;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using static MooVC.Syntax.Solution.Folder_Resources;
 
-    /// <summary>
-    /// Represents a MSBuild solution attribute folder.
-    /// </summary>
     public partial class Folder
     {
         /// <summary>
@@ -51,14 +49,21 @@ namespace MooVC.Syntax.Solution
             /// </returns>
             public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
             {
-                if (IsRoot)
-                {
-                    yield break;
-                }
+                _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
 
-                if (_value is null || _value.Length == 0 || !_rule.IsMatch(_value))
+                return Validate();
+
+                IEnumerable<ValidationResult> Validate()
                 {
-                    yield return new ValidationResult(PathValidateValueInvalid.Format(nameof(Path), _value), new[] { nameof(Path) });
+                    if (IsRoot)
+                    {
+                        yield break;
+                    }
+
+                    if (_value is null || _value.Length == 0 || !_rule.IsMatch(_value))
+                    {
+                        yield return new ValidationResult(PathValidateValueInvalid.Format(nameof(Path), _value), new[] { nameof(Path) });
+                    }
                 }
             }
         }

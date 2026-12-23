@@ -68,5 +68,14 @@ namespace MooVC.Syntax {
                 return ResourceManager.GetString("OptionsRequired", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The snippets to stack cannot include a null snippet..
+        /// </summary>
+        internal static string StackSnippetsRequired {
+            get {
+                return ResourceManager.GetString("StackSnippetsRequired", resourceCulture);
+            }
+        }
     }
 }

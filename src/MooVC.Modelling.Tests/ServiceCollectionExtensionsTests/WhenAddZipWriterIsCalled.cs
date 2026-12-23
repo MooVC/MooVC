@@ -5,11 +5,26 @@ using System.IO.Compression;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using static MooVC.Modelling.ServiceCollectionExtensions_Resources;
 
 public sealed class WhenAddZipWriterIsCalled
 {
     private const CompressionLevel CustomCompressionLevel = CompressionLevel.NoCompression;
     private const string ZipKey = "Zip";
+
+    [Test]
+    public async Task GivenConfigurationAndNullServicesThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        IServiceCollection? services = default;
+        IConfiguration configuration = Substitute.For<IConfiguration>();
+
+        // Act
+        Action act = () => services!.AddZipWriter(configuration);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(services), ServiceCollectionRequired);
+    }
 
     [Test]
     public async Task GivenConfigurationThenOptionsAreBound()
@@ -43,7 +58,7 @@ public sealed class WhenAddZipWriterIsCalled
         Action action = () => services.AddZipWriter();
 
         // Assert
-        _ = await Assert.That(action).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(action, nameof(services), ServiceCollectionRequired);
     }
 
     [Test]
@@ -57,7 +72,7 @@ public sealed class WhenAddZipWriterIsCalled
         Action action = () => services.AddZipWriter(configuration);
 
         // Assert
-        _ = await Assert.That(action).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(action, nameof(configuration), ConfigurationRequired);
     }
 
     [Test]

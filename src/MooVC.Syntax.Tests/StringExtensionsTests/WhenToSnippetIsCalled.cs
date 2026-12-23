@@ -1,5 +1,7 @@
 namespace MooVC.Syntax.StringExtensionsTests;
 
+using static MooVC.Syntax.StringExtensions_Resources;
+
 public sealed class WhenToSnippetIsCalled
 {
     private const int MultiLineCount = 3;
@@ -90,11 +92,10 @@ public sealed class WhenToSnippetIsCalled
         IEnumerable<string>? lines = default;
 
         // Act
-        Func<Snippet> act = () => _ = lines!.ToSnippet();
+        Action act = () => lines!.ToSnippet();
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(lines));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(lines), ToSnippetLinesRequired);
     }
 
     [Test]
@@ -105,11 +106,10 @@ public sealed class WhenToSnippetIsCalled
         Snippet.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = lines.ToSnippet(options!);
+        Action act = () => lines.ToSnippet(options!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), ToSnippetOptionsRequired);
     }
 
     [Test]

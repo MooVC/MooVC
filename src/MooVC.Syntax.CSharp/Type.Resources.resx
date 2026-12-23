@@ -141,4 +141,10 @@
   <data name="OptionsSnippetsRequired" xml:space="preserve">
     <value>The snippet options must be provided.</value>
   </data>
+  <data name="ValidateContainerInvalid" xml:space="preserve">
+    <value>Extension blocks must be declared in a non-generic, top-level static class.</value>
+  </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

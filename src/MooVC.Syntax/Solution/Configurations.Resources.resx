@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
   <data name="ValidateValueInvalid" xml:space="preserve">
     <value>The value of `{1}` provided for the `{0}` does not adhere to the required standard. The name may use letters, numbers, spaces, hyphens, underscores, and dots, but must not have any leading or trailing spaces.</value>
   </data>

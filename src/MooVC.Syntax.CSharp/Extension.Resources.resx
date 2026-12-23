@@ -120,8 +120,8 @@
   <data name="ToSnippetOptionsRequired" xml:space="preserve">
     <value>The `{0}` formatting options must be provided.</value>
   </data>
-  <data name="ValidateContainerInvalid" xml:space="preserve">
-    <value>Extension blocks must be declared in a non-generic, top-level static class.</value>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
   </data>
   <data name="ValidateMethodsInvalid" xml:space="preserve">
     <value>Extension methods must use implicit or static extensibility.</value>

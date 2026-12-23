@@ -61,6 +61,15 @@ namespace MooVC.Syntax.Solution {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The `{1}` value of `{2}` provided for the `{0}` is invalid. The value must be relative (i.e. not include a drive letter or UNC path), use folder separators between segments, and have no leading slash, no empty segments, and no invalid characters such as &lt; &gt; : &quot; | ? *..
         /// </summary>
         internal static string ValidateValueInvalid {

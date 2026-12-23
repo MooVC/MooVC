@@ -88,11 +88,29 @@ namespace MooVC.Serialization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide a readable source stream..
+        /// </summary>
+        internal static string ReadSourceRequired {
+            get {
+                return ResourceManager.GetString("ReadSourceRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The stream to which the data is to be serialized must be provided..
         /// </summary>
         internal static string SerializeAsyncTargetRequired {
             get {
                 return ResourceManager.GetString("SerializeAsyncTargetRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a writable target stream..
+        /// </summary>
+        internal static string WriteTargetRequired {
+            get {
+                return ResourceManager.GetString("WriteTargetRequired", resourceCulture);
             }
         }
     }

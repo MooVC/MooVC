@@ -4,14 +4,8 @@ namespace MooVC.Syntax.CSharp
     using Fluentify;
     using Monify;
 
-    /// <summary>
-    /// Represents a symbol reference, including qualification and generic arguments.
-    /// </summary>
     public partial class Qualification
     {
-        /// <summary>
-        /// Defines rendering options used when composing symbol references.
-        /// </summary>
         public partial class Options
         {
             /// <summary>

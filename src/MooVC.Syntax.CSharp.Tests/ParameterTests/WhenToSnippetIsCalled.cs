@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.ParameterTests;
 
+using static MooVC.Syntax.CSharp.Parameter_Resources;
+
 public sealed class WhenToSnippetIsCalled
 {
     [Test]
@@ -7,12 +9,16 @@ public sealed class WhenToSnippetIsCalled
     {
         // Arrange
         Parameter parameter = ParameterTestsData.Create();
+        Parameter.Options? options = default;
 
         // Act
-        Func<string> action = () => parameter.ToSnippet(options: default);
+        Action act = () => _ = parameter.ToSnippet(options!);
 
         // Assert
-        _ = await Assert.That(action).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToStringOptionsRequired.Format(typeof(Parameter)));
     }
 
     [Test]

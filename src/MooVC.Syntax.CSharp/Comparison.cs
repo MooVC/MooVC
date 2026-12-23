@@ -3,9 +3,8 @@ namespace MooVC.Syntax.CSharp
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
-    using Ardalis.GuardClauses;
     using Fluentify;
-    using MooVC.Syntax.Validation;
+    using Light.GuardClauses;
     using Valuify;
     using static MooVC.Syntax.CSharp.Comparison_Resources;
     using Ignore = Valuify.IgnoreAttribute;
@@ -62,15 +61,21 @@ namespace MooVC.Syntax.CSharp
         public Scopes Scope { get; internal set; } = Scopes.Public;
 
         /// <summary>
-        /// Gets the subject symbol.
+        /// Gets the type of the right operand.
         /// </summary>
-        /// <remarks>When set to Symbol.Undefined, the containing type is used.</remarks>
+        /// <value>The operand type, or <see cref="Symbol.Undefined" /> to match the containing type.</value>
         [Descriptor("To")]
         public Symbol Subject { get; internal set; } = Symbol.Undefined;
 
+        /// <summary>
+        /// Creates an equality or relational operator declaration.
+        /// </summary>
+        /// <param name="comparison">The method body and the comparison operator to declare.</param>
+        /// <returns>A comparison declaration that uses the containing type for its operands by default.</returns>
         public static implicit operator Comparison((Snippet Body, Types Type) comparison)
         {
-            Guard.Against.Conversion<(Snippet Body, Types Type), Comparison>(comparison);
+            _ = comparison.Body.MustNotBeNull(message: OperatorBodyRequired);
+            _ = comparison.Type.MustNotBeNull(message: OperatorTypeRequired);
 
             return new Comparison()
                 .WithBody(comparison.Body)
@@ -105,8 +110,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Type.Options options, Type type)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Comparison)));
-            _ = Guard.Against.Null(type, message: ToSnippetTypeRequired.Format(nameof(Types), nameof(Comparison)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Comparison)));
+            _ = type.MustNotBeNull(message: ToSnippetTypeRequired.Format(nameof(Type), nameof(Comparison)));
 
             return ToSnippet(type.Declaration, options);
         }
@@ -119,9 +124,16 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if (Body.IsEmpty)
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
+            return Validate();
+
+            IEnumerable<ValidationResult> Validate()
             {
-                yield return new ValidationResult(ValidateBodyRequired.Format(nameof(Body), nameof(Comparison)), new[] { nameof(Body) });
+                if (Body.IsEmpty)
+                {
+                    yield return new ValidationResult(ValidateBodyRequired.Format(nameof(Body), nameof(Comparison)), new[] { nameof(Body) });
+                }
             }
         }
 

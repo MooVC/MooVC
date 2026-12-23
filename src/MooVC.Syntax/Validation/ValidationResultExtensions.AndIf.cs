@@ -4,14 +4,12 @@ namespace MooVC.Syntax.Validation
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
 
-    /// <summary>
-    /// Provides extension methods for conditionally chaining validation operations on existing validation results.
-    /// </summary>
     public static partial class ValidationResultExtensions
     {
         /// <summary>
         /// Conditionally validates a child object and appends results when the supplied flag is satisfied.
         /// </summary>
+        /// <typeparam name="T">The type of the child object to validate.</typeparam>
         /// <param name="preceding">The existing validation results and validation context.</param>
         /// <param name="isSatisified">A value indicating whether validation should run.</param>
         /// <param name="memberName">The member name used when creating the child validation context.</param>
@@ -30,6 +28,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Conditionally validates child objects and appends results when the supplied flag is satisfied.
         /// </summary>
+        /// <typeparam name="T">The type of each child object in <paramref name="validatables"/>.</typeparam>
         /// <param name="preceding">The existing validation results and validation context.</param>
         /// <param name="isSatisified">A value indicating whether validation should run.</param>
         /// <param name="memberName">The member name used when creating each child validation context.</param>
@@ -48,6 +47,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Conditionally validates a child object and appends results when the supplied delegate evaluates to <see langword="true" />.
         /// </summary>
+        /// <typeparam name="T">The type of the child object to validate.</typeparam>
         /// <param name="preceding">The existing validation results and validation context.</param>
         /// <param name="condition">A delegate that determines whether validation should run.</param>
         /// <param name="memberName">The member name used when creating the child validation context.</param>
@@ -66,6 +66,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Conditionally validates child objects and appends results when the supplied delegate evaluates to <see langword="true" />.
         /// </summary>
+        /// <typeparam name="T">The type of each child object in <paramref name="validatables"/>.</typeparam>
         /// <param name="preceding">The existing validation results and validation context.</param>
         /// <param name="condition">A delegate that determines whether validation should run.</param>
         /// <param name="memberName">The member name used when creating each child validation context.</param>
@@ -84,6 +85,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Conditionally validates a child object, applies a predicate, and appends the produced results.
         /// </summary>
+        /// <typeparam name="T">The type of the child object to validate.</typeparam>
         /// <param name="preceding">The existing validation results and validation context.</param>
         /// <param name="isSatisified">A value indicating whether validation should run.</param>
         /// <param name="memberName">The member name used when creating the child validation context.</param>
@@ -104,6 +106,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Conditionally validates child objects, applies a predicate to each, and appends the produced results.
         /// </summary>
+        /// <typeparam name="T">The type of each child object in <paramref name="validatables"/>.</typeparam>
         /// <param name="preceding">The existing validation results and validation context.</param>
         /// <param name="isSatisified">A value indicating whether validation should run.</param>
         /// <param name="memberName">The member name used when creating each child validation context.</param>
@@ -124,6 +127,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Conditionally validates a child object, applies a predicate, and appends the produced results.
         /// </summary>
+        /// <typeparam name="T">The type of the child object to validate.</typeparam>
         /// <param name="preceding">The existing validation results and validation context.</param>
         /// <param name="condition">A delegate that determines whether validation should run.</param>
         /// <param name="memberName">The member name used when creating the child validation context.</param>
@@ -144,6 +148,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Conditionally validates child objects, applies a predicate to each, and appends the produced results.
         /// </summary>
+        /// <typeparam name="T">The type of each child object in <paramref name="validatables"/>.</typeparam>
         /// <param name="preceding">The existing validation results and validation context.</param>
         /// <param name="condition">A delegate that determines whether validation should run.</param>
         /// <param name="memberName">The member name used when creating each child validation context.</param>

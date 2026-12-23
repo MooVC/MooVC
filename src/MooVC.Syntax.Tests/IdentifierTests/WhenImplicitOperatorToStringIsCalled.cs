@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.IdentifierTests;
 
 using MooVC.Syntax.Formatting;
+using static MooVC.Syntax.Validation.ObjectExtensions_Resources;
 
 public sealed class WhenImplicitOperatorToStringIsCalled
 {
@@ -51,13 +52,14 @@ public sealed class WhenImplicitOperatorToStringIsCalled
     public async Task GivenNullSubjectThenArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Identifier? identifier = default;
+        Identifier? from = default;
+        string expected = ConversionSourceRequired.Format(typeof(Identifier), typeof(string));
 
         // Act
-        Func<string> result = () => identifier;
+        Action act = () => _ = (string)from!;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(from), expected);
     }
 
     [Test]

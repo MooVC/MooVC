@@ -120,4 +120,7 @@
   <data name="CompressorsRequired" xml:space="preserve">
     <value>The compression strategies must be provided.</value>
   </data>
+  <data name="CreateConfigurationRequired" xml:space="preserve">
+    <value>Provide the configuration for the requested type.</value>
+  </data>
 </root>

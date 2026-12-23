@@ -6,8 +6,8 @@ namespace MooVC.Syntax.CSharp
     using System.Diagnostics;
     using System.Linq;
     using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
     using Valuify;
@@ -111,7 +111,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Result result)
         {
-            Guard.Against.Conversion<Result, string>(result);
+            _ = result.MustNotBeNullForConversionTo(typeof(string));
 
             return result.ToString();
         }
@@ -123,7 +123,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Result result)
         {
-            Guard.Against.Conversion<Result, Snippet>(result);
+            _ = result.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(result.ToString());
         }
@@ -135,7 +135,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Result" /> value.</returns>
         public static implicit operator Result(Symbol type)
         {
-            Guard.Against.Conversion<Symbol, Result>(type);
+            _ = type.MustNotBeNullForConversionTo(typeof(Result));
 
             return new Result()
                 .OfType(type);
@@ -148,7 +148,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Result" /> value.</returns>
         public static implicit operator Result(CType type)
         {
-            Guard.Against.Conversion<CType, Result>(type);
+            _ = type.MustNotBeNullForConversionTo(typeof(Result));
 
             return new Result()
                 .OfType(type);
@@ -184,7 +184,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The return signature snippet.</returns>
         public Snippet ToSnippet(Qualification.Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Result)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Result)));
 
             if (IsUndefined)
             {
@@ -211,6 +211,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (Modifier == Modifiers.None && Type == Symbol.Undefined)
             {
                 return Enumerable.Empty<ValidationResult>();

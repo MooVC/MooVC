@@ -2,7 +2,7 @@ namespace MooVC.Serialization.Composition
 {
     using System.Collections.Generic;
     using System.Diagnostics.CodeAnalysis;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using Microsoft.Extensions.Configuration;
     using MooVC.Composition;
     using MooVC.Compression;
@@ -15,6 +15,7 @@ namespace MooVC.Serialization.Composition
     /// <summary>
     /// Represents a factory that creates instances of <see cref="Serializer"/> based on a given configuration and type.
     /// </summary>
+    /// <typeparam name="TOptions">The type of settings read from the <c>Settings</c> section for this serializer.</typeparam>
     public abstract class Factory<TOptions>
         : IInstanceStrategy<ISerializer, Serialization>
         where TOptions : class
@@ -27,7 +28,7 @@ namespace MooVC.Serialization.Composition
         /// <param name="compressors">The compressors to use.</param>
         protected Factory(IEnumerable<IInstanceStrategy<ICompressor, Compression>> compressors)
         {
-            _compressors = Guard.Against.Null(compressors, message: CompressorsRequired);
+            _compressors = compressors.MustNotBeNull(message: CompressorsRequired);
         }
 
         /// <summary>
@@ -47,7 +48,7 @@ namespace MooVC.Serialization.Composition
         {
             if (IsExpectedType(type))
             {
-                _ = Guard.Against.Null(configuration, nameof(configuration));
+                _ = configuration.MustNotBeNull(message: CreateConfigurationRequired);
 
                 IConfigurationSection compression = configuration.GetSection(nameof(Serializer<TOptions>.Compression));
                 Compression compressionType = compression.GetValue(nameof(CompressionOptions.Type), new CompressionOptions().Type);

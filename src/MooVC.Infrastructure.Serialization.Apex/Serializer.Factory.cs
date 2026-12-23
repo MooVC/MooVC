@@ -1,8 +1,6 @@
 ﻿namespace MooVC.Infrastructure.Serialization.Apex;
 
-using System.Diagnostics.CodeAnalysis;
 using global::Apex.Serialization;
-using Microsoft.Extensions.Configuration;
 using MooVC.Composition;
 using MooVC.Compression;
 using MooVC.Serialization;

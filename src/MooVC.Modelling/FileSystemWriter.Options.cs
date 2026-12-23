@@ -1,10 +1,9 @@
 namespace MooVC.Modelling
 {
     using System.Diagnostics;
+    using Light.GuardClauses;
+    using static MooVC.Modelling.FileSystemWriter_Resources;
 
-    /// <summary>
-    /// Writes generated modelling files to the local file system.
-    /// </summary>
     public partial class FileSystemWriter
     {
         /// <summary>
@@ -37,12 +36,13 @@ namespace MooVC.Modelling
             /// <param name="bufferSize">The size of the file buffer to use.</param>
             public Options(int bufferSize)
             {
-                BufferSize = bufferSize;
+                BufferSize = bufferSize.MustNotBeNegative(message: FileBufferSizeInvalid);
             }
 
             /// <summary>
             /// Gets or sets the size of the file buffer to use.
             /// </summary>
+            /// <value>The buffer size in bytes for each output file. The default is 4096 bytes.</value>
             public int BufferSize { get; set; }
 
             private string GetDebuggerDisplay()

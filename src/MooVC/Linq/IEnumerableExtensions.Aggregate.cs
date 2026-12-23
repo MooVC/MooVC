@@ -2,15 +2,10 @@ namespace MooVC.Linq
 {
     using System;
     using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
 
     /// <summary>
-    /// Provides extensions relating to <see cref="IEnumerable{T}" />.
+    /// Provides extension methods for working with sequences of elements.
     /// </summary>
-    /// <typeparam name="T">Specifies the type of elements in the enumeration.</typeparam>
     public static partial class IEnumerableExtensions
     {
         /// <summary>

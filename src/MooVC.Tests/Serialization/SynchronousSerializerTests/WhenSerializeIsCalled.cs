@@ -2,9 +2,24 @@
 
 using System.IO;
 using MooVC.Compression;
+using static MooVC.Serialization.Serializer_Resources;
 
 public sealed class WhenSerializeIsCalled
 {
+    [Test]
+    public async Task GivenAReadOnlyTargetThenAnArgumentExceptionIsThrown()
+    {
+        // Arrange
+        var serializer = new TestableSynchronousSerializer();
+        using var target = new MemoryStream([], writable: false);
+
+        // Act
+        Func<Task> act = () => serializer.Serialize(string.Empty, target, CancellationToken.None);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentException>(act, nameof(target), WriteTargetRequired);
+    }
+
     [Test]
     public async Task GivenACompressorThenCompressAsyncIsInvoked()
     {
@@ -105,7 +120,6 @@ public sealed class WhenSerializeIsCalled
         Func<Task> act = async () => await serializer.Serialize(instance, target!, CancellationToken.None);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(target));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(target), SerializeAsyncTargetRequired);
     }
 }

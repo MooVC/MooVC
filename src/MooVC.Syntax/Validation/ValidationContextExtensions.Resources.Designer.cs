@@ -22,9 +22,6 @@ namespace MooVC.Syntax.Validation {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    /// <summary>
-    /// Represents the ValidationContextExtensions_Resources.
-    /// </summary>
     internal class ValidationContextExtensions_Resources {
         
         private static global::System.Resources.ResourceManager resourceMan;
@@ -32,9 +29,6 @@ namespace MooVC.Syntax.Validation {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        /// <summary>
-        /// Initializes a new instance of the ValidationContextExtensions_Resources class.
-        /// </summary>
         internal ValidationContextExtensions_Resources() {
         }
         
@@ -66,6 +60,15 @@ namespace MooVC.Syntax.Validation {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the condition that determines whether to validate the member..
+        /// </summary>
+        internal static string IncludeConditionRequired {
+            get {
+                return ResourceManager.GetString("IncludeConditionRequired", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to The name of the member of type `{0}` to validate must be provided..
         /// </summary>

@@ -1,6 +1,5 @@
 namespace MooVC.Syntax.CSharp
 {
-    using Ardalis.GuardClauses;
     using Fluentify;
     using Monify;
     using MooVC.Syntax.Validation;
@@ -42,11 +41,11 @@ namespace MooVC.Syntax.CSharp
         /// <summary>
         /// Defines an implicit conversion from <see cref="New" /> to <see cref="string" />.
         /// </summary>
-        /// <param name="@new">The <see cref="New" /> value to convert.</param>
+        /// <param name="new">The <see cref="New" /> value to convert.</param>
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(New @new)
         {
-            Guard.Against.Conversion<New, string>(@new);
+            _ = @new.MustNotBeNullForConversionTo(typeof(string));
 
             return @new.ToString();
         }
@@ -54,11 +53,11 @@ namespace MooVC.Syntax.CSharp
         /// <summary>
         /// Defines an implicit conversion from <see cref="New" /> to <see cref="Snippet" />.
         /// </summary>
-        /// <param name="@new">The <see cref="New" /> value to convert.</param>
+        /// <param name="new">The <see cref="New" /> value to convert.</param>
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(New @new)
         {
-            Guard.Against.Conversion<New, Snippet>(@new);
+            _ = @new.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(@new.ToString());
         }

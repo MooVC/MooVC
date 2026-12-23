@@ -6,6 +6,21 @@ using System.Linq;
 public sealed class WhenExtractIsCalled
 {
     [Test]
+    public async Task GivenACountAboveTheIntegerRangeThenAllAvailableMembersAreReturned()
+    {
+        // Arrange
+        int[] expected = [1, 2];
+        var source = new ConcurrentQueue<int>(expected);
+
+        // Act
+        IReadOnlyList<int> actual = source.Extract(ulong.MaxValue);
+
+        // Assert
+        _ = await Assert.That(actual).IsEquivalentTo(expected);
+        _ = await Assert.That(source).IsEmpty();
+    }
+
+    [Test]
     [Arguments(1)]
     [Arguments(10)]
     [Arguments(25)]

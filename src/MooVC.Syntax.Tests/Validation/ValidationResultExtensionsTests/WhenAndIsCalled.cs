@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.Validation.ValidationResultExtensionsTests;
 
 using System.ComponentModel.DataAnnotations;
+using static MooVC.Syntax.Validation.ValidationContextExtensions_Resources;
 
 public sealed class WhenAndIsCalled
 {
@@ -111,6 +112,22 @@ public sealed class WhenAndIsCalled
 
         ValidationResult[] results = [.. actual.Results];
         _ = await Assert.That(results).IsEquivalentTo([initial, additionalValidatable.Results.Single()]);
+    }
+
+    [Test]
+    public async Task GivenNullPrecedingResultsThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var validatable = new StubValidatable();
+        IEnumerable<ValidationResult>? results = default;
+        var preceding = (results!, new ValidationContext(validatable));
+        string expected = IncludeResultsRequired.Format(nameof(validatable), typeof(StubValidatable));
+
+        // Act
+        Action act = () => preceding.And(nameof(validatable), validatable);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(results), expected);
     }
 
     private sealed class StubValidatable : IValidatableObject

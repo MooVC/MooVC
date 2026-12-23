@@ -126,4 +126,13 @@
   <data name="OptionsSnippetsRequired" xml:space="preserve">
     <value>The snippet options must be provided.</value>
   </data>
+  <data name="QualificationNameRequired" xml:space="preserve">
+    <value>Provide the name to qualify.</value>
+  </data>
+  <data name="QualificationQualifierRequired" xml:space="preserve">
+    <value>Provide the qualifier for the name.</value>
+  </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

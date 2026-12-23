@@ -3,10 +3,9 @@ namespace MooVC.Syntax.CSharp
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Formatting;
-    using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Unary_Resources;
     using Concept = MooVC.Syntax.CSharp.Type;
@@ -52,8 +51,9 @@ namespace MooVC.Syntax.CSharp
         public bool IsUndefined => this == Undefined;
 
         /// <summary>
-        /// Gets the operand, which defaults to the containing type with a camel-cased name.
+        /// Gets the operand of the unary operator.
         /// </summary>
+        /// <value>The parameter declaration, defaulting to the containing type and its camel-cased name.</value>
         public Parameter Operand { get; internal set; } = Parameter.Undefined;
 
         /// <summary>
@@ -63,8 +63,9 @@ namespace MooVC.Syntax.CSharp
         public Types Operator { get; internal set; } = Types.Unspecified;
 
         /// <summary>
-        /// Gets the result type, which defaults to the containing type.
+        /// Gets the return type of the operator.
         /// </summary>
+        /// <value>The declared return type, or <see cref="Symbol.Undefined" /> to use the containing type.</value>
         public Symbol Result { get; internal set; } = Symbol.Undefined;
 
         /// <summary>
@@ -73,9 +74,15 @@ namespace MooVC.Syntax.CSharp
         /// <value>The scope.</value>
         public Scopes Scope { get; internal set; } = Scopes.Public;
 
+        /// <summary>
+        /// Creates a unary operator declaration from its implementation and operator kind.
+        /// </summary>
+        /// <param name="unary">The method body and the unary operator to declare.</param>
+        /// <returns>A declaration whose operand and result types default to the containing type.</returns>
         public static implicit operator Unary((Snippet Body, Types Type) unary)
         {
-            Guard.Against.Conversion<(Snippet Body, Types Type), Unary>(unary);
+            _ = unary.Body.MustNotBeNull(message: OperatorBodyRequired);
+            _ = unary.Type.MustNotBeNull(message: OperatorTypeRequired);
 
             return new Unary()
                 .WithBody(unary.Body)
@@ -110,8 +117,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Snippet.Options options, Concept type)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Unary)));
-            _ = Guard.Against.Null(type, message: ToSnippetTypeRequired.Format(typeof(Types), typeof(Unary)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Unary)));
+            _ = type.MustNotBeNull(message: ToSnippetTypeRequired.Format(nameof(Type), nameof(Unary)));
 
             return Render(type.Declaration, Type.Options.Default.WithSnippets(options));
         }
@@ -123,7 +130,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet, or an empty snippet when a type is missing.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Unary)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Unary)));
 
             return Render(Declaration.Unspecified, options);
         }
@@ -136,16 +143,29 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if (Body.IsEmpty)
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
+            return Validate();
+
+            IEnumerable<ValidationResult> Validate()
             {
-                yield return new ValidationResult(ValidateBodyRequired.Format(nameof(Body), typeof(Unary)), new[] { nameof(Body) });
+                if (Body.IsEmpty)
+                {
+                    yield return new ValidationResult(ValidateBodyRequired.Format(nameof(Body), typeof(Unary)), new[] { nameof(Body) });
+                }
             }
         }
 
+        /// <summary>
+        /// Renders the unary operator as a member of its containing type.
+        /// </summary>
+        /// <param name="options">The formatting options for the containing type.</param>
+        /// <param name="type">The containing type used when the operand or return type is unspecified.</param>
+        /// <returns>The operator declaration, or an empty snippet if the operator is undefined.</returns>
         internal Snippet ToSnippet(Type.Options options, Concept type)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Unary)));
-            _ = Guard.Against.Null(type, message: ToSnippetTypeRequired.Format(typeof(Types), typeof(Unary)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Unary)));
+            _ = type.MustNotBeNull(message: ToSnippetTypeRequired.Format(nameof(Type), nameof(Unary)));
 
             return Render(type.Declaration, options);
         }

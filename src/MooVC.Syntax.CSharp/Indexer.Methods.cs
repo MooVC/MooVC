@@ -1,16 +1,13 @@
 namespace MooVC.Syntax.CSharp
 {
     using System.Diagnostics;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Indexer_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
-    /// <summary>
-    /// Represents an indexer declaration model.
-    /// </summary>
     public partial class Indexer
     {
         /// <summary>
@@ -78,7 +75,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="string" /> value.</returns>
             public static implicit operator string(Methods methods)
             {
-                Guard.Against.Conversion<Methods, string>(methods);
+                _ = methods.MustNotBeNullForConversionTo(typeof(string));
 
                 return methods.ToString();
             }
@@ -90,7 +87,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Snippet" /> value.</returns>
             public static implicit operator Snippet(Methods methods)
             {
-                Guard.Against.Conversion<Methods, Snippet>(methods);
+                _ = methods.MustNotBeNullForConversionTo(typeof(Snippet));
 
                 return Snippet.From(methods);
             }
@@ -122,7 +119,8 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The rendered accessors.</returns>
             public Snippet ToSnippet(Snippet.Options options, Scopes scope)
             {
-                _ = Guard.Against.Null(options, message: MethodsToStringOptionsRequired.Format(nameof(Methods)));
+                _ = options.MustNotBeNull(message: MethodsToStringOptionsRequired.Format(nameof(Methods)));
+                _ = scope.MustNotBeNull(message: AccessorScopeRequired);
 
                 Scopes getterScope = GetterScope == scope ? Scopes.Unspecified : GetterScope;
                 Snippet get = HasGetter ? Format("get", options, Get, getterScope) : Snippet.Empty;

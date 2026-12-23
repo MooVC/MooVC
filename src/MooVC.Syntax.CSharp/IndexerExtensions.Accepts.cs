@@ -2,7 +2,8 @@ namespace MooVC.Syntax.CSharp
 {
     using System;
     using System.Collections.Immutable;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.CSharp.IndexerExtensions_Resources;
 
     public static partial class IndexerExtensions
     {
@@ -14,8 +15,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The updated indexer.</returns>
         public static Indexer Accepts(this Indexer subject, Parameter value)
         {
-            _ = Guard.Against.Null(subject);
-            _ = Guard.Against.Null(value);
+            _ = subject.MustNotBeNull(message: AcceptsIndexerRequired);
+            _ = value.MustNotBeNull(message: AcceptsParameterRequired);
 
             ImmutableArray<Parameter> parameters = value.IsUndefined
                 ? ImmutableArray<Parameter>.Empty
@@ -32,7 +33,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The updated indexer.</returns>
         public static Indexer Accepts(this Indexer subject, Func<Parameter, Parameter> builder)
         {
-            _ = Guard.Against.Null(subject);
+            _ = subject.MustNotBeNull(message: AcceptsIndexerRequired);
 
             return subject.Accepts(subject.Parameter, builder);
         }
@@ -46,8 +47,9 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The updated indexer.</returns>
         public static Indexer Accepts(this Indexer subject, Parameter instance, Func<Parameter, Parameter> builder)
         {
-            _ = Guard.Against.Null(subject);
-            _ = Guard.Against.Null(builder);
+            _ = subject.MustNotBeNull(message: AcceptsIndexerRequired);
+            _ = instance.MustNotBeNull(message: AcceptsParameterRequired);
+            _ = builder.MustNotBeNull(message: AcceptsBuilderRequired);
 
             return subject.Accepts(builder(instance));
         }
@@ -60,8 +62,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The updated indexer.</returns>
         public static Indexer Accepts(this Indexer subject, params Parameter[] parameters)
         {
-            _ = Guard.Against.Null(subject);
-            _ = Guard.Against.Null(parameters);
+            _ = subject.MustNotBeNull(message: AcceptsIndexerRequired);
+            _ = parameters.MustNotContainNull(message: AcceptsParametersRequired);
 
             return subject.With(parameters: () => ImmutableArray.CreateRange(parameters));
         }

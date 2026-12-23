@@ -77,5 +77,23 @@ namespace MooVC.Threading.Coordination {
                 return ResourceManager.GetString("ApplyAsyncTimeout", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot acquire a coordination lock after the coordinator has been disposed..
+        /// </summary>
+        internal static string CoordinationDisposed {
+            get {
+                return ResourceManager.GetString("CoordinationDisposed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Use an infinite timeout or a duration between zero and 2147483647 milliseconds..
+        /// </summary>
+        internal static string CoordinationTimeoutInvalid {
+            get {
+                return ResourceManager.GetString("CoordinationTimeoutInvalid", resourceCulture);
+            }
+        }
     }
 }

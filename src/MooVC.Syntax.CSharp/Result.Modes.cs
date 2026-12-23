@@ -3,9 +3,6 @@ namespace MooVC.Syntax.CSharp
     using Fluentify;
     using Monify;
 
-    /// <summary>
-    /// Represents method return signature settings.
-    /// </summary>
     public partial class Result
     {
         /// <summary>

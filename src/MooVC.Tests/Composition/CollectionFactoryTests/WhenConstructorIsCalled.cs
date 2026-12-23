@@ -1,5 +1,6 @@
 namespace MooVC.Composition.CollectionFactoryTests;
 
+using static MooVC.Composition.CollectionFactory_Resources;
 using TestOptions = MooVC.Composition.CollectionFactoryTests.WhenCreateIsCalled.TestOptions;
 
 public sealed class WhenConstructorIsCalled
@@ -11,11 +12,10 @@ public sealed class WhenConstructorIsCalled
         IEnumerable<ICollectionStrategy<object, TestOptions, int>> strategies = null!;
 
         // Act
-        Func<CollectionFactory<object, TestOptions, int>> act = () => new CollectionFactory<object, TestOptions, int>(strategies);
+        Action act = () => _ = new CollectionFactory<object, TestOptions, int>(strategies);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(strategies));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(strategies), StrategiesRequired);
     }
 
     [Test]

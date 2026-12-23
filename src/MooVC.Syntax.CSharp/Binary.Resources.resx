@@ -126,4 +126,13 @@
   <data name="ToSnippetOptionsRequired" xml:space="preserve">
     <value>The `{0}` formatting options must be provided.</value>
   </data>
+  <data name="OperatorBodyRequired" xml:space="preserve">
+    <value>Provide the operator body.</value>
+  </data>
+  <data name="OperatorTypeRequired" xml:space="preserve">
+    <value>Specify the operator to declare.</value>
+  </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

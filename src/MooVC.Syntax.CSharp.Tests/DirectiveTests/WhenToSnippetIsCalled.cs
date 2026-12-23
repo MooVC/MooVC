@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.DirectiveTests;
 
+using static MooVC.Syntax.CSharp.Directive_Resources;
+
 public sealed class WhenToSnippetIsCalled
 {
     [Test]
@@ -14,10 +16,12 @@ public sealed class WhenToSnippetIsCalled
         Snippet.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = subject.ToSnippet(options!);
+        Action act = () => _ = subject.ToSnippet(options!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Directive)));
     }
 }

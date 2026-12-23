@@ -86,5 +86,14 @@ namespace MooVC.Syntax.CSharp {
                 return ResourceManager.GetString("PlusOperatorRightRequired", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the implied scope for comparison..
+        /// </summary>
+        internal static string RenderImpliedScopeRequired {
+            get {
+                return ResourceManager.GetString("RenderImpliedScopeRequired", resourceCulture);
+            }
+        }
     }
 }

@@ -61,6 +61,15 @@ namespace MooVC.Composition {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The strategy collection cannot contain a null strategy..
+        /// </summary>
+        internal static string CreateStrategyRequired {
+            get {
+                return ResourceManager.GetString("CreateStrategyRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The configuration options must be provided..
         /// </summary>
         internal static string GetOptionsRequired {
@@ -75,15 +84,6 @@ namespace MooVC.Composition {
         internal static string GetStrategiesRequired {
             get {
                 return ResourceManager.GetString("GetStrategiesRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The selected type must be provided..
-        /// </summary>
-        internal static string GetTypeRequired {
-            get {
-                return ResourceManager.GetString("GetTypeRequired", resourceCulture);
             }
         }
     }

@@ -7,8 +7,8 @@ namespace MooVC.Syntax.CSharp
     using System.Diagnostics;
     using System.Linq;
     using System.Text;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Linq;
     using MooVC.Syntax.Validation;
     using Valuify;
@@ -79,7 +79,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Attribute attribute)
         {
-            Guard.Against.Conversion<Attribute, string>(attribute);
+            _ = attribute.MustNotBeNullForConversionTo(typeof(string));
 
             return attribute.ToString();
         }
@@ -91,7 +91,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Attribute attribute)
         {
-            Guard.Against.Conversion<Attribute, Snippet>(attribute);
+            _ = attribute.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return attribute.ToSnippet(Options.Separate);
         }
@@ -103,13 +103,9 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Attribute" /> value.</returns>
         public static implicit operator Attribute(CType type)
         {
-            Guard.Against.Conversion<CType, Attribute>(type);
+            _ = type.MustNotBeNullForConversionTo(typeof(Attribute));
 
-            _ = Guard.Against.InvalidInput(
-                type,
-                nameof(type),
-                _ => typeof(CAttribute).IsAssignableFrom(type),
-                message: AttributeTypeInvalid.Format(type));
+            _ = type.MustBeAssignableTo(typeof(CAttribute), message: AttributeTypeInvalid.Format(type));
 
             return new Attribute()
                 .Named(type);
@@ -122,7 +118,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Attribute" /> value.</returns>
         public static implicit operator Attribute(Symbol name)
         {
-            Guard.Against.Conversion<Symbol, Attribute>(name);
+            _ = name.MustNotBeNullForConversionTo(typeof(Attribute));
 
             return new Attribute()
                 .Named(name);
@@ -153,7 +149,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Attribute)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Attribute)));
 
             if (Name.IsUndefined)
             {
@@ -191,6 +187,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUnspecified)
             {
                 return Enumerable.Empty<ValidationResult>();

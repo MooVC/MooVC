@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.PathTests;
 
+using static MooVC.Syntax.Validation.ObjectExtensions_Resources;
+
 public sealed class WhenImplicitOperatorToStringIsCalled
 {
     private const string Alpha = "Assets";
@@ -48,13 +50,14 @@ public sealed class WhenImplicitOperatorToStringIsCalled
     public async Task GivenNullSubjectThenArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Path? path = default;
+        Path? from = default;
+        string expected = ConversionSourceRequired.Format(typeof(Path), typeof(string));
 
         // Act
-        Func<string> result = () => path;
+        Action act = () => _ = (string)from!;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(from), expected);
     }
 
     [Test]

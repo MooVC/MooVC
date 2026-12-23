@@ -3,10 +3,8 @@ namespace MooVC.Dynamic
     using System;
     using System.Collections.Generic;
     using System.Dynamic;
-    using System.IO;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
+    using Light.GuardClauses;
+    using static MooVC.Dynamic.ExpandoObjectExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to ExpandoObject.
@@ -27,15 +25,12 @@ namespace MooVC.Dynamic
         /// <returns>A clone of the original ExpandoObject.</returns>
         public static ExpandoObject Clone(this ExpandoObject original, bool defaultIfNull = true)
         {
-            if (original is null)
+            if (defaultIfNull && original is null)
             {
-                if (defaultIfNull)
-                {
-                    return new ExpandoObject();
-                }
-
-                throw new ArgumentNullException(nameof(original));
+                return new ExpandoObject();
             }
+
+            _ = original.MustNotBeNull(message: CloneOriginalRequired);
 
             var clone = new ExpandoObject();
             var target = (IDictionary<string, object>)clone;

@@ -1,7 +1,23 @@
 ﻿namespace MooVC.ExceptionExtensionsTests;
 
+using static MooVC.ExceptionExtensions_Resources;
+
 public sealed class WhenExplodeIsCalled
 {
+    [Test]
+    public async Task GivenANullHandlerThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var exception = new InvalidOperationException();
+        Action<Exception>? handler = default;
+
+        // Act
+        Action act = () => exception.Explode(handler!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(handler), ExplodeHandlerRequired);
+    }
+
     [Test]
     public async Task GivenAnExceptionWithAnInnerExceptionThenTheActionIsInvokedForEachExceptionInHierarchicalOrder()
     {

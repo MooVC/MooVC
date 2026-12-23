@@ -2,11 +2,7 @@ namespace MooVC
 {
     using System;
     using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.ObjectExtensions_Resources;
 
     /// <summary>
@@ -28,7 +24,7 @@ namespace MooVC
         /// </exception>
         public static T Enumerate<T, TEnumerable>(this T subject, Action<TEnumerable> action, IEnumerable<TEnumerable> enumerable)
         {
-            _ = Guard.Against.Null(enumerable, message: EnumerateEnumerableRequired);
+            _ = enumerable.MustNotBeNull(message: EnumerateEnumerableRequired);
 
             return subject.Enumerate(action, _ => enumerable);
         }
@@ -47,8 +43,8 @@ namespace MooVC
         /// </exception>
         public static T Enumerate<T, TEnumerable>(this T subject, Action<TEnumerable> action, Func<T, IEnumerable<TEnumerable>> enumerable)
         {
-            _ = Guard.Against.Null(action, message: EnumerateActionRequired);
-            _ = Guard.Against.Null(enumerable, message: EnumerateEnumerableRequired);
+            _ = action.MustNotBeNull(message: EnumerateActionRequired);
+            _ = enumerable.MustNotBeNull(message: EnumerateEnumerableRequired);
 
             return subject.Enumerate(
                 (element, _) =>
@@ -74,7 +70,7 @@ namespace MooVC
         /// </exception>
         public static T Enumerate<T, TEnumerable>(this T subject, Func<TEnumerable, T, T> action, IEnumerable<TEnumerable> enumerable)
         {
-            _ = Guard.Against.Null(enumerable, message: EnumerateEnumerableRequired);
+            _ = enumerable.MustNotBeNull(message: EnumerateEnumerableRequired);
 
             return subject.Enumerate(action, _ => enumerable);
         }
@@ -93,9 +89,9 @@ namespace MooVC
         /// </exception>
         public static T Enumerate<T, TEnumerable>(this T subject, Func<TEnumerable, T, T> action, Func<T, IEnumerable<TEnumerable>> enumerable)
         {
-            _ = Guard.Against.Null(subject, message: EnumerateSubjectRequired);
-            _ = Guard.Against.Null(action, message: EnumerateActionRequired);
-            _ = Guard.Against.Null(enumerable, message: EnumerateEnumerableRequired);
+            _ = subject.MustNotBeNullReference(message: EnumerateSubjectRequired);
+            _ = action.MustNotBeNull(message: EnumerateActionRequired);
+            _ = enumerable.MustNotBeNull(message: EnumerateEnumerableRequired);
 
             foreach (TEnumerable item in enumerable(subject))
             {

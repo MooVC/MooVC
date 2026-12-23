@@ -126,4 +126,7 @@
   <data name="PlusOperatorRightRequired" xml:space="preserve">
     <value>The right `{0}` to combine with `{1}` must be provided.</value>
   </data>
+  <data name="RenderImpliedScopeRequired" xml:space="preserve">
+    <value>Provide the implied scope for comparison.</value>
+  </data>
 </root>

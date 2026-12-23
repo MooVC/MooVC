@@ -1,5 +1,7 @@
 namespace MooVC.Syntax.CSharp.UnaryTests;
 
+using static MooVC.Syntax.CSharp.Unary_Resources;
+
 public sealed class WhenToSnippetIsCalled
 {
     [Test]
@@ -25,5 +27,57 @@ public sealed class WhenToSnippetIsCalled
 
         // Assert
         _ = await Assert.That(result).IsEqualTo(expected);
+    }
+
+    [Test]
+    public async Task GivenNullOptionsThenThrows()
+    {
+        // Arrange
+        Unary subject = Unary.Undefined;
+        Options? options = default;
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(options!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Unary)));
+    }
+
+    [Test]
+    public async Task GivenNullSnippetOptionsThenThrows()
+    {
+        // Arrange
+        Unary subject = Unary.Undefined;
+        Snippet.Options? options = default;
+        OperatorsTestsData.TestType type = OperatorsTestsData.Create();
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(options!, type);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Unary)));
+    }
+
+    [Test]
+    public async Task GivenNullTypeThenThrows()
+    {
+        // Arrange
+        Unary subject = Unary.Undefined;
+        OperatorsTestsData.TestType? type = default;
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(Snippet.Options.Default, type!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(type),
+            ToSnippetTypeRequired.Format(nameof(Type), nameof(Unary)));
     }
 }

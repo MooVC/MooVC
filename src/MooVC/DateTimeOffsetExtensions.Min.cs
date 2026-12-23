@@ -1,16 +1,8 @@
 namespace MooVC
 {
     using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
     using System.Runtime.CompilerServices;
-    using System.Threading;
-    using System.Threading.Tasks;
 
-    /// <summary>
-    /// Provides the Min extension for <see cref="DateTimeOffset" />.
-    /// </summary>
     public static partial class DateTimeOffsetExtensions
     {
         /// <summary>

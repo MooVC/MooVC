@@ -3,16 +3,12 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Diagnostics.CodeAnalysis;
-    using Ardalis.GuardClauses;
     using Fluentify;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Event_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
-    /// <summary>
-    /// Represents an event declaration model.
-    /// </summary>
     public partial class Event
     {
         /// <summary>
@@ -92,7 +88,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Scopes" /> value.</returns>
             public static implicit operator Scopes(Options options)
             {
-                Guard.Against.Conversion<Options, Scopes>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Scopes));
 
                 return options.Implied;
             }
@@ -104,7 +100,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Snippet.Options" /> value.</returns>
             public static implicit operator Snippet.Options(Options options)
             {
-                Guard.Against.Conversion<Options, Snippet.Options>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Snippet.Options));
 
                 return options.Snippets;
             }

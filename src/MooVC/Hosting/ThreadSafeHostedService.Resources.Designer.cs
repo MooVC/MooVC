@@ -61,6 +61,15 @@ namespace MooVC.Hosting {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The collection of hosted services cannot contain a null service..
+        /// </summary>
+        internal static string HostServiceRequired {
+            get {
+                return ResourceManager.GetString("HostServiceRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The logger must be provided..
         /// </summary>
         internal static string LoggerRequired {

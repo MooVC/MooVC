@@ -97,6 +97,24 @@ namespace MooVC.Syntax.CSharp {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the parameter name..
+        /// </summary>
+        internal static string ParameterNameRequired {
+            get {
+                return ResourceManager.GetString("ParameterNameRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the parameter type..
+        /// </summary>
+        internal static string ParameterTypeRequired {
+            get {
+                return ResourceManager.GetString("ParameterTypeRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The `{0}` formatting options must be provided..
         /// </summary>
         internal static string ToStringOptionsRequired {
@@ -105,6 +123,15 @@ namespace MooVC.Syntax.CSharp {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to The `{0}` for `{1}` with a `{2}` of `{3}` and a `{4}` of `{5}` cannot contain more than one line..
         /// </summary>

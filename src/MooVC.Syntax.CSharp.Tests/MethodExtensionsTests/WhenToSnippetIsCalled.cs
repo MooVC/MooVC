@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Immutable;
 using MooVC.Syntax.CSharp.MethodTests;
+using static MooVC.Syntax.CSharp.Method_Resources;
 
 public sealed class WhenToSnippetIsCalled
 {
@@ -31,11 +32,13 @@ public sealed class WhenToSnippetIsCalled
         Method.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = methods.ToSnippet(options!);
+        Action act = () => _ = methods.ToSnippet(options!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Method)));
     }
 
     [Test]

@@ -4,6 +4,8 @@
     using System.Collections.Immutable;
     using System.Linq;
     using System.Xml.Linq;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.ImmutableArrayExtensions_Resources;
 
     /// <summary>
     /// Provides static helper methods for working with immutable arrays.
@@ -35,6 +37,8 @@
             Predicate<T> isDefined)
             where T : IProduceXml
         {
+            _ = isDefined.MustNotBeNull(message: XmlPredicateRequired);
+
             if (subjects.IsDefaultOrEmpty)
             {
                 return ImmutableArray<XElement>.Empty;

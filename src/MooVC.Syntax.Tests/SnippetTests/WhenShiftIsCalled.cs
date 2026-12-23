@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.SnippetTests;
 
 using System.Collections.Immutable;
+using static MooVC.Syntax.Snippet_Resources;
 
 public sealed class WhenShiftIsCalled
 {
@@ -14,11 +15,10 @@ public sealed class WhenShiftIsCalled
         Snippet.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = subject.Shift(options!);
+        Action act = () => subject.Shift(options!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), ShiftOptionsRequired);
     }
 
     [Test]

@@ -2,6 +2,7 @@
 
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using static MooVC.Syntax.CSharp.Argument_Resources;
 
 public sealed class WhenValidateIsCalled
 {
@@ -51,6 +52,20 @@ public sealed class WhenValidateIsCalled
         _ = await Assert.That(results).HasSingleItem();
         _ = await Assert.That(results[0].MemberNames).Contains(nameof(Argument.Value));
         _ = await Assert.That(results[0].ErrorMessage).IsNotNull().And.IsNotEmpty();
+    }
+
+    [Test]
+    public async Task GivenNullValidationContextThenThrowsBeforeEnumeration()
+    {
+        // Arrange
+        Argument subject = Argument.Undefined;
+        ValidationContext? validationContext = default;
+
+        // Act
+        Action act = () => _ = subject.Validate(validationContext!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(validationContext), ValidateContextRequired);
     }
 
     [Test]

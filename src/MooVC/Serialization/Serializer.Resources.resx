@@ -126,7 +126,13 @@
   <data name="DeserializeAsyncSourceRequired" xml:space="preserve">
     <value>The stream from which the data is to be deserialized must be provided.</value>
   </data>
+  <data name="ReadSourceRequired" xml:space="preserve">
+    <value>Provide a readable source stream.</value>
+  </data>
   <data name="SerializeAsyncTargetRequired" xml:space="preserve">
     <value>The stream to which the data is to be serialized must be provided.</value>
+  </data>
+  <data name="WriteTargetRequired" xml:space="preserve">
+    <value>Provide a writable target stream.</value>
   </data>
 </root>

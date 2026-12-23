@@ -6,8 +6,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.Validation;
     using Valuify;
@@ -64,9 +64,9 @@ namespace MooVC.Syntax.CSharp
         public bool IsUndefined => this == Undefined;
 
         /// <summary>
-        /// Gets or sets the unaries on the Operators.
+        /// Gets the unary operators declared by the containing type.
         /// </summary>
-        /// <value>The unaries.</value>
+        /// <value>The unary operator declarations, or an empty array if none are defined.</value>
         public ImmutableArray<Unary> Unaries { get; internal set; } = ImmutableArray<Unary>.Empty;
 
         /// <summary>
@@ -102,8 +102,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Type.Options options, Type type)
         {
-            _ = Guard.Against.Null(options, message: ToStringOptionsRequired.Format(typeof(Operators)));
-            _ = Guard.Against.Null(type, message: ToStringTypeRequired.Format(nameof(Construct), nameof(Binary)));
+            _ = options.MustNotBeNull(message: ToStringOptionsRequired.Format(typeof(Operators)));
+            _ = type.MustNotBeNull(message: ToStringTypeRequired.Format(nameof(Type), nameof(Operators)));
 
             if (IsUndefined)
             {
@@ -126,6 +126,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();

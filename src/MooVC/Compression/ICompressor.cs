@@ -1,9 +1,7 @@
 namespace MooVC.Compression
 {
-    using System;
     using System.Collections.Generic;
     using System.IO;
-    using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
 
@@ -29,7 +27,7 @@ namespace MooVC.Compression
         /// <summary>
         /// Compresses a stream asynchronously.
         /// </summary>
-        /// <param name="source">The stream to compress.</param>
+        /// <param name="source">The readable stream to compress.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken" /> that can be used to cancel the operation.</param>
         /// <returns>
         /// A <see cref="Task{TResult}" /> that represents the asynchronous operation.
@@ -51,7 +49,7 @@ namespace MooVC.Compression
         /// <summary>
         /// Decompresses a stream asynchronously.
         /// </summary>
-        /// <param name="source">The stream to decompress.</param>
+        /// <param name="source">The readable stream to decompress.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken" /> that can be used to cancel the operation.</param>
         /// <returns>
         /// A <see cref="Task{TResult}" /> that represents the asynchronous operation.

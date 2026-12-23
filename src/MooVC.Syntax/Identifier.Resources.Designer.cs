@@ -79,6 +79,15 @@ namespace MooVC.Syntax {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The value `{0}` is not valid for `{1}`. Please use PascalCase, starting with an uppercase letter, containing only letters or digits, and excluding underscores, spaces, or reserved keywords..
         /// </summary>
         internal static string ValidateValueRequired {

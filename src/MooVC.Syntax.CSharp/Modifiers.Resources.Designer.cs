@@ -61,6 +61,15 @@ namespace MooVC.Syntax.CSharp {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the permitted modifiers without null entries..
+        /// </summary>
+        internal static string PermittedModifiersRequired {
+            get {
+                return ResourceManager.GetString("PermittedModifiersRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The left `{0}` to combine with `{1}` must be provided..
         /// </summary>
         internal static string PlusOperatorLeftRequired {

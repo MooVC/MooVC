@@ -3,9 +3,6 @@ namespace MooVC.Syntax.CSharp
     using Fluentify;
     using Monify;
 
-    /// <summary>
-    /// Represents a unary operator declaration model.
-    /// </summary>
     public partial class Unary
     {
         /// <summary>

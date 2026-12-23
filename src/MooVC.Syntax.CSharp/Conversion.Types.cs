@@ -3,9 +3,6 @@ namespace MooVC.Syntax.CSharp
     using Fluentify;
     using Monify;
 
-    /// <summary>
-    /// Represents a user-defined conversion operator declaration model.
-    /// </summary>
     public partial class Conversion
     {
         /// <summary>

@@ -9,7 +9,10 @@ namespace MooVC.Paging
     using System.Text.Json.Serialization;
     using System.Threading;
     using System.Threading.Tasks;
+    using Light.GuardClauses;
     using static System.Math;
+    using static Light.GuardClauses.Range;
+    using static MooVC.Paging.Directive_Resources;
 
     /// <summary>
     /// Represents a directive to apply paging to a query.
@@ -120,12 +123,15 @@ namespace MooVC.Paging
         /// <remarks>
         /// If the page number has already reached <see cref="ushort.MaxValue"/>, then the same <paramref name="directive"/> is returned.
         /// </remarks>
+        /// <exception cref="ArgumentOutOfRangeException">The resulting page would be outside the supported range.</exception>
         public static Directive operator +(Directive directive, int increment)
         {
             if (directive.Page == ushort.MaxValue)
             {
                 return directive;
             }
+
+            _ = increment.MustBeIn(InclusiveBetween(FirstPage - directive.Page, ushort.MaxValue - directive.Page), message: PageOffsetInvalid);
 
             ushort page = (ushort)(directive.Page + increment);
 
@@ -168,12 +174,15 @@ namespace MooVC.Paging
         /// <remarks>
         /// If the page number has already reached <see cref="FirstPage"/>, then the same <paramref name="directive"/> is returned.
         /// </remarks>
+        /// <exception cref="ArgumentOutOfRangeException">The resulting page would be outside the supported range.</exception>
         public static Directive operator -(Directive directive, int decrement)
         {
             if (directive.Page == FirstPage)
             {
                 return directive;
             }
+
+            _ = decrement.MustBeIn(InclusiveBetween(directive.Page - ushort.MaxValue, directive.Page - FirstPage), message: PageOffsetInvalid);
 
             ushort page = (ushort)(directive.Page - decrement);
 

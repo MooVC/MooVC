@@ -2,10 +2,9 @@ namespace MooVC.Syntax
 {
     using System.Collections.Generic;
     using System.Xml.Linq;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.QualifierExtensions_Resources;
 
-    /// <summary>
-    /// Represents a syntax element qualifier extensions.
-    /// </summary>
     internal static partial class QualifierExtensions
     {
         /// <summary>
@@ -16,6 +15,9 @@ namespace MooVC.Syntax
         /// <returns>The XML attributes.</returns>
         public static IEnumerable<XAttribute> ToXmlAttribute(this Qualifier value, string name)
         {
+            _ = value.MustNotBeNull(message: XmlQualifierRequired);
+            _ = name.MustNotBeNullOrWhiteSpace(message: XmlAttributeNameRequired);
+
             if (value.IsUnqualified)
             {
                 return XAttribute.EmptySequence;

@@ -1,18 +1,21 @@
 ﻿namespace MooVC.Syntax.SnippetTests;
 
+using static MooVC.Syntax.Validation.ObjectExtensions_Resources;
+
 public sealed class WhenImplicitOperatorToStringIsCalled
 {
     [Test]
     public async Task GivenNullSnippetThenArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Snippet? subject = default;
+        Snippet? from = default;
+        string expected = ConversionSourceRequired.Format(typeof(Snippet), typeof(string));
 
         // Act
-        Func<string> action = () => subject;
+        Action act = () => _ = (string)from!;
 
         // Assert
-        _ = await Assert.That(action).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(from), expected);
     }
 
     [Test]

@@ -3,12 +3,8 @@ namespace MooVC.Linq
     using System;
     using System.Collections;
     using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
     using System.Runtime.CompilerServices;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Linq.IEnumeratorExtensions_Resources;
 
     /// <summary>
@@ -42,7 +38,7 @@ namespace MooVC.Linq
         private static T[] PerformToArray<T, TEnumerator>(this TEnumerator enumerator, Func<TEnumerator, T> selector)
             where TEnumerator : IEnumerator
         {
-            _ = Guard.Against.Null(enumerator, message: PerformToArrayEnumeratorRequired);
+            _ = enumerator.MustNotBeNullReference(message: PerformToArrayEnumeratorRequired);
             var list = new List<T>();
 
             while (enumerator.MoveNext())

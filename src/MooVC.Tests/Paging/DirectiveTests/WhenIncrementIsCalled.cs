@@ -1,8 +1,25 @@
 ﻿#if NET6_0_OR_GREATER
 namespace MooVC.Paging.DirectiveTests;
 
+using static MooVC.Paging.Directive_Resources;
+
 public sealed class WhenIncrementIsCalled
 {
+    [Test]
+    [Arguments(int.MinValue)]
+    [Arguments(int.MaxValue)]
+    public async Task GivenAnOutOfRangePageThenAnArgumentOutOfRangeExceptionIsThrown(int increment)
+    {
+        // Arrange
+        var directive = new Directive(Page: 1);
+
+        // Act
+        Action act = () => _ = directive + increment;
+
+        // Assert
+        await GuardAssert.Throws<ArgumentOutOfRangeException>(act, nameof(increment), PageOffsetInvalid);
+    }
+
     [Test]
     [Arguments(0)]
     [Arguments(1)]

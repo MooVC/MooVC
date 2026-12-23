@@ -1,15 +1,10 @@
 namespace MooVC
 {
     using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
     using System.Runtime.CompilerServices;
-    using System.Threading;
-    using System.Threading.Tasks;
 
     /// <summary>
-    /// Provides the Max extension for <see cref="DateTime" />.
+    /// Provides methods to select the earlier or later of two <see cref="DateTime" /> values.
     /// </summary>
     public static partial class DateTimeExtensions
     {

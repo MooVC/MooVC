@@ -19,6 +19,26 @@ public sealed class TestableSynchronousSerializer
         _onSerialize = onSerialize;
     }
 
+    internal Task InvokeCompress(Stream source, Stream target, CancellationToken cancellationToken)
+    {
+        return Compress(source, target, cancellationToken);
+    }
+
+    internal Task InvokeDecompress(Stream source, Stream target, CancellationToken cancellationToken)
+    {
+        return Decompress(source, target, cancellationToken);
+    }
+
+    internal Task<T> InvokePerformDeserialize<T>(Stream source, CancellationToken cancellationToken)
+    {
+        return PerformDeserialize<T>(source, cancellationToken);
+    }
+
+    internal Task InvokePerformSerialize<T>(T instance, Stream target, CancellationToken cancellationToken)
+    {
+        return PerformSerialize(instance, target, cancellationToken);
+    }
+
     protected override T PerformDeserialize<T>(Stream source)
     {
         return (T)_onDeserialize!.Invoke(source);

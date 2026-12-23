@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Threading.InitializerTests;
 
+using static MooVC.Threading.Initializer_Resources;
+
 public sealed class WhenInitializerIsConstructed
 {
     [Test]
@@ -51,16 +53,15 @@ public sealed class WhenInitializerIsConstructed
     }
 
     [Test]
-    public async Task GivenAnNullInitiazerThenAnArgumentExceptionIsThrown()
+    public async Task GivenANullInitializerThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
         Func<CancellationToken, Task<object>>? initializer = default;
 
         // Act
-        Func<Initializer<object>> act = () => new Initializer<object>(initializer!);
+        Action act = () => _ = new Initializer<object>(initializer!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(initializer));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(initializer), InitializerRequired);
     }
 }

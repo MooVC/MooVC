@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.Formatting.StringExtensionsTests;
 
 using System.Globalization;
+using static MooVC.Syntax.Formatting.StringExtensions_Resources;
 
 public sealed class WhenToSnakeCaseIsCalled
 {
@@ -119,8 +120,7 @@ public sealed class WhenToSnakeCaseIsCalled
         Action act = () => value.ToSnakeCase();
 
         // Assert
-        ArgumentException exception = await Assert.That(act).Throws<ArgumentException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(value));
+        await GuardAssert.Throws<ArgumentException>(act, nameof(value), ToSnakeCaseValueRequired);
     }
 
     [Test]
@@ -133,8 +133,7 @@ public sealed class WhenToSnakeCaseIsCalled
         Action act = () => value.ToSnakeCase();
 
         // Assert
-        ArgumentException exception = await Assert.That(act).Throws<ArgumentException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(value));
+        await GuardAssert.Throws<ArgumentException>(act, nameof(value), ToSnakeCaseValueRequired);
     }
 
     [Test]
@@ -147,8 +146,7 @@ public sealed class WhenToSnakeCaseIsCalled
         Action act = () => value!.ToSnakeCase();
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(value));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(value), ToSnakeCaseValueRequired);
     }
 
     [Test]

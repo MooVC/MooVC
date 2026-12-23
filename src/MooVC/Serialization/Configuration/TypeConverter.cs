@@ -2,6 +2,8 @@ namespace MooVC.Serialization.Configuration
 {
     using System.ComponentModel;
     using System.Globalization;
+    using Light.GuardClauses;
+    using static MooVC.Serialization.Configuration.TypeConverter_Resources;
     using Base = System.ComponentModel.TypeConverter;
     using SystemType = System.Type;
 
@@ -14,6 +16,8 @@ namespace MooVC.Serialization.Configuration
         /// <inheritdoc/>
         public override bool CanConvertFrom(ITypeDescriptorContext context, SystemType sourceType)
         {
+            _ = sourceType.MustNotBeNull(message: ConvertSourceTypeRequired);
+
             return (sourceType == typeof(string)) || base.CanConvertFrom(context, sourceType);
         }
 

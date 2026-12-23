@@ -7,9 +7,11 @@ namespace MooVC.Syntax.Resource
     using System.Linq;
     using System.Xml.Linq;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.Validation;
     using Valuify;
+    using static MooVC.Syntax.Resource.Assembly_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
     /// <summary>
@@ -94,6 +96,8 @@ namespace MooVC.Syntax.Resource
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();

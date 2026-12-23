@@ -8,7 +8,7 @@ namespace MooVC.Syntax.CSharp
     using Fluentify;
     using MooVC.Syntax.Validation;
     using Valuify;
-    using static MooVC.Syntax.CSharp.Extension_Resources;
+    using static MooVC.Syntax.CSharp.Class_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
     /// <summary>

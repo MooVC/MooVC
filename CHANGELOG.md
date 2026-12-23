@@ -1,76 +1,97 @@
 # Changelog
-All notable changes to MooVC will be documented in this file.
+We recorded all notable changes to [MooVC](https://github.com/MooVC/MooVC) in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+We used the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format
+and followed [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+# [Unreleased]
+
+## Added
+
+- Added localized guard messages.
+- Added validation for required arguments, stream capabilities, and timeout ranges at public entry points.
+
+## Changed
+
+- Replaced [Ardalis.GuardClauses](https://github.com/ardalis/GuardClauses) with [Light.GuardClauses](https://github.com/feO2x/Light.GuardClauses) version `15.1.0` on all supported targets, including .NET Standard 2.0.
+- Replaced `Guard.Against.Conversion<TFrom, TTo>(value)` with `value.MustNotBeNullForConversionTo(typeof(TTo))` in `MooVC.Syntax.Validation` **Breaking Change**.
+- Updated syntax validators to reject a missing validation context before enumeration.
+
+## Fixed
+
+- Checked for cancellation before synchronous serialization and compression, between cloning steps, and before creating each file or ZIP entry.
+- Corrected how syntax errors identified operands and containing types.
+- Honored pre-canceled tokens even when returning a cached resource and prevented canceled initialization requests from releasing another caller's lock.
+- Rejected page offsets that would cause integer overflow and safely handled extraction counts larger than the collection size.
+- Reported the offending parameter for invalid compression levels.
 
 # [10.1.2] - 2026-12-10
 
 ## Changed
 
-- Update Fluentify to `3.1.2`, Valuify to `1.11.2`, Monify to `1.9.1`, and Graphify to `1.3.2`.
-- Update `System.Collections.Immutable` to `10.0.16` for `netstandard2.0` and `net10.0`; retain `11.0.0` for `net11.0`.
+- Updated [Fluentify](https://github.com/MooVC/fluentify) to `3.1.2`, [Valuify](https://github.com/MooVC/valuify) to `1.11.2`, [Monify](https://github.com/MooVC/monify) to `1.9.1`, and [Graphify](https://github.com/MooVC/graphify) to `1.3.2`.
+- Updated [System.Collections.Immutable](https://github.com/dotnet/runtime) to `10.0.16` for `netstandard2.0` and `net10.0`, and retained `11.0.0` for `net11.0`.
 
 # [10.1.1] - 2026-11-24
 
 ## Fixed
 
-- Transient reference to `Graphify` in `MooVC.Modelling`.
+- Fixed the package reference to [Graphify](https://github.com/MooVC/graphify) in [MooVC.Modelling](https://github.com/MooVC/MooVC/tree/master/src/MooVC.Modelling) so that consumers received it as a transitive dependency.
 
 # [10.1.0] - 2026-11-14
 
 ## Added
 
-- C# interface builders support covariant and contravariant type parameters with generic constraints.
-- C# syntax builders for binary, unary, and conversion operators accept explicit operand and result types and custom parameter names.
-- C# method, property, and indexer builders support explicit interface implementations. Indexers support multiple parameters, and property and indexer builders support setter-only declarations and accessor-specific accessibility.
+- Added support for covariant and contravariant type parameters with generic constraints to C# interface builders.
+- Updated C# builders for binary, unary, and conversion operators to accept explicit operand and result types and custom parameter names.
+- Added support for explicit interface implementations to C# method, property, and indexer builders. Enabled multiple parameters for indexers, plus setter-only declarations and accessor-specific accessibility for properties and indexers.
 
 ## Fixed
 
-- Updated Valuify to 1.9.1 so generated indexer hashes use each parameter's value hash.
-- C# struct declarations render their implemented interfaces.
+- Updated [Valuify](https://github.com/MooVC/valuify) to 1.9.1 so generated indexer hashes used each parameter's value hash.
+- Fixed C# struct declarations to include their implemented interfaces.
 
 # [10.0.3] - 2026-11-13
 
 ## Fixed
 
-- `MooVC.Syntax.CSharp` now preserves explicit accessibility on auto-implemented `set` and `init` accessors.
+- Fixed [MooVC.Syntax.CSharp](https://github.com/MooVC/MooVC/tree/master/src/MooVC.Syntax.CSharp) to preserve explicit accessibility on auto-implemented `set` and `init` accessors.
 
 # [10.0.2] - 2026-11-12
 
 ## Fixed
 
-- `MooVC.Syntax.Snippet.From` now recognizes CRLF, LF, and CR line endings on every platform and preserves blank lines.
+- Updated `MooVC.Syntax.Snippet.From` to recognize CRLF, LF, and CR line endings on every platform and preserve blank lines.
 
 # [10.0.1] - 2026-11-11
 
 ## Fixed
 
-- Restored compatibility with the .NET 10 compiler host for analyzers and source generators that depend on MooVC. The `netstandard2.0` and `net10.0` builds use version `10.0.15` of `Microsoft.Bcl.AsyncInterfaces`, the Microsoft.Extensions packages updated in 10.0.0, and `System.Collections.Immutable`. The `net11.0` build uses `11.0.0` for these dependencies.
+- Restored compatibility with the .NET 10 compiler host for analyzers and source generators that depended on [MooVC](https://github.com/MooVC/MooVC). The `netstandard2.0` and `net10.0` builds used version `10.0.15` of [Microsoft.Bcl.AsyncInterfaces](https://github.com/dotnet/runtime), the [Microsoft.Extensions](https://github.com/dotnet/runtime) packages updated in 10.0.0, and [System.Collections.Immutable](https://github.com/dotnet/runtime). The `net11.0` build used `11.0.0` for these dependencies.
 
 # [10.0.0] - 2026-11-11
 
 ## Added
 
-- Support for .NET 11.
+- Added support for .NET 11.
 
-## Updated
+## Changed
 
 - Updated [Apex.Serialization](https://github.com/dbolin/Apex.Serialization) to `8.0.0` for .NET 10.0.
 - Updated [Apex.Serialization](https://github.com/dbolin/Apex.Serialization) to `9.0.0` for .NET 11.0.
-- Updated [Microsoft.Bcl.AsyncInterfaces](https://github.com/dotnet/runtime) from `10.0.14` to-  `11.0.0`.
-- Updated [Microsoft.Extensions.Configuration](https://github.com/dotnet/runtime) from `10.0.14` to-  `11.0.0`.
-- Updated [Microsoft.Extensions.Configuration.Binder](https://github.com/dotnet/runtime) from-  `10.0.14` to `11.0.0`.
-- Updated [Microsoft.Extensions.DependencyInjection](https://github.com/dotnet/runtime) from `10.0- .14` to `11.0.0`.
-- Updated [Microsoft.Extensions.DependencyInjection.Abstractions](https://github.com/dotnet/runtime)-  from `10.0.14` to `11.0.0`.
-- Updated [Microsoft.Extensions.Hosting.Abstractions](https://github.com/dotnet/runtime) from-  `10.0.14` to `11.0.0`.
-- Updated [Microsoft.Extensions.Logging.Abstractions](https://github.com/dotnet/runtime) from-  `10.0.14` to `11.0.0`.
-- Updated [Microsoft.Extensions.Options.ConfigurationExtensions](https://github.com/dotnet/runtime)-  from `10.0.14` to `11.0.0`.
-- Updated [System.Collections.Immutable](https://github.com/dotnet/runtime) from `10.0.14` to-  `11.0.0`.
+- Updated [Microsoft.Bcl.AsyncInterfaces](https://github.com/dotnet/runtime) from `10.0.14` to `11.0.0`.
+- Updated [Microsoft.Extensions.Configuration](https://github.com/dotnet/runtime) from `10.0.14` to `11.0.0`.
+- Updated [Microsoft.Extensions.Configuration.Binder](https://github.com/dotnet/runtime) from `10.0.14` to `11.0.0`.
+- Updated [Microsoft.Extensions.DependencyInjection](https://github.com/dotnet/runtime) from `10.0.14` to `11.0.0`.
+- Updated [Microsoft.Extensions.DependencyInjection.Abstractions](https://github.com/dotnet/runtime) from `10.0.14` to `11.0.0`.
+- Updated [Microsoft.Extensions.Hosting.Abstractions](https://github.com/dotnet/runtime) from `10.0.14` to `11.0.0`.
+- Updated [Microsoft.Extensions.Logging.Abstractions](https://github.com/dotnet/runtime) from `10.0.14` to `11.0.0`.
+- Updated [Microsoft.Extensions.Options.ConfigurationExtensions](https://github.com/dotnet/runtime) from `10.0.14` to `11.0.0`.
+- Updated [System.Collections.Immutable](https://github.com/dotnet/runtime) from `10.0.14` to `11.0.0`.
 
 ## Removed
 
-- Support for .NET 8 and .NET 9.
+- Removed support for .NET 8 and .NET 9.
 
 # [9.6.0] - 2026-11-04
 
@@ -115,134 +136,134 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Changed
 
-- Updated `Graphify` from `1.0.3` to `1.1.0`.
+- Updated [Graphify](https://github.com/MooVC/graphify) from `1.0.3` to `1.1.0`.
 
 ## Fixed
 
-- Updated `MessagePack` from `3.1.10` to `3.1.11`.
+- Updated [MessagePack](https://github.com/MessagePack-CSharp/MessagePack-CSharp) from `3.1.10` to `3.1.11`.
 
 # [9.4.1] - 2026-09-27
 
 ## Fixed
 
-- Updated `MessagePack` from `3.1.9` to `3.1.10`.
+- Updated [MessagePack](https://github.com/MessagePack-CSharp/MessagePack-CSharp) from `3.1.9` to `3.1.10`.
 
 # [9.4.0] - 2026-09-22
 
 ## Added
 
-- C# 14 extension blocks with instance and static methods, generic constraints, receiver formatting, and namespace imports.
-- Direct implicit conversions from top-level C# options to nested member, parameter, naming, attribute, and qualification settings, preserving existing inheritance and overrides.
+- Added support for C# 14 extension blocks with instance and static methods, generic constraints, receiver formatting, and namespace imports.
+- Added direct implicit conversions from top-level C# options to nested member, parameter, naming, attribute, and qualification settings, preserving existing inheritance and overrides.
 
 # [9.3.4] - 2026-09-22
 
 ## Fixed
 
-- C# snippet chaining preserves commas within generic type arguments when splitting parameter and argument lists across lines.
+- Fixed C# snippet chaining to preserve commas within generic type arguments when splitting parameter and argument lists across lines.
 
 # [9.3.3] - 2026-09-18
 
 ## Fixed
 
-- Updated `MessagePack` from `3.1.8` to `3.1.9`.
+- Updated [MessagePack](https://github.com/MessagePack-CSharp/MessagePack-CSharp) from `3.1.8` to `3.1.9`.
 
 # [9.3.2] - 2026-09-09
 
 ## Fixed
 
-- Updated `Graphify` from `1.0.2` to `1.0.3`.
-- Updated `Microsoft.Bcl.AsyncInterfaces` from `10.0.11` to `10.0.12`.
-- Updated `Microsoft.Extensions.Configuration` from `10.0.11` to `10.0.12`.
-- Updated `Microsoft.Extensions.DependencyInjection` from `10.0.11` to `10.0.12`.
-- Updated `Microsoft.Extensions.DependencyInjection.Abstractions` from `10.0.11` to `10.0.12`.
-- Updated `Microsoft.Extensions.Hosting.Abstractions` from `10.0.11` to `10.0.12`.
-- Updated `Microsoft.Extensions.Logging.Abstractions` from `10.0.11` to `10.0.12`.
-- Updated `Microsoft.Extensions.Options.ConfigurationExtensions` from `10.0.11` to `10.0.12`.
-- Updated `System.Collections.Immutable` from `10.0.11` to `10.0.12`.
+- Updated [Graphify](https://github.com/MooVC/graphify) from `1.0.2` to `1.0.3`.
+- Updated [Microsoft.Bcl.AsyncInterfaces](https://github.com/dotnet/runtime) from `10.0.11` to `10.0.12`.
+- Updated [Microsoft.Extensions.Configuration](https://github.com/dotnet/runtime) from `10.0.11` to `10.0.12`.
+- Updated [Microsoft.Extensions.DependencyInjection](https://github.com/dotnet/runtime) from `10.0.11` to `10.0.12`.
+- Updated [Microsoft.Extensions.DependencyInjection.Abstractions](https://github.com/dotnet/runtime) from `10.0.11` to `10.0.12`.
+- Updated [Microsoft.Extensions.Hosting.Abstractions](https://github.com/dotnet/runtime) from `10.0.11` to `10.0.12`.
+- Updated [Microsoft.Extensions.Logging.Abstractions](https://github.com/dotnet/runtime) from `10.0.11` to `10.0.12`.
+- Updated [Microsoft.Extensions.Options.ConfigurationExtensions](https://github.com/dotnet/runtime) from `10.0.11` to `10.0.12`.
+- Updated [System.Collections.Immutable](https://github.com/dotnet/runtime) from `10.0.11` to `10.0.12`.
 
 # [9.3.1] - 2026-09-04
 
 ## Fixed
 
-- Updated `Graphify` from pre-release to stable Version `1.0.1`.
+- Updated [Graphify](https://github.com/MooVC/graphify) from a pre-release to stable version `1.0.1`.
 
 # [9.3.0] - 2026-09-04
 
 ## Added
 
-- A CSharp Syntax generator based on the [Fluent Builder](https://github.com/MooVC/Fluentify) pattern.
-- A `ForkOn` extension method that allows for branching logic based on a predicate evaluation within a LINQ call chain.
+- Added a C# syntax generator based on the [Fluent Builder](https://github.com/MooVC/Fluentify) pattern.
+- Added a `ForkOn` extension method to branch within a LINQ call chain based on a predicate.
 
 ## Changed
 
-- Improved NuGet package metadata for `MooVC.Modelling` to enhance visibility on nuget.org.
+- Improved NuGet package metadata for [MooVC.Modelling](https://github.com/MooVC/MooVC/tree/master/src/MooVC.Modelling) to enhance visibility on nuget.org.
 - Normalized `ZipWriter` archive entry paths to forward slashes for cross-platform consistency.
 
 # [9.2.0] - 2025-11-14
 
 ## Added
 
-- Targeting for .NET 10.0 across libraries and supporting test projects.
+- Added .NET 10.0 as a target for the libraries and their test projects.
 
 ## Fixed
 
-- `ObjectExtensions.ToTypedArray` returns arrays unchanged, avoiding unintended nested arrays.
+- Fixed `ObjectExtensions.ToTypedArray` to return arrays unchanged and avoid unintended nested arrays.
 
 # [9.1.0] - 2025-06-29
 
 ## Changed
 
-- `Apex.Serialization` to Version `6.0.0` for .NET 9 only.
-- `MessagePack` to Version `3.1.4`.
-- `Microsoft.Extensions.Hosting.Abstractions` to Version `9.0.6`.
-- `Microsoft.Extensions.Logging.Abstractions` to Version `9.0.6`.
+- Updated [Apex.Serialization](https://github.com/dbolin/Apex.Serialization) to version `6.0.0` for .NET 9 only.
+- Updated [MessagePack](https://github.com/MessagePack-CSharp/MessagePack-CSharp) to version `3.1.4`.
+- Updated [Microsoft.Extensions.Hosting.Abstractions](https://github.com/dotnet/runtime) to version `9.0.6`.
+- Updated [Microsoft.Extensions.Logging.Abstractions](https://github.com/dotnet/runtime) to version `9.0.6`.
 - Introduced a fluent assertion library for tests.
 
 # [9.0.0] - 2025-03-19
 
-Features within MooVC that were intended to address shortcomings within the .NET Framework have now been removed in favour of the standardized offering or accepted best practice.
+Replaced features in [MooVC](https://github.com/MooVC/MooVC) that had addressed limitations of the .NET Framework with standard alternatives and accepted practices.
 
 ## Added
 
-- `Ardalis.GuardClauses`, replacing the Ensure guard centric class.
-- `Hosting.ThreadSafeHostedService` to provide similar functionality as that originally provided by the Processing namespace to types deriving from Microsoft.Extensions.Hosting.IHostedService.
-- `Linq.IEnumerableExtensions.IsNullOrEmpty` extension for checking if an enumerable is null or has no elements.
-- `Linq.IEnumeratorExtensions.ToArray` extension to enumerate an enumerator, returning the values as an array.
-- Support for .NET Standard 2.0.
-- `System.Text.Json` serializaton through `Serialization.Json.Serializer`.
+- Replaced the Ensure guard class with [Ardalis.GuardClauses](https://github.com/ardalis/GuardClauses).
+- Added `Hosting.ThreadSafeHostedService` to provide functionality similar to that previously available in the Processing namespace for types implementing Microsoft.Extensions.Hosting.IHostedService.
+- Added the `Linq.IEnumerableExtensions.IsNullOrEmpty` extension to check for null or empty sequences.
+- Added the `Linq.IEnumeratorExtensions.ToArray` extension to collect the values from an enumerator in an array.
+- Added support for .NET Standard 2.0.
+- Added [System.Text.Json](https://github.com/dotnet/runtime) serialization through `Serialization.Json.Serializer`.
 
 ## Changed
 
-- All `Collections.Generic.EnumerableExtensions` to `Linq.IEnumerableExtensions` (**Breaking Change**).
-- `ArrayExtensions.Append` to accept a params array for the elements to be apended to the source array.
-- `ArrayExtensions.Prepend` to accept a params array for the elements to be apended to the source array.
-- `ArrayExtensions.Snapshot` to `ArrayExtensions.ToCopyOrEmpty` (**Breaking Change**).
-- `CancellationToken` to a required parameter on all async capable methods (**Breaking Change**).
-- `Collections.Concurrent.ProducerConsumerCollectionExtensions.Extract` to return `IReadOnlyList<T>` instead of `IEnumerable<T>`.
-- `Collections.Generic.DictionaryExtensions.Snapshot` extension to `Collections.Generic.IDictionaryExtensions.ToNewOrCopy` (**Breaking Change**).
-- `Collections.Generic.EnumerableExtensions.Aggregate` extension to return `IReadOnlyList<T>` instead of `IEnumerable<T>`.
-- `Collections.Generic.EnumerableExtensions.Snapshot` extension to `Linq.IEnumerableExtensions.ToArrayOrEmpty` (**Breaking Change**).
-- `Collections.Generic.ObjectExtensions.AsArray` extension to `ObjectExtensions.ToTypedArray` (**Breaking Change**).
-- `Collections.Generic.ObjectExtensions.AsEnumerable` extension to `Linq.ObjectExtensions.AsEnumerable` (**Breaking Change**).
-- `Linq.EnumerableExtensions.IsEmpty` extension so that it no longer accepts a null (**Breaking Change**).
-- `Linq.EnumerableExtensions.SafeAny` extension to `Linq.EnumerableExtensions.HasAny` (**Breaking Change**).
-- `Linq.Paging` to `Paging.Directive` (**Breaking Change**).
-- `Linq.PagedResult<T>` to `Paging.Page<T>` (**Breaking Change**).
-- `Serialization.DefaultCloner` to `Cloner` (**Breaking Change**).
-- The default `CompressionLevel` on each `Compression` implementation from `SmallestSize` to `Optimal` (**Breaking Change**).
-- `Threading.ICoordinatable<T>` so that it no longer accepts a generic type argument (**Breaking Change**).
- 
+- Moved all methods from `Collections.Generic.EnumerableExtensions` to `Linq.IEnumerableExtensions` (**Breaking Change**).
+- Updated `ArrayExtensions.Append` to accept a params array of elements to add to the source array.
+- Updated `ArrayExtensions.Prepend` to accept a params array of elements to add to the source array.
+- Replaced `ArrayExtensions.Snapshot` with `ArrayExtensions.ToCopyOrEmpty` (**Breaking Change**).
+- Made `CancellationToken` a required parameter on all asynchronous methods (**Breaking Change**).
+- Changed `Collections.Concurrent.ProducerConsumerCollectionExtensions.Extract` to return `IReadOnlyList<T>` instead of `IEnumerable<T>`.
+- Replaced `Collections.Generic.DictionaryExtensions.Snapshot` with `Collections.Generic.IDictionaryExtensions.ToNewOrCopy` (**Breaking Change**).
+- Changed `Collections.Generic.EnumerableExtensions.Aggregate` to return `IReadOnlyList<T>` instead of `IEnumerable<T>`.
+- Replaced `Collections.Generic.EnumerableExtensions.Snapshot` with `Linq.IEnumerableExtensions.ToArrayOrEmpty` (**Breaking Change**).
+- Replaced `Collections.Generic.ObjectExtensions.AsArray` with `ObjectExtensions.ToTypedArray` (**Breaking Change**).
+- Replaced `Collections.Generic.ObjectExtensions.AsEnumerable` with `Linq.ObjectExtensions.AsEnumerable` (**Breaking Change**).
+- Changed `Linq.EnumerableExtensions.IsEmpty` to reject null arguments (**Breaking Change**).
+- Replaced `Linq.EnumerableExtensions.SafeAny` with `Linq.EnumerableExtensions.HasAny` (**Breaking Change**).
+- Replaced `Linq.Paging` with `Paging.Directive` (**Breaking Change**).
+- Replaced `Linq.PagedResult<T>` with `Paging.Page<T>` (**Breaking Change**).
+- Replaced `Serialization.DefaultCloner` with `Cloner` (**Breaking Change**).
+- Changed the default `CompressionLevel` on each `Compression` implementation from `SmallestSize` to `Optimal` (**Breaking Change**).
+- Changed `Threading.ICoordinatable<T>` to take no generic type argument (**Breaking Change**).
+
 ## Removed
 
-- `ArrayExtensions.Extend` extension in favor of `ArrayExtensions.Append` (**Breaking Change**).
-- `Async` keyword from all methods (**Breaking Change**).
-- `Async` event handling (**Breaking Change**).
-- `Collections.Generic.EnumerableExtensions.Process` extension (**Breaking Change**).
-- `Collections.Generic.EnumerableExtensions.ProcessAll` extension (**Breaking Change**). 
-- `Diagnostics` namespace (**Breaking Change**).
-- Ensure class (**Breaking Change**).
-- Legacy serialization (Binary Formatter, `SerializableAttribute` and `ISerializable`) (**Breaking Change**).
-- `Linq.Paging.Apply` method (**Breaking Change**).
-- `MulticastDelegateExtensions` class (**Breaking Change**).
-- `Persistence` namespace (**Breaking Change**).
-- `Processing` namespace (**Breaking Change**).
+- Removed the `ArrayExtensions.Extend` extension in favor of `ArrayExtensions.Append` (**Breaking Change**).
+- Removed the `Async` keyword from all methods (**Breaking Change**).
+- Removed `Async` event handling (**Breaking Change**).
+- Removed the `Collections.Generic.EnumerableExtensions.Process` extension (**Breaking Change**).
+- Removed the `Collections.Generic.EnumerableExtensions.ProcessAll` extension (**Breaking Change**).
+- Removed the `Diagnostics` namespace (**Breaking Change**).
+- Removed the Ensure class (**Breaking Change**).
+- Removed legacy serialization (Binary Formatter, `SerializableAttribute` and `ISerializable`) (**Breaking Change**).
+- Removed the `Linq.Paging.Apply` method (**Breaking Change**).
+- Removed the `MulticastDelegateExtensions` class (**Breaking Change**).
+- Removed the `Persistence` namespace (**Breaking Change**).
+- Removed the `Processing` namespace (**Breaking Change**).

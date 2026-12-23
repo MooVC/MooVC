@@ -129,4 +129,7 @@
   <data name="ToStringOptionsRequired" xml:space="preserve">
     <value>The formatting options for type `{0}` must be provided.</value>
   </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

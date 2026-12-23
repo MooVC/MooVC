@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.Validation.ValidationContextExtensionsTests;
 
 using System.ComponentModel.DataAnnotations;
+using static MooVC.Syntax.Validation.ValidationContextExtensions_Resources;
 
 public sealed class WhenIncludeIfIsCalled
 {
@@ -294,6 +295,107 @@ public sealed class WhenIncludeIfIsCalled
         ValidationResult[] results = [.. actual.Results];
         _ = await Assert.That(results).IsEquivalentTo([validatable.Results.Single()]);
         _ = await Assert.That(validatable.Calls).IsEqualTo(1);
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenANullContextThenTheConditionIsNotEvaluated(bool useCollection)
+    {
+        // Arrange
+        var validatable = new TrackingValidatable();
+        ValidationContext? validationContext = default;
+        Func<bool> condition = Substitute.For<Func<bool>>();
+        string expected = IncludeValidationContextRequired.Format(nameof(validatable), typeof(TrackingValidatable));
+
+        // Act
+        Action act = useCollection
+            ? () => validationContext!.IncludeIf(condition, nameof(validatable), [validatable])
+            : () => validationContext!.IncludeIf(condition, nameof(validatable), validatable);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(validationContext), expected);
+        _ = condition.DidNotReceive().Invoke();
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenNullConditionThenArgumentNullExceptionIsThrown(bool useCollection)
+    {
+        // Arrange
+        var validatable = new TrackingValidatable();
+        var context = new ValidationContext(validatable);
+        Func<bool>? condition = default;
+
+        // Act
+        Action act = useCollection
+            ? () => context.IncludeIf(condition!, nameof(validatable), [validatable])
+            : () => context.IncludeIf(condition!, nameof(validatable), validatable);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(condition), IncludeConditionRequired);
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenNullResultsThenArgumentNullExceptionIsThrown(bool useCollection)
+    {
+        // Arrange
+        var validatable = new TrackingValidatable();
+        var context = new ValidationContext(validatable);
+        IEnumerable<ValidationResult>? results = default;
+        string expected = IncludeResultsRequired.Format(nameof(validatable), typeof(TrackingValidatable));
+
+        // Act
+        Action act = useCollection
+            ? () => context.IncludeIf(false, nameof(validatable), results!, [validatable])
+            : () => context.IncludeIf(false, nameof(validatable), results!, validatable);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(results), expected);
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenNullContextAndFalseConditionThenArgumentNullExceptionIsThrown(bool useCollection)
+    {
+        // Arrange
+        var validatable = new TrackingValidatable();
+        ValidationContext? validationContext = default;
+        string expected = IncludeValidationContextRequired.Format(nameof(validatable), typeof(TrackingValidatable));
+
+        // Act
+        Action act = useCollection
+            ? () => validationContext!.IncludeIf(false, nameof(validatable), [validatable])
+            : () => validationContext!.IncludeIf(false, nameof(validatable), validatable);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(validationContext), expected);
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenNullResultsThenTheConditionIsNotEvaluated(bool useCollection)
+    {
+        // Arrange
+        var validatable = new TrackingValidatable();
+        var context = new ValidationContext(validatable);
+        Func<bool> condition = Substitute.For<Func<bool>>();
+        IEnumerable<ValidationResult>? results = default;
+        string expected = IncludeResultsRequired.Format(nameof(validatable), typeof(TrackingValidatable));
+
+        // Act
+        Action act = useCollection
+            ? () => context.IncludeIf(condition, nameof(validatable), results!, [validatable])
+            : () => context.IncludeIf(condition, nameof(validatable), results!, validatable);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(results), expected);
+        _ = condition.DidNotReceive().Invoke();
     }
 
     private sealed class TrackingValidatable : IValidatableObject

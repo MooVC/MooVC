@@ -5,8 +5,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
     using Valuify;
@@ -83,11 +83,11 @@ namespace MooVC.Syntax.CSharp
         /// <summary>
         /// Defines an implicit conversion from <see cref="Event" /> to <see cref="string" />.
         /// </summary>
-        /// <param name="@event">The <see cref="Event" /> value to convert.</param>
+        /// <param name="event">The <see cref="Event" /> value to convert.</param>
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Event @event)
         {
-            Guard.Against.Conversion<Event, string>(@event);
+            _ = @event.MustNotBeNullForConversionTo(typeof(string));
 
             return @event.ToString();
         }
@@ -95,18 +95,24 @@ namespace MooVC.Syntax.CSharp
         /// <summary>
         /// Defines an implicit conversion from <see cref="Event" /> to <see cref="Snippet" />.
         /// </summary>
-        /// <param name="@event">The <see cref="Event" /> value to convert.</param>
+        /// <param name="event">The <see cref="Event" /> value to convert.</param>
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Event @event)
         {
-            Guard.Against.Conversion<Event, Snippet>(@event);
+            _ = @event.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(@event);
         }
 
+        /// <summary>
+        /// Creates an event declaration from its name and delegate type.
+        /// </summary>
+        /// <param name="event">The event name and the symbol representing its handler type.</param>
+        /// <returns>A public event declaration with the default accessors.</returns>
         public static implicit operator Event((Name Name, Symbol Handler) @event)
         {
-            Guard.Against.Conversion<(Name Name, Symbol Handler), Event>(@event);
+            _ = @event.Name.MustNotBeNull(message: EventNameRequired);
+            _ = @event.Handler.MustNotBeNull(message: EventHandlerRequired);
 
             return new Event()
                 .Named(@event.Name)
@@ -138,7 +144,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Event)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Event)));
 
             if (IsUndefind)
             {
@@ -170,6 +176,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefind)
             {
                 return Enumerable.Empty<ValidationResult>();

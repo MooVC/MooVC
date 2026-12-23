@@ -5,14 +5,8 @@ namespace MooVC.Syntax.CSharp
     using Valuify;
     using Ignore = Valuify.IgnoreAttribute;
 
-    /// <summary>
-    /// Represents a property declaration model.
-    /// </summary>
     public partial class Property
     {
-        /// <summary>
-        /// Represents accessor methods used by indexers, properties, and events.
-        /// </summary>
         public partial class Methods
         {
             /// <summary>

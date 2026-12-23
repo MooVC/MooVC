@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.DefinitionExtensionsTests;
 
+using static MooVC.Syntax.CSharp.DefinitionExtensions_Resources;
+
 public sealed class WhenForIsCalled
 {
     private const string ClassName = "Sample";
@@ -29,10 +31,22 @@ public sealed class WhenForIsCalled
         Func<Class, Class>? builder = default;
 
         // Act
-        Func<Definition> action = () => subject.For(builder!);
+        Action act = () => _ = subject.For(builder!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(action).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(builder));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(builder), ConfigureBuilderRequired);
+    }
+
+    [Test]
+    public async Task GivenNullDefinitionThenThrows()
+    {
+        // Arrange
+        Definition? definition = default;
+
+        // Act
+        Action act = () => _ = definition!.For<Class>(@class => @class);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(definition), ConfigureDefinitionRequired);
     }
 }

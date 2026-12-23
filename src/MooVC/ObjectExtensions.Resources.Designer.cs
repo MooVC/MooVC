@@ -88,7 +88,7 @@ namespace MooVC {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At least one path must be provided..
+        ///   Looks up a localized string similar to Provide functions for both outcomes of the predicate..
         /// </summary>
         internal static string ForkOnPathsRequired {
             get {

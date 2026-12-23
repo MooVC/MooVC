@@ -6,8 +6,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Linq;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
@@ -73,11 +73,11 @@ namespace MooVC.Syntax.CSharp
         /// <summary>
         /// Defines an implicit conversion from <see cref="Base" /> to <see cref="string" />.
         /// </summary>
-        /// <param name="@base">The <see cref="Base" /> value to convert.</param>
+        /// <param name="base">The <see cref="Base" /> value to convert.</param>
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Base @base)
         {
-            Guard.Against.Conversion<Base, string>(@base);
+            _ = @base.MustNotBeNullForConversionTo(typeof(string));
 
             return @base.ToString();
         }
@@ -85,11 +85,11 @@ namespace MooVC.Syntax.CSharp
         /// <summary>
         /// Defines an implicit conversion from <see cref="Base" /> to <see cref="Snippet" />.
         /// </summary>
-        /// <param name="@base">The <see cref="Base" /> value to convert.</param>
+        /// <param name="base">The <see cref="Base" /> value to convert.</param>
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Base @base)
         {
-            Guard.Against.Conversion<Base, Snippet>(@base);
+            _ = @base.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return @base.ToSnippet(Qualification.Options.Default);
         }
@@ -101,7 +101,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Base" /> value.</returns>
         public static implicit operator Base(Qualification qualification)
         {
-            Guard.Against.Conversion<Qualification, Base>(qualification);
+            _ = qualification.MustNotBeNullForConversionTo(typeof(Base));
 
             return new Base()
                 .Named(qualification);
@@ -114,7 +114,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Base" /> value.</returns>
         public static implicit operator Base(Symbol symbol)
         {
-            Guard.Against.Conversion<Symbol, Base>(symbol);
+            _ = symbol.MustNotBeNullForConversionTo(typeof(Base));
 
             return new Base()
                 .Enumerate((argument, @base) => @base.WithArguments(argument), symbol.Arguments)
@@ -128,7 +128,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Base" /> value.</returns>
         public static implicit operator Base(CType type)
         {
-            Guard.Against.Conversion<CType, Base>(type);
+            _ = type.MustNotBeNullForConversionTo(typeof(Base));
 
             return new Base()
                 .Enumerate((generic, @base) => @base.WithGenerics(generic), type.GetGenericArguments())
@@ -142,10 +142,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Base" /> value.</returns>
         public static implicit operator Base((Moniker Name, Qualifier Qualifier) name)
         {
-            Guard.Against.Conversion<(Moniker Name, Qualifier Qualifier), Base>(name);
-
             return new Base()
-                .Named((name.Name, name.Qualifier));
+                .Named(name);
         }
 
         /// <summary>
@@ -176,7 +174,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Qualification.Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Base)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Base)));
 
             if (IsUnspecified)
             {
@@ -220,6 +218,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUnspecified)
             {
                 return Enumerable.Empty<ValidationResult>();

@@ -2,7 +2,7 @@
 {
     using System.Collections.Generic;
     using System.Diagnostics.CodeAnalysis;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using Microsoft.Extensions.Configuration;
     using static MooVC.Composition.IInstanceStrategyExtensions_Resources;
 
@@ -32,12 +32,13 @@
             where T : class
             where TType : struct
         {
-            _ = Guard.Against.Null(strategies, message: GetStrategiesRequired);
-            _ = Guard.Against.Null(configuration, message: GetConfigurationRequired);
-            _ = Guard.Against.Null(type, message: GetTypeRequired);
+            _ = strategies.MustNotBeNull(message: GetStrategiesRequired);
+            _ = configuration.MustNotBeNull(message: GetConfigurationRequired);
 
             foreach (IInstanceStrategy<T, TType> strategy in strategies)
             {
+                _ = strategy.MustNotBeNull(nameof(strategies), message: CreateStrategyRequired);
+
                 if (strategy.TryCreate(configuration, type, out instance))
                 {
                     return true;

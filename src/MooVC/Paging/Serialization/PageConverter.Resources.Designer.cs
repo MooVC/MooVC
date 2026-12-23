@@ -68,5 +68,50 @@ namespace MooVC.Paging.Serialization {
                 return ResourceManager.GetString("GetValueFailure", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the type to check for page conversion..
+        /// </summary>
+        internal static string PageConversionTypeRequired {
+            get {
+                return ResourceManager.GetString("PageConversionTypeRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the JSON options for the page..
+        /// </summary>
+        internal static string PageOptionsRequired {
+            get {
+                return ResourceManager.GetString("PageOptionsRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A closed generic Page&lt;T&gt; type is required..
+        /// </summary>
+        internal static string PageTypeRequired {
+            get {
+                return ResourceManager.GetString("PageTypeRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the page to serialize..
+        /// </summary>
+        internal static string PageValueRequired {
+            get {
+                return ResourceManager.GetString("PageValueRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the JSON writer for the page..
+        /// </summary>
+        internal static string PageWriterRequired {
+            get {
+                return ResourceManager.GetString("PageWriterRequired", resourceCulture);
+            }
+        }
     }
 }

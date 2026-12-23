@@ -4,17 +4,18 @@ namespace MooVC.Syntax.Validation
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.Linq;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Syntax.Validation.ValidationContextExtensions_Resources;
 
     /// <summary>
-    /// Provides extension methods for validating child objects from a <see cref="ValidationContext" />.
+    /// Validates child objects in a <see cref="ValidationContext" /> and supports conditional inclusion.
     /// </summary>
     public static partial class ValidationContextExtensions
     {
         /// <summary>
         /// Validates a child object and returns its validation results.
         /// </summary>
+        /// <typeparam name="T">The type of the child object to validate.</typeparam>
         /// <param name="validationContext">The parent validation context.</param>
         /// <param name="memberName">The member name assigned to the child validation context.</param>
         /// <param name="validatable">The child object to validate.</param>
@@ -31,6 +32,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Validates a child object and appends the results to an existing result sequence.
         /// </summary>
+        /// <typeparam name="T">The type of the child object to validate.</typeparam>
         /// <param name="validationContext">The parent validation context.</param>
         /// <param name="memberName">The member name assigned to the child validation context.</param>
         /// <param name="results">The existing validation results to append to.</param>
@@ -49,6 +51,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Validates a child collection and returns the combined validation results.
         /// </summary>
+        /// <typeparam name="T">The type of each child object in <paramref name="validatables"/>.</typeparam>
         /// <param name="validationContext">The parent validation context.</param>
         /// <param name="memberName">The member name assigned to each child validation context.</param>
         /// <param name="validatables">The child objects to validate.</param>
@@ -65,6 +68,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Validates a child collection and appends the results to an existing result sequence.
         /// </summary>
+        /// <typeparam name="T">The type of each child object in <paramref name="validatables"/>.</typeparam>
         /// <param name="validationContext">The parent validation context.</param>
         /// <param name="memberName">The member name assigned to each child validation context.</param>
         /// <param name="results">The existing validation results to append to.</param>
@@ -83,6 +87,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Validates a child object, then applies a predicate to the validated object.
         /// </summary>
+        /// <typeparam name="T">The type of the child object to validate.</typeparam>
         /// <param name="validationContext">The parent validation context.</param>
         /// <param name="memberName">The member name assigned to the child validation context.</param>
         /// <param name="predicate">The predicate that determines whether the object satisfies an additional condition.</param>
@@ -101,6 +106,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Validates a child object, applies a predicate, and appends the results to an existing sequence.
         /// </summary>
+        /// <typeparam name="T">The type of the child object to validate.</typeparam>
         /// <param name="validationContext">The parent validation context.</param>
         /// <param name="memberName">The member name assigned to the child validation context.</param>
         /// <param name="predicate">The predicate that determines whether the object satisfies an additional condition.</param>
@@ -115,11 +121,10 @@ namespace MooVC.Syntax.Validation
             T validatable)
             where T : IValidatableObject
         {
-            _ = Guard.Against.Null(memberName, message: IncludeMemberNameRequired.Format(typeof(T)));
-            _ = Guard.Against.Null(predicate, message: IncludePredicateRequired.Format(memberName, typeof(T)));
-            _ = Guard.Against.Null(results, message: IncludeResultsRequired.Format(memberName, typeof(T)));
-            _ = Guard.Against.Null(validatable, message: IncludeValidatableRequired.Format(memberName, typeof(T)));
-            _ = Guard.Against.Null(validationContext, message: IncludeValidationContextRequired.Format(memberName, typeof(T)));
+            _ = memberName.MustNotBeNull(message: IncludeMemberNameRequired.Format(typeof(T)));
+            _ = predicate.MustNotBeNull(message: IncludePredicateRequired.Format(memberName, typeof(T)));
+            _ = results.MustNotBeNull(message: IncludeResultsRequired.Format(memberName, typeof(T)));
+            _ = validationContext.MustNotBeNull(message: IncludeValidationContextRequired.Format(memberName, typeof(T)));
 
             return validationContext.Validate(memberName, predicate, results, validatable);
         }
@@ -127,6 +132,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Validates a child collection, then applies a predicate to each validated object.
         /// </summary>
+        /// <typeparam name="T">The type of each child object in <paramref name="validatables"/>.</typeparam>
         /// <param name="validationContext">The parent validation context.</param>
         /// <param name="memberName">The member name assigned to each child validation context.</param>
         /// <param name="predicate">The predicate that determines whether each object satisfies an additional condition.</param>
@@ -145,6 +151,7 @@ namespace MooVC.Syntax.Validation
         /// <summary>
         /// Validates a child collection, applies a predicate to each element, and appends the results to an existing sequence.
         /// </summary>
+        /// <typeparam name="T">The type of each child object in <paramref name="validatables"/>.</typeparam>
         /// <param name="validationContext">The parent validation context.</param>
         /// <param name="memberName">The member name assigned to each child validation context.</param>
         /// <param name="predicate">The predicate that determines whether each object satisfies an additional condition.</param>
@@ -159,11 +166,11 @@ namespace MooVC.Syntax.Validation
             IEnumerable<T> validatables)
             where T : IValidatableObject
         {
-            _ = Guard.Against.Null(memberName, message: IncludeMemberNameRequired.Format(typeof(T)));
-            _ = Guard.Against.Null(predicate, message: IncludePredicateRequired.Format(memberName, typeof(T)));
-            _ = Guard.Against.Null(results, message: IncludeResultsRequired.Format(memberName, typeof(T)));
-            _ = Guard.Against.Null(validatables, message: IncludeValidatablesRequired.Format(memberName, typeof(T)));
-            _ = Guard.Against.Null(validationContext, message: IncludeValidationContextRequired.Format(memberName, typeof(T)));
+            _ = memberName.MustNotBeNull(message: IncludeMemberNameRequired.Format(typeof(T)));
+            _ = predicate.MustNotBeNull(message: IncludePredicateRequired.Format(memberName, typeof(T)));
+            _ = results.MustNotBeNull(message: IncludeResultsRequired.Format(memberName, typeof(T)));
+            _ = validatables.MustNotBeNull(message: IncludeValidatablesRequired.Format(memberName, typeof(T)));
+            _ = validationContext.MustNotBeNull(message: IncludeValidationContextRequired.Format(memberName, typeof(T)));
 
             foreach (T validatable in validatables)
             {
@@ -183,6 +190,8 @@ namespace MooVC.Syntax.Validation
             T validatable)
             where T : IValidatableObject
         {
+            _ = validatable.MustNotBeNullReference(message: IncludeValidatableRequired.Format(memberName, typeof(T)));
+
             var childContext = new ValidationContext(validatable, validationContext, validationContext.Items)
             {
                 MemberName = memberName,

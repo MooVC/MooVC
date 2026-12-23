@@ -8,8 +8,8 @@ namespace MooVC.Syntax
     using System.Diagnostics;
     using System.Linq;
     using System.Text;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using MooVC.Syntax.Validation;
     using static MooVC.Syntax.Snippet_Resources;
@@ -94,7 +94,7 @@ namespace MooVC.Syntax
         /// <returns>The snippet instance.</returns>
         public static implicit operator Snippet(string snippet)
         {
-            Guard.Against.Conversion<string, Snippet>(snippet);
+            _ = snippet.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return From(snippet);
         }
@@ -106,7 +106,7 @@ namespace MooVC.Syntax
         /// <returns>The string.</returns>
         public static implicit operator string(Snippet snippet)
         {
-            Guard.Against.Conversion<Snippet, string>(snippet);
+            _ = snippet.MustNotBeNullForConversionTo(typeof(string));
 
             return snippet.ToString();
         }
@@ -129,8 +129,8 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public static Snippet From(Options options, params string[] values)
         {
-            _ = Guard.Against.Null(options, message: FromOptionsRequired.Format(nameof(Options), nameof(values)));
-            _ = Guard.Against.Null(values, message: FromValueRequired.Format(nameof(values)));
+            _ = options.MustNotBeNull(message: FromOptionsRequired.Format(nameof(Options), nameof(values)));
+            _ = values.MustNotBeNull(message: FromValueRequired.Format(nameof(values)));
 
             if (values.Length == 0 || (values.Length == 1 && string.IsNullOrEmpty(values[0])))
             {
@@ -141,6 +141,8 @@ namespace MooVC.Syntax
             {
                 return Blank;
             }
+
+            _ = values.MustNotContainNull(message: SnippetLinesRequired);
 
             ImmutableArray<string>.Builder builder = ImmutableArray.CreateBuilder<string>(values.Length);
 
@@ -195,6 +197,9 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public Snippet Append(Options options, params string[] values)
         {
+            _ = options.MustNotBeNull(message: CombineOptionsRequired);
+            _ = values.MustNotBeNull(message: FromValueRequired.Format(nameof(values)));
+
             IEnumerable<string> lines = Combine(options, _value, values, (original, appended) => original.Concat(appended));
 
             return From(options, lines.ToArray());
@@ -218,6 +223,9 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public Snippet Append(Options options, params Snippet[] values)
         {
+            _ = options.MustNotBeNull(message: CombineOptionsRequired);
+            _ = values.MustNotContainNull(message: CombineSnippetsRequired);
+
             IEnumerable<string> lines = Combine(_value, values, (original, appended) => original.Concat(appended));
 
             return From(options, lines.ToArray());
@@ -250,8 +258,8 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public Snippet Block(Options options, Snippet opening)
         {
-            _ = Guard.Against.Null(options, message: BlockOptionsRequired);
-            _ = Guard.Against.Null(opening, message: BlockOpeningRequired);
+            _ = options.MustNotBeNull(message: BlockOptionsRequired);
+            _ = opening.MustNotBeNull(message: BlockOpeningRequired);
 
             const int MaximumAdditionalLinesRequiredForBlock = 2;
 
@@ -283,7 +291,7 @@ namespace MooVC.Syntax
         /// <returns>A chained snippet when chaining is applicable; otherwise the original snippet.</returns>
         public Snippet Chain(Options options)
         {
-            _ = Guard.Against.Null(options, message: ChainOptionsRequired);
+            _ = options.MustNotBeNull(message: ChainOptionsRequired);
 
             if (IsEmpty || options.Chaining.IsDefault || (_value.Length == 1 && _value[0].Length < options.MaxLineLength))
             {
@@ -311,8 +319,8 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public Snippet Combine(Options options, params Snippet[] values)
         {
-            _ = Guard.Against.Null(options, message: CombineOptionsRequired);
-            _ = Guard.Against.Null(values, message: CombineSnippetsRequired);
+            _ = options.MustNotBeNull(message: CombineOptionsRequired);
+            _ = values.MustNotContainNull(message: CombineSnippetsRequired);
 
             values = StripEmptySnippets(values);
 
@@ -349,6 +357,9 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public Snippet Prepend(Options options, params string[] values)
         {
+            _ = options.MustNotBeNull(message: CombineOptionsRequired);
+            _ = values.MustNotBeNull(message: FromValueRequired.Format(nameof(values)));
+
             IEnumerable<string> lines = Combine(options, _value, values, (original, prepended) => prepended.Concat(original));
 
             return From(options, lines.ToArray());
@@ -372,6 +383,9 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public Snippet Prepend(Options options, params Snippet[] values)
         {
+            _ = options.MustNotBeNull(message: CombineOptionsRequired);
+            _ = values.MustNotContainNull(message: CombineSnippetsRequired);
+
             IEnumerable<string> lines = Combine(_value, values, (original, prepended) => prepended.Concat(original));
 
             return From(options, lines.ToArray());
@@ -384,7 +398,7 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public Snippet Shift(Options options)
         {
-            _ = Guard.Against.Null(options, message: ShiftOptionsRequired);
+            _ = options.MustNotBeNull(message: ShiftOptionsRequired);
 
             string[] shifted = ArrayPool<string>.Shared.Rent(Lines);
 
@@ -449,11 +463,18 @@ namespace MooVC.Syntax
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if (validationContext.Items.TryGetValue(nameof(Lines), out object value)
-             && value is int lines
-             && Lines != lines)
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
+            return Validate();
+
+            IEnumerable<ValidationResult> Validate()
             {
-                yield return new ValidationResult(ValidateLinesMismatch.Format(nameof(Lines), Lines, lines), new[] { nameof(Lines) });
+                if (validationContext.Items.TryGetValue(nameof(Lines), out object value)
+                 && value is int lines
+                 && Lines != lines)
+                {
+                    yield return new ValidationResult(ValidateLinesMismatch.Format(nameof(Lines), Lines, lines), new[] { nameof(Lines) });
+                }
             }
         }
 

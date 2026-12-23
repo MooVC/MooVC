@@ -61,6 +61,33 @@ namespace MooVC.Syntax.CSharp {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the function that builds the type..
+        /// </summary>
+        internal static string ConfigureBuilderRequired {
+            get {
+                return ResourceManager.GetString("ConfigureBuilderRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the definition to configure..
+        /// </summary>
+        internal static string ConfigureDefinitionRequired {
+            get {
+                return ResourceManager.GetString("ConfigureDefinitionRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the qualifiers to exclude, without null entries. Use an empty array to include all qualifiers..
+        /// </summary>
+        internal static string ImportExclusionsRequired {
+            get {
+                return ResourceManager.GetString("ImportExclusionsRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The Definition to which the references are to be applied must be provided..
         /// </summary>
         internal static string ImportReferencesDefinitionRequired {

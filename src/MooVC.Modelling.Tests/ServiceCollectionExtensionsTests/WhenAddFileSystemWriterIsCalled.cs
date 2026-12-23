@@ -5,11 +5,26 @@ using System.Globalization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using static MooVC.Modelling.ServiceCollectionExtensions_Resources;
 
 public sealed class WhenAddFileSystemWriterIsCalled
 {
     private const int CustomBufferSize = 8192;
     private const string FileSystemKey = "FileSystem";
+
+    [Test]
+    public async Task GivenConfigurationAndNullServicesThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        IServiceCollection? services = default;
+        IConfiguration configuration = Substitute.For<IConfiguration>();
+
+        // Act
+        Action act = () => services!.AddFileSystemWriter(configuration);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(services), ServiceCollectionRequired);
+    }
 
     [Test]
     public async Task GivenConfigurationThenOptionsAreBound()
@@ -45,7 +60,7 @@ public sealed class WhenAddFileSystemWriterIsCalled
         Action action = () => services.AddFileSystemWriter();
 
         // Assert
-        _ = await Assert.That(action).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(action, nameof(services), ServiceCollectionRequired);
     }
 
     [Test]
@@ -59,7 +74,7 @@ public sealed class WhenAddFileSystemWriterIsCalled
         Action action = () => services.AddFileSystemWriter(configuration);
 
         // Assert
-        _ = await Assert.That(action).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(action, nameof(configuration), ConfigurationRequired);
     }
 
     [Test]

@@ -68,5 +68,23 @@ namespace MooVC.IO {
                 return ResourceManager.GetString("GetBytesSourceRequired", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The source stream must support seeking to the beginning..
+        /// </summary>
+        internal static string ReadSeekableSourceRequired {
+            get {
+                return ResourceManager.GetString("ReadSeekableSourceRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a readable source stream..
+        /// </summary>
+        internal static string ReadSourceRequired {
+            get {
+                return ResourceManager.GetString("ReadSourceRequired", resourceCulture);
+            }
+        }
     }
 }

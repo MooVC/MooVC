@@ -8,13 +8,10 @@ namespace MooVC.Syntax.Solution
     using System.Text.RegularExpressions;
     using System.Xml.Linq;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using static MooVC.Syntax.Solution.Configurations_Resources;
 
-    /// <summary>
-    /// Provides configuration-related types and functionality for managing build settings and validation within the
-    /// application.
-    /// </summary>
     public partial class Configurations
     {
         /// <summary>
@@ -92,14 +89,21 @@ namespace MooVC.Syntax.Solution
             /// <returns>The validation results.</returns>
             public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
             {
-                if (IsUnnamed)
-                {
-                    yield break;
-                }
+                _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
 
-                if (!_rule.IsMatch(_value))
+                return Validate();
+
+                IEnumerable<ValidationResult> Validate()
                 {
-                    yield return new ValidationResult(ValidateValueInvalid.Format(nameof(BuildType), _value), new[] { nameof(BuildType) });
+                    if (IsUnnamed)
+                    {
+                        yield break;
+                    }
+
+                    if (!_rule.IsMatch(_value))
+                    {
+                        yield return new ValidationResult(ValidateValueInvalid.Format(nameof(BuildType), _value), new[] { nameof(BuildType) });
+                    }
                 }
             }
 

@@ -4,9 +4,6 @@
     using Fluentify;
     using Valuify;
 
-    /// <summary>
-    /// Represents a compressor that can compress and decompress streams of data.
-    /// </summary>
     public partial class StreamCompressor
     {
         /// <summary>
@@ -24,11 +21,13 @@
             /// <summary>
             /// Gets or sets the buffer size to use when copying from one stream to another.
             /// </summary>
+            /// <value>The number of bytes in the copy buffer. The default is <see cref="DefaultBufferSize"/>.</value>
             public int BufferSize { get; set; } = DefaultBufferSize;
 
             /// <summary>
             /// Gets or sets the <see cref="CompressionLevel" /> to use for compression and decompression.
             /// </summary>
+            /// <value>The compression level. The default is <see cref="CompressionLevel.Optimal"/>.</value>
             public CompressionLevel Level { get; set; } = CompressionLevel.Optimal;
         }
     }

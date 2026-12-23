@@ -2,7 +2,7 @@
 {
     using System.Collections.Generic;
     using System.Diagnostics.CodeAnalysis;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Composition.ICollectionStrategyExtensions_Resources;
 
     /// <summary>
@@ -33,12 +33,13 @@
             where TOptions : class
             where TType : struct
         {
-            _ = Guard.Against.Null(strategies, message: GetStrategiesRequired);
-            _ = Guard.Against.Null(options, message: GetOptionsRequired);
-            _ = Guard.Against.Null(type, message: GetTypeRequired);
+            _ = strategies.MustNotBeNull(message: GetStrategiesRequired);
+            _ = options.MustNotBeNull(message: GetOptionsRequired);
 
             foreach (ICollectionStrategy<T, TOptions, TType> strategy in strategies)
             {
+                _ = strategy.MustNotBeNull(nameof(strategies), message: CreateStrategyRequired);
+
                 if (strategy.TryCreate(options, type, out instances))
                 {
                     return true;

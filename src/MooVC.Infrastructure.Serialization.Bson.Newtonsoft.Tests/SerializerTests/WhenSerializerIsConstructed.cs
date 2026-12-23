@@ -2,6 +2,8 @@
 
 using System.Text;
 using global::Newtonsoft.Json;
+using Light.GuardClauses.Exceptions;
+using static MooVC.Infrastructure.Serialization.Bson.Newtonsoft.Serializer_Resources;
 
 public sealed class WhenSerializerIsConstructed
 {
@@ -28,6 +30,17 @@ public sealed class WhenSerializerIsConstructed
 
         // Assert
         await AssertEqual(Serializer.DefaultEncoding, kind, serializer, settings);
+    }
+
+    [Test]
+    [Arguments((DateTimeKind)(-1))]
+    public async Task GivenAnInvalidKindThenEnumValueNotDefinedExceptionIsThrown(DateTimeKind kind)
+    {
+        // Act
+        Action act = () => _ = new Serializer(kind: kind);
+
+        // Assert
+        await GuardAssert.Throws<EnumValueNotDefinedException>(act, nameof(kind), SerializerKindInvalid);
     }
 
     [Test]

@@ -138,4 +138,10 @@
   <data name="ValidateExtensibilityInvalid" xml:space="preserve">
     <value>`{0}` of type `{1}` is not permitted for `{2}`.</value>
   </data>
+  <data name="AccessorScopeRequired" xml:space="preserve">
+    <value>Provide the scope of the accessor.</value>
+  </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.SnippetTests;
 
 using System.Collections.Immutable;
+using static MooVC.Syntax.Snippet_Resources;
 
 public sealed class WhenBlockIsCalled
 {
@@ -110,11 +111,10 @@ public sealed class WhenBlockIsCalled
         Snippet.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = subject.Block(options!);
+        Action act = () => subject.Block(options!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), BlockOptionsRequired);
     }
 
     [Test]
@@ -137,5 +137,19 @@ public sealed class WhenBlockIsCalled
         string text = result.ToString();
 
         _ = await Assert.That(text).IsEqualTo(expected);
+    }
+
+    [Test]
+    public async Task GivenNullOpeningThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var subject = new Snippet(_lines);
+        Snippet? opening = default;
+
+        // Act
+        Action act = () => subject.Block(Snippet.Options.Default, opening!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(opening), BlockOpeningRequired);
     }
 }

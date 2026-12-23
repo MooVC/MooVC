@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.ConstructorTests;
 
 using MooVC.Syntax.CSharp.ParameterTests;
+using static MooVC.Syntax.CSharp.Constructor_Resources;
 
 public sealed class WhenToSnippetIsCalled
 {
@@ -41,11 +42,13 @@ public sealed class WhenToSnippetIsCalled
         Type? type = default;
 
         // Act
-        Func<Snippet> act = () => _ = subject.ToSnippet(Type.Options.Default, type!);
+        Action act = () => _ = subject.ToSnippet(Type.Options.Default, type!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(type));
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(type),
+            ToStringTypeRequired.Format(nameof(Type), nameof(Constructor)));
     }
 
     [Test]
@@ -57,11 +60,13 @@ public sealed class WhenToSnippetIsCalled
         Type.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = subject.ToSnippet(options!, type);
+        Action act = () => _ = subject.ToSnippet(options!, type);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Constructor)));
     }
 
     [Test]

@@ -2,15 +2,11 @@ namespace MooVC.Syntax.CSharp
 {
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
-    using Ardalis.GuardClauses;
     using Fluentify;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Parameter_Resources;
 
-    /// <summary>
-    /// Represents a parameter signature component used by members and delegates.
-    /// </summary>
     public partial class Parameter
     {
         /// <summary>
@@ -70,7 +66,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Attribute.Options" /> value.</returns>
             public static implicit operator Attribute.Options(Options options)
             {
-                Guard.Against.Conversion<Options, Attribute.Options>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Attribute.Options));
 
                 return options.Attributes
                     .ForkOn(
@@ -90,7 +86,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Qualification.Options" /> value.</returns>
             public static implicit operator Qualification.Options(Options options)
             {
-                Guard.Against.Conversion<Options, Qualification.Options>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Qualification.Options));
 
                 return options.Qualifications;
             }
@@ -102,7 +98,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Snippet.Options" /> value.</returns>
             public static implicit operator Snippet.Options(Options options)
             {
-                Guard.Against.Conversion<Options, Snippet.Options>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Snippet.Options));
 
                 return options.Snippets;
             }
@@ -114,7 +110,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Variable.Options" /> value.</returns>
             public static implicit operator Variable.Options(Options options)
             {
-                Guard.Against.Conversion<Options, Variable.Options>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Variable.Options));
 
                 return options.Naming;
             }

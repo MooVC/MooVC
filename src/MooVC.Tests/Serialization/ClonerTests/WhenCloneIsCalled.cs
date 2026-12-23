@@ -1,7 +1,48 @@
 ﻿namespace MooVC.Serialization.ClonerTests;
 
+using static MooVC.Serialization.Cloner_Resources;
+
 public sealed class WhenCloneIsCalled
 {
+    [Test]
+    public async Task GivenACancelledTokenThenCancellationIsPropagated()
+    {
+        // Arrange
+        ISerializer serializer = Substitute.For<ISerializer>();
+        var cloner = new Cloner(serializer);
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+
+        // Act
+        Func<Task> act = () => cloner.Clone(this, cancellation.Token);
+
+        // Assert
+        await GuardAssert.ThrowsCancellation(act, cancellation.Token);
+        _ = await serializer.DidNotReceive().Serialize(this, Arg.Any<CancellationToken>());
+    }
+
+    [Test]
+    public async Task GivenCancellationDuringSerializationThenDeserializationDoesNotStart()
+    {
+        // Arrange
+        ISerializer serializer = Substitute.For<ISerializer>();
+        var cloner = new Cloner(serializer);
+        using var cancellation = new CancellationTokenSource();
+
+        var serialized = new TaskCompletionSource<IEnumerable<byte>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _ = serializer.Serialize(this, cancellation.Token).Returns(serialized.Task);
+
+        // Act
+        Task<WhenCloneIsCalled> clone = cloner.Clone(this, cancellation.Token);
+        await cancellation.CancelAsync();
+        serialized.SetResult([]);
+        Func<Task> act = () => clone;
+
+        // Assert
+        await GuardAssert.ThrowsCancellation(act, cancellation.Token);
+        _ = await serializer.DidNotReceive().Deserialize<WhenCloneIsCalled>(Arg.Any<IEnumerable<byte>>(), Arg.Any<CancellationToken>());
+    }
+
     [Test]
     public async Task GivenAnInstanceThenTheSerializerIsInvoked()
     {
@@ -41,7 +82,6 @@ public sealed class WhenCloneIsCalled
         Func<Task> act = async () => await cloner.Clone(original, CancellationToken.None);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(original));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(original), CloneAsyncOriginalRequired);
     }
 }

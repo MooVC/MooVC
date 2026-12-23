@@ -1,14 +1,13 @@
 namespace MooVC.Syntax.CSharp
 {
-    using System;
     using System.Collections;
     using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Implementation_Resources;
@@ -70,7 +69,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Implementation implementation)
         {
-            Guard.Against.Conversion<Implementation, string>(implementation);
+            _ = implementation.MustNotBeNullForConversionTo(typeof(string));
 
             return implementation.ToString();
         }
@@ -82,7 +81,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Implementation implementation)
         {
-            Guard.Against.Conversion<Implementation, Snippet>(implementation);
+            _ = implementation.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(implementation);
         }
@@ -94,7 +93,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Implementation" /> value.</returns>
         public static implicit operator Implementation(Qualification qualification)
         {
-            Guard.Against.Conversion<Qualification, Implementation>(qualification);
+            _ = qualification.MustNotBeNullForConversionTo(typeof(Implementation));
 
             return new Implementation()
                 .Named(qualification);
@@ -107,7 +106,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Implementation" /> value.</returns>
         public static implicit operator Implementation(Symbol symbol)
         {
-            Guard.Against.Conversion<Symbol, Implementation>(symbol);
+            _ = symbol.MustNotBeNullForConversionTo(typeof(Implementation));
 
             return new Implementation()
                 .Enumerate((argument, implementation) => implementation.WithArguments(argument), symbol.Arguments)
@@ -121,7 +120,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Implementation" /> value.</returns>
         public static implicit operator Implementation(Kind type)
         {
-            Guard.Against.Conversion<Kind, Implementation>(type);
+            _ = type.MustNotBeNullForConversionTo(typeof(Implementation));
 
             return new Implementation()
                 .Enumerate((argument, implementation) => implementation.WithArguments(argument), type.GetGenericArguments())
@@ -135,10 +134,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Implementation" /> value.</returns>
         public static implicit operator Implementation((Moniker Name, Qualifier Qualifier) name)
         {
-            Guard.Against.Conversion<(Moniker Name, Qualifier Qualifier), Implementation>(name);
-
             return new Implementation()
-                .Named((name.Name, name.Qualifier));
+                .Named(name);
         }
 
         /// <summary>
@@ -169,7 +166,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Qualification.Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Implementation)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Implementation)));
 
             if (IsUnspecified)
             {
@@ -211,6 +208,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUnspecified)
             {
                 return Enumerable.Empty<ValidationResult>();

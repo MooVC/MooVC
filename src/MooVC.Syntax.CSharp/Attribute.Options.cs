@@ -3,16 +3,12 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Diagnostics.CodeAnalysis;
-    using Ardalis.GuardClauses;
     using Fluentify;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Attribute_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
-    /// <summary>
-    /// Represents a parameter signature component used by members and delegates.
-    /// </summary>
     public partial class Attribute
     {
         /// <summary>
@@ -65,7 +61,7 @@ namespace MooVC.Syntax.CSharp
             /// Gets the naming on the Options.
             /// </summary>
             /// <value>The naming.</value>
-            [Required(ErrorMessageResourceName = nameof(OptionsStyleRequired), ErrorMessageResourceType = typeof(Parameter_Resources))]
+            [Required(ErrorMessageResourceName = nameof(OptionsStyleRequired), ErrorMessageResourceType = typeof(Attribute_Resources))]
             public Styles Format { get; internal set; } = Styles.Separate;
 
             /// <summary>
@@ -99,14 +95,14 @@ namespace MooVC.Syntax.CSharp
             /// Gets the types on the Options.
             /// </summary>
             /// <value>The types.</value>
-            [Required(ErrorMessageResourceName = nameof(OptionsQualificationsRequired), ErrorMessageResourceType = typeof(Parameter_Resources))]
+            [Required(ErrorMessageResourceName = nameof(OptionsQualificationsRequired), ErrorMessageResourceType = typeof(Attribute_Resources))]
             public Qualification.Options Qualifications { get; internal set; } = Qualification.Options.Unspecified;
 
             /// <summary>
             /// Gets the options for the Snippets.
             /// </summary>
             /// <value>The behaviour.</value>
-            [Required(ErrorMessageResourceName = nameof(OptionsSnippetsRequired), ErrorMessageResourceType = typeof(Parameter_Resources))]
+            [Required(ErrorMessageResourceName = nameof(OptionsSnippetsRequired), ErrorMessageResourceType = typeof(Attribute_Resources))]
             public Snippet.Options Snippets { get; internal set; } = Snippet.Options.Unspecified;
 
             /// <summary>
@@ -116,7 +112,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Snippet.Options" /> value.</returns>
             public static implicit operator Snippet.Options(Options options)
             {
-                Guard.Against.Conversion<Options, Snippet.Options>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Snippet.Options));
 
                 return options.Snippets;
             }
@@ -128,7 +124,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Qualification.Options" /> value.</returns>
             public static implicit operator Qualification.Options(Options options)
             {
-                Guard.Against.Conversion<Options, Qualification.Options>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Qualification.Options));
 
                 return options.Qualifications.ForkOn(
                     _ => options.Snippets.IsUnspecified,
@@ -143,7 +139,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Styles" /> value.</returns>
             public static implicit operator Styles(Options options)
             {
-                Guard.Against.Conversion<Options, Styles>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Styles));
 
                 return options.Format;
             }

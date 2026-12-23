@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Serialization.ClonerTests;
 
+using static MooVC.Serialization.Cloner_Resources;
+
 public sealed class WhenClonerIsConstructed
 {
     [Test]
@@ -22,10 +24,9 @@ public sealed class WhenClonerIsConstructed
         ISerializer? serializer = default;
 
         // Act
-        Func<ICloner> act = () => new Cloner(serializer!);
+        Action act = () => _ = new Cloner(serializer!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(serializer));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(serializer), SerializerRequired);
     }
 }

@@ -2,14 +2,8 @@ namespace MooVC.Syntax
 {
     using System.Collections.Immutable;
 
-    /// <summary>
-    /// Represents a syntax element snippet.
-    /// </summary>
     public partial class Snippet
     {
-        /// <summary>
-        /// Defines options for the Snippet syntax element.
-        /// </summary>
         public partial class Options
         {
             /// <summary>
@@ -17,6 +11,12 @@ namespace MooVC.Syntax
             /// </summary>
             public interface IChain
             {
+                /// <summary>
+                /// Wraps a source line according to this formatting strategy.
+                /// </summary>
+                /// <param name="line">The source line to format.</param>
+                /// <param name="options">The formatting options for the snippet.</param>
+                /// <returns>The resulting lines, or the original line as a single element when no split applies.</returns>
                 ImmutableArray<string> Chain(string line, Options options);
             }
         }

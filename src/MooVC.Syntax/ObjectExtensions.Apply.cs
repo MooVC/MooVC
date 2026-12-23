@@ -1,9 +1,11 @@
 ﻿namespace MooVC.Syntax
 {
     using System;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.ObjectExtensions_Resources;
 
     /// <summary>
-    /// Provides helpers for object transformations in syntax pipelines.
+    /// Provides methods for transforming values and converting them to XML attributes.
     /// </summary>
     internal static partial class ObjectExtensions
     {
@@ -16,6 +18,8 @@
         /// <returns>The transformed instance, or the original instance when <paramref name="action"/> is <see langword="null"/>.</returns>
         public static T Apply<T>(this T source, Func<T, T> action)
         {
+            _ = source.MustNotBeNullReference(message: ApplySourceRequired);
+
             if (action is null)
             {
                 return source;

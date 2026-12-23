@@ -7,7 +7,7 @@ namespace MooVC.Serialization
     using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using MooVC.Compression;
     using static MooVC.Serialization.Serializer_Resources;
 
@@ -36,8 +36,16 @@ namespace MooVC.Serialization
         /// </param>
         protected Serializer(int bufferSize = DefaultBufferSize, ICompressor compressor = default)
         {
-            _bufferSize = Guard.Against.NegativeOrZero(bufferSize, message: BufferSizeRequired);
+            _bufferSize = bufferSize.MustBePositive(_ => CreateBufferSizeException(nameof(bufferSize)));
             _compressor = compressor;
+
+#if NET6_0_OR_GREATER
+            static
+#endif
+            ArgumentException CreateBufferSizeException(string parameterName)
+            {
+                return new ArgumentException(BufferSizeRequired, parameterName);
+            }
         }
 
         /// <summary>
@@ -52,7 +60,9 @@ namespace MooVC.Serialization
         /// </returns>
         public async Task<T> Deserialize<T>(IEnumerable<byte> data, CancellationToken cancellationToken)
         {
-            _ = Guard.Against.Null(data, message: DeserializeAsyncDataRequired);
+            _ = data.MustNotBeNull(message: DeserializeAsyncDataRequired);
+
+            cancellationToken.ThrowIfCancellationRequested();
 
             using (var source = new MemoryStream(data.ToArray()))
             {
@@ -65,7 +75,7 @@ namespace MooVC.Serialization
         /// Asynchronously decompresses a stream (if provided) and deserializes the result that represent an object of the specified type.
         /// </summary>
         /// <typeparam name="T">The type of the object to deserialize.</typeparam>
-        /// <param name="source">The stream from which the object is to be deserialized.</param>
+        /// <param name="source">The readable stream containing the serialized object.</param>
         /// <param name="cancellationToken">An optional <see cref="CancellationToken" /> that can be used to cancel the operation.</param>
         /// <returns>
         /// A <see cref="Task{TResult}" /> that represents the asynchronous serialization operation.
@@ -73,7 +83,10 @@ namespace MooVC.Serialization
         /// </returns>
         public async Task<T> Deserialize<T>(Stream source, CancellationToken cancellationToken)
         {
-            _ = Guard.Against.Null(source, message: DeserializeAsyncSourceRequired);
+            _ = source.MustNotBeNull(message: DeserializeAsyncSourceRequired);
+            _ = source.MustBeReadable(message: ReadSourceRequired);
+
+            cancellationToken.ThrowIfCancellationRequested();
 
             using (var decompressed = new MemoryStream())
             {
@@ -99,6 +112,8 @@ namespace MooVC.Serialization
         /// </returns>
         public async Task<IEnumerable<byte>> Serialize<T>(T instance, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             using (var target = new MemoryStream())
             {
                 await Serialize(instance, target, cancellationToken)
@@ -113,12 +128,15 @@ namespace MooVC.Serialization
         /// </summary>
         /// <typeparam name="T">The type of the object to serialize.</typeparam>
         /// <param name="instance">The object to serialize.</param>
-        /// <param name="target">The target stream to which to serialize the object.</param>
+        /// <param name="target">The writable stream to receive the serialized object.</param>
         /// <param name="cancellationToken">An optional <see cref="CancellationToken" /> that can be used to cancel the operation.</param>
         /// <returns>A <see cref="Task" /> that represents the asynchronous serialization operation.</returns>
         public async Task Serialize<T>(T instance, Stream target, CancellationToken cancellationToken)
         {
-            _ = Guard.Against.Null(target, message: SerializeAsyncTargetRequired);
+            _ = target.MustNotBeNull(message: SerializeAsyncTargetRequired);
+            _ = target.MustBeWritable(message: WriteTargetRequired);
+
+            cancellationToken.ThrowIfCancellationRequested();
 
             using (var serialized = new MemoryStream())
             {
@@ -141,8 +159,11 @@ namespace MooVC.Serialization
         /// <param name="target">The stream to which the data will be written.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken" /> that can be used to cancel the operation.</param>
         /// <returns>A <see cref="Task" /> that represents the asynchronous serialization operation.</returns>
+        /// <exception cref="OperationCanceledException">Cancellation was requested before or during compression or copying.</exception>
         protected async Task Compress(Stream source, Stream target, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             if (_compressor is null)
             {
                 await source
@@ -173,8 +194,11 @@ namespace MooVC.Serialization
         /// <param name="target">The stream to which the data will be written.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken" /> that can be used to cancel the operation.</param>
         /// <returns>A <see cref="Task" /> representing the asynchronous operation.</returns>
+        /// <exception cref="OperationCanceledException">Cancellation was requested before or during decompression or copying.</exception>
         protected async Task Decompress(Stream source, Stream target, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             if (_compressor is null)
             {
                 await source
@@ -200,7 +224,7 @@ namespace MooVC.Serialization
         /// Facilitates asynchronously implementation of the deserialization of the result that represent an object of the specified type.
         /// </summary>
         /// <typeparam name="T">The type of the object to deserialize.</typeparam>
-        /// <param name="source">The stream from which the object is to be deserialized.</param>
+        /// <param name="source">The readable stream containing the serialized object.</param>
         /// <param name="cancellationToken">An optional <see cref="CancellationToken" /> that can be used to cancel the operation.</param>
         /// <returns>
         /// A <see cref="Task{TResult}" /> that represents the asynchronous deserialization operation.
@@ -213,7 +237,7 @@ namespace MooVC.Serialization
         /// </summary>
         /// <typeparam name="T">The type of the object to serialize.</typeparam>
         /// <param name="instance">The object to serialize.</param>
-        /// <param name="target">The target stream to which to serialize the object.</param>
+        /// <param name="target">The writable stream to receive the serialized object.</param>
         /// <param name="cancellationToken">An optional <see cref="CancellationToken" /> that can be used to cancel the operation.</param>
         /// <returns>A <see cref="Task" /> that represents the asynchronous serialization operation.</returns>
         protected abstract Task PerformSerialize<T>(T instance, Stream target, CancellationToken cancellationToken);

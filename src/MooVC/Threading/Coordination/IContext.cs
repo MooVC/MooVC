@@ -1,11 +1,6 @@
 namespace MooVC.Threading.Coordination
 {
     using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
 
     /// <summary>
     /// Represents the context in which coordination has been applied.

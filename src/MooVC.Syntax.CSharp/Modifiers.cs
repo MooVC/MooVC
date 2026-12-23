@@ -1,8 +1,8 @@
 namespace MooVC.Syntax.CSharp
 {
     using System;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using MooVC.Syntax.Validation;
     using static MooVC.Syntax.CSharp.Modifiers_Resources;
@@ -57,7 +57,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Modifiers modifiers)
         {
-            Guard.Against.Conversion<Modifiers, string>(modifiers);
+            _ = modifiers.MustNotBeNullForConversionTo(typeof(string));
 
             return modifiers.ToString();
         }
@@ -69,7 +69,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Modifiers modifiers)
         {
-            Guard.Against.Conversion<Modifiers, Snippet>(modifiers);
+            _ = modifiers.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(modifiers.ToString());
         }
@@ -136,8 +136,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>A value that combines <paramref name="left" /> and <paramref name="right" />.</returns>
         public static Modifiers operator +(Modifiers left, Modifiers right)
         {
-            _ = Guard.Against.Null(left, message: PlusOperatorLeftRequired.Format(nameof(Modifiers), right));
-            _ = Guard.Against.Null(right, message: PlusOperatorRightRequired.Format(nameof(Modifiers), left));
+            _ = left.MustNotBeNull(message: PlusOperatorLeftRequired.Format(nameof(Modifiers), right));
+            _ = right.MustNotBeNull(message: PlusOperatorRightRequired.Format(nameof(Modifiers), left));
 
             if (IsStatic(left, right) || IsOverride(left, right))
             {
@@ -176,6 +176,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The bool.</returns>
         public bool IsPermitted(params Modifiers[] permissable)
         {
+            _ = permissable.MustNotContainNull(message: PermittedModifiersRequired);
+
             return Array.Exists(permissable, extensibility => extensibility == this);
         }
 

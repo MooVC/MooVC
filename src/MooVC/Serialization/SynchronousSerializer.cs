@@ -1,10 +1,8 @@
 namespace MooVC.Serialization
 {
     using System;
-    using System.Collections.Generic;
     using System.Diagnostics;
     using System.IO;
-    using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
     using MooVC.Compression;
@@ -38,8 +36,11 @@ namespace MooVC.Serialization
         /// A <see cref="Task{TResult}" /> that represents the asynchronous deserialization operation.
         /// The result of the task is the instance deserialized from the stream that represented the object.
         /// </returns>
+        /// <exception cref="OperationCanceledException">Cancellation was requested before synchronous deserialization began.</exception>
         protected override Task<T> PerformDeserialize<T>(Stream source, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             return Task.FromResult(PerformDeserialize<T>(source));
         }
 
@@ -51,8 +52,11 @@ namespace MooVC.Serialization
         /// <param name="target">The target stream to which to serialize the object.</param>
         /// <param name="cancellationToken">An optional <see cref="CancellationToken" /> that can be used to cancel the operation.</param>
         /// <returns>A <see cref="Task" /> that represents the asynchronous serialization operation.</returns>
+        /// <exception cref="OperationCanceledException">Cancellation was requested before synchronous serialization began.</exception>
         protected override Task PerformSerialize<T>(T instance, Stream target, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             PerformSerialize(instance, target);
 
             return Task.CompletedTask;

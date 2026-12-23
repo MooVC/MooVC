@@ -6,8 +6,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
     using Valuify;
@@ -103,7 +103,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Indexer indexer)
         {
-            Guard.Against.Conversion<Indexer, string>(indexer);
+            _ = indexer.MustNotBeNullForConversionTo(typeof(string));
 
             return indexer.ToString();
         }
@@ -115,7 +115,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Indexer indexer)
         {
-            Guard.Against.Conversion<Indexer, Snippet>(indexer);
+            _ = indexer.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(indexer);
         }
@@ -148,7 +148,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Indexer)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Indexer)));
 
             if (IsUndefined)
             {
@@ -170,6 +170,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();

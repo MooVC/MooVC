@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Immutable;
+using static MooVC.Syntax.CSharp.Directive_Resources;
 
 public sealed class WhenToSnippetIsCalled
 {
@@ -30,11 +31,13 @@ public sealed class WhenToSnippetIsCalled
         Snippet.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = directives.ToSnippet(options!);
+        Action act = () => _ = directives.ToSnippet(options!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Directive)));
     }
 
     [Test]

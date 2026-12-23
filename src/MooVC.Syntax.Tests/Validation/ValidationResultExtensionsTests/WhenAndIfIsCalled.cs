@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.Validation.ValidationResultExtensionsTests;
 
 using System.ComponentModel.DataAnnotations;
+using static MooVC.Syntax.Validation.ValidationContextExtensions_Resources;
 
 public sealed class WhenAndIfIsCalled
 {
@@ -165,6 +166,24 @@ public sealed class WhenAndIfIsCalled
         _ = await Assert.That(results).IsEquivalentTo([initial, additionalValidatable.Results.Single()]);
         _ = await Assert.That(precedingValidatable.Calls).IsEqualTo(1);
         _ = await Assert.That(additionalValidatable.Calls).IsEqualTo(1);
+    }
+
+    [Test]
+    public async Task GivenNullPrecedingContextThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var validatable = new TrackingValidatable();
+        ValidationContext? validationContext = default;
+        var preceding = (Enumerable.Empty<ValidationResult>(), validationContext!);
+        Func<bool> condition = Substitute.For<Func<bool>>();
+        string expected = IncludeValidationContextRequired.Format(nameof(validatable), typeof(TrackingValidatable));
+
+        // Act
+        Action act = () => preceding.AndIf(condition, nameof(validatable), validatable);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(validationContext), expected);
+        _ = condition.DidNotReceive().Invoke();
     }
 
     private sealed class TrackingValidatable : IValidatableObject

@@ -4,6 +4,9 @@ root = true
 # C# files
 [*.cs]
 
+# Require XML comments on handwritten APIs, overriding the generator default in .globalconfig.
+dotnet_diagnostic.CS1591.severity = warning
+
 #### Core EditorConfig Options ####
 
 # Indentation and spacing
@@ -511,5 +514,10 @@ dotnet_style_collection_initializer = true:error
 dotnet_style_prefer_simplified_boolean_expressions = true:suggestion
 dotnet_style_prefer_conditional_expression_over_assignment = true:suggestion
 dotnet_style_prefer_conditional_expression_over_return = false:error
+
+# Public test classes and methods are test runner entry points.
+[src/*.Tests/**/*.cs]
+dotnet_diagnostic.CS1591.severity = none
+
 [*.vb]
 dotnet_diagnostic.CA1047.severity=error

@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using static MooVC.Syntax.Project.ItemGroup_Resources;
 
 public sealed class WhenValidateIsCalled
 {
@@ -54,5 +55,19 @@ public sealed class WhenValidateIsCalled
         // Assert
         _ = await Assert.That(valid).IsTrue();
         _ = await Assert.That(results).IsEmpty();
+    }
+
+    [Test]
+    public async Task GivenNullContextThenThrowsBeforeEnumeration()
+    {
+        // Arrange
+        ItemGroup subject = ItemGroup.Undefined;
+        ValidationContext? validationContext = default;
+
+        // Act
+        Action act = () => subject.Validate(validationContext!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(validationContext), ValidateContextRequired);
     }
 }

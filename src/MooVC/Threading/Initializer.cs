@@ -1,13 +1,10 @@
 namespace MooVC.Threading
 {
     using System;
-    using System.Collections.Generic;
     using System.Diagnostics;
-    using System.IO;
-    using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Threading.Initializer_Resources;
 
     /// <summary>
@@ -31,7 +28,7 @@ namespace MooVC.Threading
         /// <param name="initializer">A function that initializes the resource.</param>
         public Initializer(Func<CancellationToken, Task<T>> initializer)
         {
-            _initializer = Guard.Against.Null(initializer, message: InitializerRequired);
+            _initializer = initializer.MustNotBeNull(message: InitializerRequired);
         }
 
         /// <summary>
@@ -52,10 +49,14 @@ namespace MooVC.Threading
         /// A <see cref="Task{TResult}" /> that represents the asynchronous operation.
         /// The result of the task is the initialized resource.
         /// </returns>
+        /// <exception cref="OperationCanceledException">Cancellation was requested, even if the resource has already been initialized.</exception>
         public async Task<T> Initialize(CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             if (!IsInitialized)
             {
+                bool acquired = false;
                 int remaining;
 
                 _ = Interlocked.Increment(ref _waiting);
@@ -63,13 +64,17 @@ namespace MooVC.Threading
                 try
                 {
                     await Mutex.WaitAsync(cancellationToken);
+                    acquired = true;
                     await PerformInitialize(cancellationToken);
                 }
                 finally
                 {
                     remaining = Interlocked.Decrement(ref _waiting);
 
-                    _ = Mutex.Release();
+                    if (acquired)
+                    {
+                        _ = Mutex.Release();
+                    }
                 }
 
                 if (remaining == 0)

@@ -9,9 +9,6 @@ namespace MooVC.Syntax
     using Ignore = Valuify.IgnoreAttribute;
     using Strings = MooVC.Syntax.Formatting.StringExtensions;
 
-    /// <summary>
-    /// Represents a syntax element snippet.
-    /// </summary>
     public partial class Snippet
     {
         /// <summary>

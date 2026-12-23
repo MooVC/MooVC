@@ -15,7 +15,7 @@ namespace MooVC.Paging
     using MooVC.Paging.Serialization;
 
     /// <summary>
-    /// Represents the result of a request to page a sequence of type <see cref="T" />.
+    /// Represents a page of elements of type <typeparamref name="T" />.
     /// </summary>
     /// <typeparam name="T">The type of the elements paged.</typeparam>
     /// <remarks>

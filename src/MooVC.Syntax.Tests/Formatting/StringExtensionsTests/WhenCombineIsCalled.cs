@@ -2,6 +2,7 @@
 
 using System.Collections.Immutable;
 using System.Linq;
+using static MooVC.Syntax.Formatting.StringExtensions_Resources;
 
 public sealed class WhenCombineIsCalled
 {
@@ -48,8 +49,7 @@ public sealed class WhenCombineIsCalled
         Action act = () => separator.Combine(elements, formatter!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(formatter));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(formatter), CombineFormatterRequired);
     }
 
     [Test]
@@ -102,8 +102,7 @@ public sealed class WhenCombineIsCalled
         Action act = () => separator.Combine(_samples);
 
         // Assert
-        ArgumentException exception = await Assert.That(act).Throws<ArgumentException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(separator));
+        await GuardAssert.Throws<ArgumentException>(act, nameof(separator), CombineSeparatorRequired);
     }
 
     [Test]
@@ -117,8 +116,7 @@ public sealed class WhenCombineIsCalled
         Action act = () => separator.Combine(elements, value => value);
 
         // Assert
-        ArgumentException exception = await Assert.That(act).Throws<ArgumentException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(separator));
+        await GuardAssert.Throws<ArgumentException>(act, nameof(separator), CombineSeparatorRequired);
     }
 
     [Test]
@@ -131,8 +129,7 @@ public sealed class WhenCombineIsCalled
         Action act = () => separator!.Combine(_samples);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(separator));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(separator), CombineSeparatorRequired);
     }
 
     [Test]
@@ -143,11 +140,10 @@ public sealed class WhenCombineIsCalled
         var elements = ImmutableArray.Create(_samples);
 
         // Act
-        Action act = () => separator!.Combine(elements, value => value);
+        Action act = () => separator!.Combine(elements, _ => throw new InvalidOperationException());
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(separator));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(separator), CombineSeparatorRequired);
     }
 
     [Test]
@@ -170,12 +166,12 @@ public sealed class WhenCombineIsCalled
         // Arrange
         string separator = Separator;
         string[]? values = default;
+        string expected = CombineValuesRequired.Format(separator);
 
         // Act
         Action act = () => separator.Combine(values!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(values));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(values), expected);
     }
 }

@@ -1,11 +1,40 @@
 ﻿namespace MooVC.Syntax.CSharp.DefinitionExtensionsTests;
 
+using Light.GuardClauses.Exceptions;
+using static MooVC.Syntax.CSharp.DefinitionExtensions_Resources;
+
 public sealed class WhenImportReferencesIsCalled
 {
     private const string DefaultNamespace = "MooVC.Testing";
     private const string DiagnosticsNamespace = "MooVC.Testing.Diagnostics";
     private const string ModelNamespace = "MooVC.Testing.Model";
     private const string RulesNamespace = "MooVC.Testing.Rules";
+
+    [Test]
+    public async Task GivenExcludedQualifierThenOnlyOtherReferencesAreImported()
+    {
+        // Arrange
+        var subject = new Definition
+        {
+            Namespace = DefaultNamespace,
+            Type = new Class
+            {
+                Attributes =
+                [
+                    new Attribute { Name = CreateSymbol("TraceAttribute", DiagnosticsNamespace) },
+                    new Attribute { Name = CreateSymbol("ModelAttribute", ModelNamespace) },
+                ],
+                Declaration = new() { Name = "Sample" },
+            },
+        };
+
+        // Act
+        Definition result = subject.ImportReferences(DiagnosticsNamespace);
+
+        // Assert
+        _ = await Assert.That(result.Usings).HasSingleItem();
+        _ = await Assert.That(result.Usings[0].Qualifier.ToString()).IsEqualTo(ModelNamespace);
+    }
 
     [Test]
     public async Task GivenExtensionBlockThenReceiverConstraintAndMethodReferencesAreImported()
@@ -110,6 +139,47 @@ public sealed class WhenImportReferencesIsCalled
 
         // Assert
         _ = await Assert.That(result.ToSnippet(Options.Default).ToString()).Contains($"using {DiagnosticsNamespace};");
+    }
+
+    [Test]
+    public async Task GivenNullDefinitionThenThrows()
+    {
+        // Arrange
+        Definition? definition = default;
+
+        // Act
+        Action act = () => _ = definition!.ImportReferences();
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(definition), ImportReferencesDefinitionRequired);
+    }
+
+    [Test]
+    public async Task GivenNullExclusionInArrayThenThrows()
+    {
+        // Arrange
+        Definition subject = Definition.Undefined;
+        Qualifier[] exclusions = [null!];
+
+        // Act
+        Action act = () => _ = subject.ImportReferences(exclusions);
+
+        // Assert
+        await GuardAssert.Throws<ExistingItemException>(act, nameof(exclusions), ImportExclusionsRequired);
+    }
+
+    [Test]
+    public async Task GivenNullExclusionsThenThrows()
+    {
+        // Arrange
+        Definition subject = Definition.Undefined;
+        Qualifier[]? exclusions = default;
+
+        // Act
+        Action act = () => _ = subject.ImportReferences(exclusions!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(exclusions), ImportExclusionsRequired);
     }
 
     [Test]

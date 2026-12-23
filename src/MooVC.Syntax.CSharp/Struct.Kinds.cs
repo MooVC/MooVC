@@ -1,14 +1,11 @@
 namespace MooVC.Syntax.CSharp
 {
     using System;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using static MooVC.Syntax.CSharp.Struct_Resources;
 
-    /// <summary>
-    /// Represents a C# struct declaration model.
-    /// </summary>
     public partial class Struct
     {
         /// <summary>
@@ -44,8 +41,9 @@ namespace MooVC.Syntax.CSharp
             }
 
             /// <summary>
-            /// Gets a value indicating whether or not this is a compound instance.
+            /// Gets a value indicating whether the struct kind uses multiple modifiers.
             /// </summary>
+            /// <value><see langword="true" /> when the kind combines <c>readonly</c> with <c>record</c> or <c>ref</c>.</value>
 #if NETSTANDARD2_0
             public bool IsCompound => _value.IndexOf(' ') >= 0;
 #else
@@ -53,23 +51,27 @@ namespace MooVC.Syntax.CSharp
 #endif
 
             /// <summary>
-            /// Gets a value indicating whether or not this is the default instance.
+            /// Gets a value indicating whether the struct kind is <see cref="Default" />.
             /// </summary>
+            /// <value><see langword="true" /> when the declaration has no struct kind modifiers.</value>
             public bool IsDefault => this == Default;
 
             /// <summary>
-            /// Gets a value indicating whether or not this is a read only instance.
+            /// Gets a value indicating whether the struct is read-only.
             /// </summary>
+            /// <value><see langword="true" /> when the declaration includes the <c>readonly</c> modifier.</value>
             public bool IsReadOnly => _value.StartsWith("readonly", StringComparison.Ordinal);
 
             /// <summary>
-            /// Gets a value indicating whether or not this is a record instance.
+            /// Gets a value indicating whether the declaration is a record struct.
             /// </summary>
+            /// <value><see langword="true" /> when the declaration uses <c>record struct</c>.</value>
             public bool IsRecord => _value.EndsWith("record", StringComparison.Ordinal);
 
             /// <summary>
-            /// Gets a value indicating whether or not this is a ref instance.
+            /// Gets a value indicating whether the declaration is a ref struct.
             /// </summary>
+            /// <value><see langword="true" /> when the declaration uses <c>ref struct</c>.</value>
             public bool IsRef => _value.EndsWith("ref", StringComparison.Ordinal);
 
             /// <summary>
@@ -80,15 +82,15 @@ namespace MooVC.Syntax.CSharp
             /// <returns>A value that combines <paramref name="left" /> and <paramref name="right" />.</returns>
             public static Kinds operator +(Kinds left, Kinds right)
             {
-                _ = Guard.Against.Null(left, message: KindPlusOperatorLeftRequired.Format(nameof(Kinds), right));
-                _ = Guard.Against.Null(right, message: KindPlusOperatorRightRequired.Format(nameof(Kinds), left));
+                _ = left.MustNotBeNull(message: KindPlusOperatorLeftRequired.Format(nameof(Kinds), right));
+                _ = right.MustNotBeNull(message: KindPlusOperatorRightRequired.Format(nameof(Kinds), left));
 
                 if (left == ReadOnly && (right == Record || right == Ref))
                 {
                     return new Kinds($"{left} {right}");
                 }
 
-                throw new InvalidOperationException(KindPlusOperatorNotSupported);
+                throw new InvalidOperationException(KindPlusOperatorNotSupported.Format(left, right));
             }
 
             /// <summary>

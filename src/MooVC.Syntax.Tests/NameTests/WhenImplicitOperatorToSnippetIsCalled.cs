@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.NameTests;
 
+using static MooVC.Syntax.Validation.ObjectExtensions_Resources;
+
 public sealed class WhenImplicitOperatorToSnippetIsCalled
 {
     private const string Value = "Segment";
@@ -8,13 +10,14 @@ public sealed class WhenImplicitOperatorToSnippetIsCalled
     public async Task GivenNullSubjectThenArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Name? subject = default;
+        Name? from = default;
+        string expected = ConversionSourceRequired.Format(typeof(Name), typeof(Snippet));
 
         // Act
-        Func<Snippet> result = () => subject;
+        Action act = () => _ = (Snippet)from!;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(from), expected);
     }
 
     [Test]

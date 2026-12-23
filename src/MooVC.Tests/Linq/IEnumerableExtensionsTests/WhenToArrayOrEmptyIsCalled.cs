@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Linq.IEnumerableExtensionsTests;
 
+using static MooVC.Linq.IEnumerableExtensions_Resources;
+
 public sealed class WhenToArrayOrEmptyIsCalled
 {
     [Test]
@@ -68,7 +70,7 @@ public sealed class WhenToArrayOrEmptyIsCalled
     }
 
     [Test]
-    public async Task GivenAnEnumerableWhenANullOrderIsProvidedThenAnArgumentExceptionIsThrown()
+    public async Task GivenAnEnumerableWhenANullOrderIsProvidedThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
         IEnumerable<int> enumerable = [1];
@@ -78,8 +80,7 @@ public sealed class WhenToArrayOrEmptyIsCalled
         Action act = () => enumerable.ToArrayOrEmpty(order!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(order));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(order), ToArrayOrEmptyOrderRequired);
     }
 
     [Test]

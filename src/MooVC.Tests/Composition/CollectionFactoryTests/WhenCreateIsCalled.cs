@@ -2,6 +2,8 @@ namespace MooVC.Composition.CollectionFactoryTests;
 
 using Microsoft.Extensions.Configuration;
 using MooVC.Configuration;
+using static MooVC.Composition.CollectionFactory_Resources;
+using static MooVC.Composition.ICollectionStrategyExtensions_Resources;
 using Compression = MooVC.Compression.Configuration.Type;
 
 public sealed class WhenCreateIsCalled
@@ -80,8 +82,8 @@ public sealed class WhenCreateIsCalled
         Func<IEnumerable<object>> act = () => factory.Create(configuration);
 
         // Assert
-        InvalidOperationException exception = await Assert.That(act).Throws<InvalidOperationException>().And.IsNotNull();
-        _ = await Assert.That(exception.Message).Contains(typeof(object).ToString());
+        InvalidOperationException exception = await Assert.That(act).ThrowsExactly<InvalidOperationException>().And.IsNotNull();
+        _ = await Assert.That(exception.Message).IsEqualTo(CreateNoSuitableInstanceFound.Format(typeof(object)));
     }
 
     [Test]
@@ -97,8 +99,8 @@ public sealed class WhenCreateIsCalled
         Func<IEnumerable<object>> act = () => factory.Create(configuration);
 
         // Assert
-        InvalidOperationException exception = await Assert.That(act).Throws<InvalidOperationException>().And.IsNotNull();
-        _ = await Assert.That(exception.Message).Contains(typeof(object).ToString());
+        InvalidOperationException exception = await Assert.That(act).ThrowsExactly<InvalidOperationException>().And.IsNotNull();
+        _ = await Assert.That(exception.Message).IsEqualTo(CreateNoSuitableInstanceFound.Format(typeof(object)));
         _ = first.Received(ExpectedCalls).TryCreate(Arg.Is<TestOptions>(options => options.Name == SelectedName), SelectedType, out Arg.Any<IEnumerable<object>?>());
         _ = second.Received(ExpectedCalls).TryCreate(Arg.Is<TestOptions>(options => options.Name == SelectedName), SelectedType, out Arg.Any<IEnumerable<object>?>());
     }
@@ -131,11 +133,10 @@ public sealed class WhenCreateIsCalled
         var factory = new CollectionFactory<object, TestOptions, int>([]);
 
         // Act
-        Func<IEnumerable<object>> act = () => factory.Create(configuration);
+        Action act = () => factory.Create(configuration);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(configuration));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(configuration), CreateConfigurationRequired);
     }
 
     [Test]
@@ -199,11 +200,10 @@ public sealed class WhenCreateIsCalled
         var factory = new CollectionFactory<object, TestOptions, int>([strategy]);
 
         // Act
-        Func<IEnumerable<object>> act = () => factory.Create(configuration);
+        Action act = () => factory.Create(configuration);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo("options");
+        await GuardAssert.Throws<ArgumentNullException>(act, "options", GetOptionsRequired);
         _ = strategy.DidNotReceiveWithAnyArgs().TryCreate(default!, default, out _);
     }
 

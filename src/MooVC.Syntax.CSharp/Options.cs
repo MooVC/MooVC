@@ -2,7 +2,6 @@ namespace MooVC.Syntax.CSharp
 {
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
-    using Ardalis.GuardClauses;
     using Fluentify;
     using MooVC.Syntax.CSharp.Chaining;
     using MooVC.Syntax.Validation;
@@ -67,7 +66,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The type-level attribute options.</returns>
         public static implicit operator Attribute.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Attribute.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Attribute.Options));
 
             return (Type.Options)options;
         }
@@ -79,7 +78,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The type-level attribute formatting style.</returns>
         public static implicit operator Attribute.Options.Styles(Options options)
         {
-            Guard.Against.Conversion<Options, Attribute.Options.Styles>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Attribute.Options.Styles));
 
             return options.Types.Attributes.Format;
         }
@@ -91,7 +90,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Event.Options" /> value.</returns>
         public static implicit operator Event.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Event.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Event.Options));
 
             return (Type.Options)options;
         }
@@ -103,7 +102,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Identifier.Casing" /> value.</returns>
         public static implicit operator Identifier.Casing(Options options)
         {
-            Guard.Against.Conversion<Options, Identifier.Casing>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Identifier.Casing));
 
             return (Variable.Options)options;
         }
@@ -115,7 +114,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Identifier.Options" /> value.</returns>
         public static implicit operator Identifier.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Identifier.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Identifier.Options));
 
             return (Variable.Options)options;
         }
@@ -127,7 +126,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Indexer.Options" /> value.</returns>
         public static implicit operator Indexer.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Indexer.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Indexer.Options));
 
             return (Type.Options)options;
         }
@@ -139,7 +138,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Method.Options" /> value.</returns>
         public static implicit operator Method.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Method.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Method.Options));
 
             return (Type.Options)options;
         }
@@ -151,7 +150,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Parameter.Options" /> value.</returns>
         public static implicit operator Parameter.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Parameter.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Parameter.Options));
 
             return (Method.Options)options;
         }
@@ -163,7 +162,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Property.Options" /> value.</returns>
         public static implicit operator Property.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Property.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Property.Options));
 
             return (Type.Options)options;
         }
@@ -175,7 +174,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The type-level qualification options.</returns>
         public static implicit operator Qualification.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Qualification.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Qualification.Options));
 
             return options.Types.Qualifications;
         }
@@ -187,7 +186,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The type-level qualification format.</returns>
         public static implicit operator Qualification.Options.Formats(Options options)
         {
-            Guard.Against.Conversion<Options, Qualification.Options.Formats>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Qualification.Options.Formats));
 
             return options.Types.Qualifications.Format;
         }
@@ -199,7 +198,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Qualifier.Options" /> value.</returns>
         public static implicit operator Qualifier.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Qualifier.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Qualifier.Options));
 
             return options.Namespace;
         }
@@ -211,7 +210,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet.Options" /> value.</returns>
         public static implicit operator Snippet.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Snippet.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Snippet.Options));
 
             return options.Snippets;
         }
@@ -223,7 +222,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Type.Options" /> value.</returns>
         public static implicit operator Type.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Type.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Type.Options));
 
             return options.Types.ForkOn(types => types.Snippets.IsUnspecified, types => types.WithSnippets(options.Snippets), _ => _);
         }
@@ -235,7 +234,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Variable.Options" /> value.</returns>
         public static implicit operator Variable.Options(Options options)
         {
-            Guard.Against.Conversion<Options, Variable.Options>(options);
+            _ = options.MustNotBeNullForConversionTo(typeof(Variable.Options));
 
             return (Parameter.Options)options;
         }

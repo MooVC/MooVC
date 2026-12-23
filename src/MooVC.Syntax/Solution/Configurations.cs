@@ -7,13 +7,15 @@ namespace MooVC.Syntax.Solution
     using System.Linq;
     using System.Xml.Linq;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.Validation;
     using Valuify;
+    using static MooVC.Syntax.Solution.Configurations_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
     /// <summary>
-    /// Represents a MSBuild solution attribute configuration.
+    /// Defines the build configurations and target platforms available in a solution.
     /// </summary>
     [DebuggerDisplay("{GetDebuggerDisplay(),nq}")]
     [Fluentify]
@@ -94,6 +96,8 @@ namespace MooVC.Syntax.Solution
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsDefault)
             {
                 return Enumerable.Empty<ValidationResult>();

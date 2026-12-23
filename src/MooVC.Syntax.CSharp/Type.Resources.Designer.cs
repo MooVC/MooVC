@@ -131,5 +131,23 @@ namespace MooVC.Syntax.CSharp {
                 return ResourceManager.GetString("ToSnippetOptionsRequired", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Extension blocks must be declared in a non-generic, top-level static class..
+        /// </summary>
+        internal static string ValidateContainerInvalid {
+            get {
+                return ResourceManager.GetString("ValidateContainerInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
     }
 }

@@ -6,6 +6,7 @@ using MooVC.Syntax.CSharp.BinaryTests;
 using MooVC.Syntax.CSharp.ComparisonTests;
 using MooVC.Syntax.CSharp.ConversionTests;
 using MooVC.Syntax.CSharp.UnaryTests;
+using static MooVC.Syntax.CSharp.Operators_Resources;
 
 public sealed class WhenToSnippetIsCalled
 {
@@ -30,6 +31,41 @@ public sealed class WhenToSnippetIsCalled
             return +value;
         }
         """;
+
+    [Test]
+    public async Task GivenNullTypeOptionsThenThrows()
+    {
+        // Arrange
+        Operators subject = Operators.Undefined;
+        Type.Options? options = default;
+        OperatorsTestsData.TestType type = OperatorsTestsData.Create();
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(options!, type);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToStringOptionsRequired.Format(typeof(Operators)));
+    }
+
+    [Test]
+    public async Task GivenNullTypeThenThrows()
+    {
+        // Arrange
+        Operators subject = Operators.Undefined;
+        OperatorsTestsData.TestType? type = default;
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(Type.Options.Default, type!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(type),
+            ToStringTypeRequired.Format(nameof(Type), nameof(Operators)));
+    }
 
     [Test]
     public async Task GivenUndefinedThenEmptyReturned()

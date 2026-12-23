@@ -3,11 +3,10 @@ namespace MooVC.Hosting
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
-    using System.IO;
     using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using Microsoft.Extensions.Hosting;
     using Microsoft.Extensions.Logging;
     using MooVC.Linq;
@@ -46,8 +45,10 @@ namespace MooVC.Hosting
         /// </param>
         public ThreadSafeHostedService(ILogger<ThreadSafeHostedService> logger, IEnumerable<IHostedService> services)
         {
-            _logger = Guard.Against.Null(logger, message: LoggerRequired);
-            _services = Guard.Against.Null(services, message: ServicesRequired);
+            _logger = logger.MustNotBeNull(message: LoggerRequired);
+            _services = services
+                .MustNotBeNull(message: ServicesRequired)
+                .Select(service => service.MustNotBeNull(nameof(services), message: HostServiceRequired));
         }
 
         /// <summary>
@@ -57,6 +58,8 @@ namespace MooVC.Hosting
         /// <returns>A <see cref="Task" /> representing the asynchronous operation.</returns>
         public async Task StartAsync(CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             if (Interlocked.CompareExchange(ref _state, Started, Stopped) == Stopped)
             {
                 try
@@ -83,6 +86,8 @@ namespace MooVC.Hosting
         /// <returns>A <see cref="Task" /> representing the asynchronous operation.</returns>
         public async Task StopAsync(CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             if (Interlocked.CompareExchange(ref _state, Stopped, Started) == Started)
             {
                 try

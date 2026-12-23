@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.ModifiersTests;
 
+using static MooVC.Syntax.CSharp.Modifiers_Resources;
+
 public sealed class WhenPlusOperatorIsCalled
 {
     [Test]
@@ -10,10 +12,11 @@ public sealed class WhenPlusOperatorIsCalled
         Modifiers right = Modifiers.Override;
 
         // Act
-        Func<Modifiers> result = () => left + right;
+        Action act = () => _ = left + right;
 
         // Assert
-        _ = await Assert.That(result).Throws<InvalidOperationException>();
+        InvalidOperationException exception = await Assert.That(act).ThrowsExactly<InvalidOperationException>().And.IsNotNull();
+        _ = await Assert.That(exception.Message).IsEqualTo(PlusOperatorNotSupported.Format(left, right));
     }
 
     [Test]
@@ -24,10 +27,13 @@ public sealed class WhenPlusOperatorIsCalled
         Modifiers right = Modifiers.Abstract;
 
         // Act
-        Func<Modifiers> result = () => left! + right;
+        Action act = () => _ = left! + right;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(left),
+            PlusOperatorLeftRequired.Format(nameof(Modifiers), right));
     }
 
     [Test]
@@ -38,10 +44,13 @@ public sealed class WhenPlusOperatorIsCalled
         Modifiers? right = default;
 
         // Act
-        Func<Modifiers> result = () => left + right!;
+        Action act = () => _ = left + right!;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(right),
+            PlusOperatorRightRequired.Format(nameof(Modifiers), left));
     }
 
     [Test]

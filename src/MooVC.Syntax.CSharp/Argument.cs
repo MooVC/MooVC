@@ -5,8 +5,8 @@ namespace MooVC.Syntax.CSharp
     using System.Diagnostics;
     using System.Globalization;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Argument_Resources;
@@ -71,7 +71,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Argument argument)
         {
-            Guard.Against.Conversion<Argument, string>(argument);
+            _ = argument.MustNotBeNullForConversionTo(typeof(string));
 
             return argument.ToString();
         }
@@ -83,7 +83,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Argument argument)
         {
-            Guard.Against.Conversion<Argument, Snippet>(argument);
+            _ = argument.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return argument.ToSnippet(Options.Call);
         }
@@ -95,7 +95,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Argument" /> value.</returns>
         public static implicit operator Argument((Name Name, Snippet Value) argument)
         {
-            Guard.Against.Conversion<(Name Name, Snippet Value), Argument>(argument);
+            _ = argument.Name.MustNotBeNull(message: ArgumentNameRequired);
+            _ = argument.Value.MustNotBeNull(message: ArgumentValueRequired);
 
             return new Argument()
                 .Named(argument.Name)
@@ -118,7 +119,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The argument snippet.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Argument)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Argument)));
 
             if (IsUndefined)
             {
@@ -151,6 +152,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();

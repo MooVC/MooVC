@@ -4,9 +4,6 @@ namespace MooVC.Syntax
     using System.Collections.Generic;
     using System.Xml.Linq;
 
-    /// <summary>
-    /// Represents a syntax element snippet extensions.
-    /// </summary>
     public static partial class SnippetExtensions
     {
         /// <summary>

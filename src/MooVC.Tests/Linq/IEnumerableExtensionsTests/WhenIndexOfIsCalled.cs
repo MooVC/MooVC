@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Linq.IEnumerableExtensionsTests;
 
+using static MooVC.Linq.IEnumerableExtensions_Resources;
+
 public sealed class WhenIndexOfIsCalled
 {
     [Test]
@@ -68,8 +70,7 @@ public sealed class WhenIndexOfIsCalled
         Action act = () => enumeration.IndexOf(predicate!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(predicate));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(predicate), IndexOfPredicateRequired);
     }
 
     [Test]

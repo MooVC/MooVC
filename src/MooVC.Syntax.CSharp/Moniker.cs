@@ -4,8 +4,8 @@ namespace MooVC.Syntax.CSharp
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.Text.RegularExpressions;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using MooVC.Syntax.Validation;
     using static MooVC.Syntax.CSharp.Moniker_Resources;
@@ -33,6 +33,10 @@ namespace MooVC.Syntax.CSharp
             RegexOptions.Compiled | RegexOptions.CultureInvariant,
             TimeSpan.FromSeconds(1));
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Moniker" /> class.
+        /// </summary>
+        /// <param name="value">The text of a single segment in a qualified identifier.</param>
         internal Moniker(string value)
         {
             _value = value;
@@ -51,7 +55,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Moniker moniker)
         {
-            Guard.Against.Conversion<Moniker, string>(moniker);
+            _ = moniker.MustNotBeNullForConversionTo(typeof(string));
 
             return moniker.ToString();
         }
@@ -63,7 +67,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Moniker moniker)
         {
-            Guard.Against.Conversion<Moniker, Snippet>(moniker);
+            _ = moniker.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(moniker);
         }
@@ -75,7 +79,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Moniker" /> value.</returns>
         public static implicit operator Moniker(Name name)
         {
-            Guard.Against.Conversion<Name, Moniker>(name);
+            _ = name.MustNotBeNullForConversionTo(typeof(Moniker));
 
             return new Moniker(name);
         }
@@ -87,7 +91,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Name" /> value.</returns>
         public static implicit operator Name(Moniker moniker)
         {
-            Guard.Against.Conversion<Moniker, Name>(moniker);
+            _ = moniker.MustNotBeNullForConversionTo(typeof(Name));
 
             return new Name(moniker);
         }
@@ -99,7 +103,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Moniker" /> value.</returns>
         public static implicit operator Moniker(CType type)
         {
-            Guard.Against.Conversion<CType, Moniker>(type);
+            _ = type.MustNotBeNullForConversionTo(typeof(Moniker));
 
             if (Aliases.TryGet(type, out string alias))
             {
@@ -134,18 +138,25 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if (IsUnnamed)
-            {
-                yield break;
-            }
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
 
-            const int Unspecified = 0;
+            return Validate();
 
-            if (_value is null || _value.Length == Unspecified || !_rule.IsMatch(_value))
+            IEnumerable<ValidationResult> Validate()
             {
-                yield return new ValidationResult(
-                    MonikerValidateValueRequired.Format(_value, nameof(Moniker)),
-                    new[] { nameof(Moniker) });
+                if (IsUnnamed)
+                {
+                    yield break;
+                }
+
+                const int Unspecified = 0;
+
+                if (_value is null || _value.Length == Unspecified || !_rule.IsMatch(_value))
+                {
+                    yield return new ValidationResult(
+                        MonikerValidateValueRequired.Format(_value, nameof(Moniker)),
+                        new[] { nameof(Moniker) });
+                }
             }
         }
     }

@@ -129,4 +129,7 @@
   <data name="ValidateSubjectRequired" xml:space="preserve">
     <value>The `{0}` of the `{1}` must be provided.</value>
   </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

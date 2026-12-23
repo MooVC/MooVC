@@ -120,4 +120,10 @@
   <data name="GetBytesSourceRequired" xml:space="preserve">
     <value>The source must be provided.</value>
   </data>
+  <data name="ReadSeekableSourceRequired" xml:space="preserve">
+    <value>The source stream must support seeking to the beginning.</value>
+  </data>
+  <data name="ReadSourceRequired" xml:space="preserve">
+    <value>Provide a readable source stream.</value>
+  </data>
 </root>

@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Linq.IEnumerableExtensionsTests;
 
 using System.Collections.Concurrent;
+using static MooVC.Linq.IEnumerableExtensions_Resources;
 
 public sealed class WhenForAllIsCalled
 {
@@ -12,6 +13,7 @@ public sealed class WhenForAllIsCalled
     {
         // Arrange
         IEnumerable<int> enumeration = Enumerable.Range(0, range);
+        var expected = new AggregateException(Enumerable.Repeat(new InvalidOperationException(), range / mod));
 
         void Action(int value)
         {
@@ -25,7 +27,8 @@ public sealed class WhenForAllIsCalled
         Action act = () => enumeration.ForAll(Action);
 
         // Assert
-        AggregateException exception = await Assert.That(act).Throws<AggregateException>().And.IsNotNull();
+        AggregateException exception = await Assert.That(act).ThrowsExactly<AggregateException>().And.IsNotNull();
+        _ = await Assert.That(exception.Message).IsEqualTo(expected.Message);
         _ = await Assert.That(exception.InnerExceptions.Count).IsEqualTo(range / mod);
     }
 
@@ -37,6 +40,7 @@ public sealed class WhenForAllIsCalled
     {
         // Arrange
         IEnumerable<int> enumeration = Enumerable.Range(0, range);
+        var expected = new AggregateException(Enumerable.Repeat(new InvalidOperationException(), range / mod));
 
         async Task Operation(int value)
         {
@@ -52,7 +56,8 @@ public sealed class WhenForAllIsCalled
         Func<Task> act = async () => await enumeration.ForAll(Operation);
 
         // Assert
-        AggregateException exception = await Assert.That(act).Throws<AggregateException>().And.IsNotNull();
+        AggregateException exception = await Assert.That(act).ThrowsExactly<AggregateException>().And.IsNotNull();
+        _ = await Assert.That(exception.Message).IsEqualTo(expected.Message);
         _ = await Assert.That(exception.InnerExceptions.Count).IsEqualTo(range / mod);
     }
 
@@ -109,8 +114,7 @@ public sealed class WhenForAllIsCalled
         Action act = () => enumeration.ForAll(action!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(action));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(action), ForAllActionRequired);
     }
 
     [Test]
@@ -124,8 +128,7 @@ public sealed class WhenForAllIsCalled
         Func<Task> act = async () => await enumeration.ForAll(operation!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(operation));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(operation), ForAllAsyncOperationRequired);
     }
 
     [Test]

@@ -10,6 +10,7 @@
         /// <summary>
         /// Gets or sets the type of the configuration option.
         /// </summary>
+        /// <value>The identifier used to select the strategy for this configuration.</value>
         public T Type { get; set; }
     }
 }

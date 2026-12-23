@@ -3,17 +3,10 @@ namespace MooVC.Linq
     using System;
     using System.Collections.Generic;
     using System.Diagnostics.CodeAnalysis;
-    using System.IO;
     using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Linq.IEnumerableExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="IEnumerable{T}" />.
-    /// </summary>
-    /// <typeparam name="T">Specifies the type of elements in the enumeration.</typeparam>
     public static partial class IEnumerableExtensions
     {
         /// <summary>
@@ -39,7 +32,7 @@ namespace MooVC.Linq
                 return enumeration;
             }
 
-            _ = Guard.Against.Null(predicate, message: WhereIfPredicateRequired);
+            _ = predicate.MustNotBeNull(message: WhereIfPredicateRequired);
 
             return enumeration.Where(predicate);
         }
@@ -70,7 +63,7 @@ namespace MooVC.Linq
                 return enumeration;
             }
 
-            _ = Guard.Against.Null(condition, message: WhereIfConditionRequired);
+            _ = condition.MustNotBeNull(message: WhereIfConditionRequired);
 
             return enumeration.WhereIf(condition(), predicate);
         }

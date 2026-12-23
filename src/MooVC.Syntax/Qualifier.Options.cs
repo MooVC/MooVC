@@ -3,9 +3,6 @@ namespace MooVC.Syntax
     using Fluentify;
     using Monify;
 
-    /// <summary>
-    /// Represents a syntax element qualifier.
-    /// </summary>
     public partial class Qualifier
     {
         /// <summary>

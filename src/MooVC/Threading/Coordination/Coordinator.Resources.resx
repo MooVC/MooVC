@@ -123,4 +123,10 @@
   <data name="ApplyAsyncTimeout" xml:space="preserve">
     <value>A request to coordinate an operation in the context of {0} has timed out.</value>
   </data>
+  <data name="CoordinationDisposed" xml:space="preserve">
+    <value>Cannot acquire a coordination lock after the coordinator has been disposed.</value>
+  </data>
+  <data name="CoordinationTimeoutInvalid" xml:space="preserve">
+    <value>Use an infinite timeout or a duration between zero and 2147483647 milliseconds.</value>
+  </data>
 </root>

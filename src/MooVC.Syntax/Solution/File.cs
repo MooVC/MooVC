@@ -8,6 +8,7 @@ namespace MooVC.Syntax.Solution
     using System.Text.RegularExpressions;
     using System.Xml.Linq;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using MooVC.Syntax;
     using static MooVC.Syntax.Solution.File_Resources;
@@ -74,14 +75,21 @@ namespace MooVC.Syntax.Solution
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if (IsUndefined)
-            {
-                yield break;
-            }
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
 
-            if (_value is null || _value.Length == 0 || !_rule.IsMatch(_value))
+            return Validate();
+
+            IEnumerable<ValidationResult> Validate()
             {
-                yield return new ValidationResult(ValidateValueInvalid.Format(nameof(Path), nameof(File), _value), new[] { nameof(File) });
+                if (IsUndefined)
+                {
+                    yield break;
+                }
+
+                if (_value is null || _value.Length == 0 || !_rule.IsMatch(_value))
+                {
+                    yield return new ValidationResult(ValidateValueInvalid.Format(nameof(Path), nameof(File), _value), new[] { nameof(File) });
+                }
             }
         }
 

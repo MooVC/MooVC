@@ -1,16 +1,17 @@
 namespace MooVC.Serialization.Composition.FactoryTests;
 
+using static MooVC.Serialization.Composition.Factory_Resources;
+
 public sealed class WhenConstructorIsCalled
 {
     [Test]
     public async Task GivenNoCompressorsThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange & Act
-        Func<TestFactory> act = () => new TestFactory(null!);
+        Action act = () => _ = new TestFactory(null!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo("compressors");
+        await GuardAssert.Throws<ArgumentNullException>(act, "compressors", CompressorsRequired);
     }
 
     [Test]

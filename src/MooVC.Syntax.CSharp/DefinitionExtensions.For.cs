@@ -1,7 +1,8 @@
 namespace MooVC.Syntax.CSharp
 {
     using System;
-    using Fluentify.Internal;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.CSharp.DefinitionExtensions_Resources;
 
     /// <summary>
     /// Provides helpers for configuring <see cref="Definition"/> instances.
@@ -18,7 +19,8 @@ namespace MooVC.Syntax.CSharp
         public static Definition For<T>(this Definition definition, Func<T, T> builder)
             where T : Type, new()
         {
-            builder.ThrowIfNull(nameof(builder));
+            _ = definition.MustNotBeNull(message: ConfigureDefinitionRequired);
+            _ = builder.MustNotBeNull(message: ConfigureBuilderRequired);
 
             var type = new T();
 

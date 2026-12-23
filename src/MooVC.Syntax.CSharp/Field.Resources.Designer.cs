@@ -61,6 +61,24 @@ namespace MooVC.Syntax.CSharp {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the field name..
+        /// </summary>
+        internal static string FieldNameRequired {
+            get {
+                return ResourceManager.GetString("FieldNameRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the field type..
+        /// </summary>
+        internal static string FieldTypeRequired {
+            get {
+                return ResourceManager.GetString("FieldTypeRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The `{0}` formatting options must be provided..
         /// </summary>
         internal static string ToSnippetOptionsRequired {
@@ -69,6 +87,15 @@ namespace MooVC.Syntax.CSharp {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to The `{0}` value for the `{1}` cannot be more than one line in length..
         /// </summary>

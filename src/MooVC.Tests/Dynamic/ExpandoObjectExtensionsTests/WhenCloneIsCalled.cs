@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Dynamic.ExpandoObjectExtensionsTests;
 
 using System.Dynamic;
+using static MooVC.Dynamic.ExpandoObjectExtensions_Resources;
 
 public sealed class WhenCloneIsCalled
 {
@@ -77,13 +78,13 @@ public sealed class WhenCloneIsCalled
     public async Task GivenANullObjectWithDefaultIfNullSetToFalseThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        ExpandoObject? source = default;
+        ExpandoObject? original = default;
 
         // Act
-        Action act = () => source.Clone(defaultIfNull: false);
+        Action act = () => original.Clone(defaultIfNull: false);
 
         // Assert
-        _ = await Assert.That(act).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(original), CloneOriginalRequired);
     }
 
     [Test]

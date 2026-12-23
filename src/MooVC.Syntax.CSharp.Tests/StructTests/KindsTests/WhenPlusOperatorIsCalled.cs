@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.StructTests.KindsTests;
 
+using static MooVC.Syntax.CSharp.Struct_Resources;
+
 public sealed class WhenPlusOperatorIsCalled
 {
     [Test]
@@ -10,10 +12,11 @@ public sealed class WhenPlusOperatorIsCalled
         Struct.Kinds right = Struct.Kinds.Record;
 
         // Act
-        Func<Struct.Kinds> result = () => left + right;
+        Action act = () => _ = left + right;
 
         // Assert
-        _ = await Assert.That(result).Throws<InvalidOperationException>();
+        InvalidOperationException exception = await Assert.That(act).ThrowsExactly<InvalidOperationException>().And.IsNotNull();
+        _ = await Assert.That(exception.Message).IsEqualTo(KindPlusOperatorNotSupported.Format(left, right));
     }
 
     [Test]
@@ -24,10 +27,13 @@ public sealed class WhenPlusOperatorIsCalled
         Struct.Kinds right = Struct.Kinds.Record;
 
         // Act
-        Func<Struct.Kinds> result = () => left! + right;
+        Action act = () => _ = left! + right;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(left),
+            KindPlusOperatorLeftRequired.Format(nameof(Struct.Kinds), right));
     }
 
     [Test]
@@ -38,10 +44,13 @@ public sealed class WhenPlusOperatorIsCalled
         Struct.Kinds? right = default;
 
         // Act
-        Func<Struct.Kinds> result = () => left + right!;
+        Action act = () => _ = left + right!;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(right),
+            KindPlusOperatorRightRequired.Format(nameof(Struct.Kinds), left));
     }
 
     [Test]

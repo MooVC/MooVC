@@ -9,7 +9,7 @@ namespace MooVC.Infrastructure.Serialization.Json.Newtonsoft
     using MooVC.Compression;
     using MooVC.Serialization;
     using static System.String;
-    using static MooVC.Infrastructure.Serialization.Json.Newtonsoft.Resources;
+    using static MooVC.Infrastructure.Serialization.Json.Newtonsoft.Serializer_Resources;
     using Type = MooVC.Serialization.Configuration.Type;
 
     /// <summary>
@@ -64,18 +64,22 @@ namespace MooVC.Infrastructure.Serialization.Json.Newtonsoft
         /// <summary>
         /// Gets the configured write buffer size.
         /// </summary>
+        /// <value>The write buffer size in characters, with a lower bound of <see cref="MinimumBufferSize"/>.</value>
         public int BufferSize { get; }
 
         /// <summary>
         /// Gets the configured text encoding.
         /// </summary>
+        /// <value>The encoding used to write JSON. The default is <see cref="DefaultEncoding"/>.</value>
         public Encoding Encoding { get; }
 
         /// <summary>
         /// Gets the underlying Newtonsoft JSON serializer instance.
         /// </summary>
+        /// <value>The serializer that reads and writes JSON using the configured settings.</value>
         public JsonSerializer Json { get; }
 
+        /// <inheritdoc/>
         protected override T PerformDeserialize<T>(Stream source)
         {
             using (var reader = new StreamReader(source))
@@ -92,6 +96,7 @@ namespace MooVC.Infrastructure.Serialization.Json.Newtonsoft
             }
         }
 
+        /// <inheritdoc/>
         protected override void PerformSerialize<T>(T instance, Stream target)
         {
             using (var writer = new StreamWriter(target, Encoding, BufferSize, true))

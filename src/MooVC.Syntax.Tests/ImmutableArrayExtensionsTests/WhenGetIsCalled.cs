@@ -2,6 +2,7 @@
 
 using System.Collections.Immutable;
 using System.Xml.Linq;
+using static MooVC.Syntax.ImmutableArrayExtensions_Resources;
 
 public sealed class WhenGetIsCalled
 {
@@ -37,6 +38,20 @@ public sealed class WhenGetIsCalled
         _ = await Assert.That(result.Length).IsEqualTo(2);
         _ = await Assert.That(result[0].Value).IsEqualTo(First);
         _ = await Assert.That(result[1].Value).IsEqualTo(Second);
+    }
+
+    [Test]
+    public async Task GivenNullPredicateThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        ImmutableArray<TestProducer> subject = [];
+        Predicate<TestProducer>? isDefined = default;
+
+        // Act
+        Action act = () => subject.Get(isDefined!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(isDefined), XmlPredicateRequired);
     }
 
     private sealed class TestProducer

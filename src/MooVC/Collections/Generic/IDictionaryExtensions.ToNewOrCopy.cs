@@ -1,18 +1,11 @@
 namespace MooVC.Collections.Generic
 {
-    using System;
     using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
     using System.Runtime.CompilerServices;
-    using System.Threading;
-    using System.Threading.Tasks;
 
     /// <summary>
     /// Provides extensions relating to <see cref="IDictionary{TKey, TValue}" />.
     /// </summary>
-    /// <typeparam name="TKey">Specifies the type of keys in the dictionary.</typeparam>
-    /// <typeparam name="TValue">Specifies the type of values in the dictionary.</typeparam>
     public static partial class IDictionaryExtensions
     {
         /// <summary>

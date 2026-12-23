@@ -1,8 +1,7 @@
 namespace MooVC.Syntax.CSharp
 {
-    using System;
     using System.Linq;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Syntax.CSharp.DefinitionExtensions_Resources;
 
     public static partial class DefinitionExtensions
@@ -15,31 +14,12 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The updated definition.</returns>
         public static Definition ImportReferences(this Definition definition, params Qualifier[] exclusions)
         {
-            _ = Guard.Against.Null(definition, message: ImportReferencesDefinitionRequired);
+            _ = definition.MustNotBeNull(message: ImportReferencesDefinitionRequired);
+            _ = exclusions.MustNotContainNull(message: ImportExclusionsRequired);
 
-            Definition ApplyWithExclusions(Qualifier qualifier, Definition current)
-            {
-                if (exclusions.Any(exclusion => exclusion == qualifier))
-                {
-                    return current;
-                }
-
-                return ApplyWithoutExclusions(qualifier, current);
-            }
-
-            Definition ApplyWithoutExclusions(Qualifier qualifier, Definition current)
-            {
-                return current.Referencing(qualifier);
-            }
-
-            Func<Qualifier, Definition, Definition> action = ApplyWithExclusions;
-
-            if (exclusions is null || exclusions.Length == 0)
-            {
-                action = ApplyWithoutExclusions;
-            }
-
-            return definition.Enumerate(action, qualifiers => qualifiers);
+            return definition.Enumerate(
+                (qualifier, current) => exclusions.Contains(qualifier) ? current : current.Referencing(qualifier),
+                definition);
         }
     }
 }

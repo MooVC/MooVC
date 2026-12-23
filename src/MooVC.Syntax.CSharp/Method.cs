@@ -1,14 +1,13 @@
 namespace MooVC.Syntax.CSharp
 {
-    using System;
     using System.Collections;
     using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
     using Valuify;
@@ -106,7 +105,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Method method)
         {
-            Guard.Against.Conversion<Method, string>(method);
+            _ = method.MustNotBeNullForConversionTo(typeof(string));
 
             return method.ToString();
         }
@@ -118,7 +117,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Method method)
         {
-            Guard.Against.Conversion<Method, Snippet>(method);
+            _ = method.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(method);
         }
@@ -163,7 +162,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Method)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Method)));
 
             if (IsUndefined)
             {
@@ -196,6 +195,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();

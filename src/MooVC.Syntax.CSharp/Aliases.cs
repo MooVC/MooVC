@@ -3,6 +3,8 @@
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.CSharp.Aliases_Resources;
     using Kind = System.Type;
 
     /// <summary>
@@ -37,6 +39,8 @@
         /// <returns><see langword="true"/> if an alias exists; otherwise, <see langword="false"/>.</returns>
         public static bool TryGet(Kind type, out string alias)
         {
+            _ = type.MustNotBeNull(message: AliasTypeRequired);
+
             return _aliases.TryGetValue(type, out alias);
         }
 
@@ -47,7 +51,7 @@
         /// <returns><see langword="true"/> if the name is a C# alias; otherwise, <see langword="false"/>.</returns>
         public static bool IsSystem(string type)
         {
-            return _aliases.Values.Contains(type, StringComparer.OrdinalIgnoreCase);
+            return type is object && _aliases.Values.Contains(type, StringComparer.OrdinalIgnoreCase);
         }
     }
 }

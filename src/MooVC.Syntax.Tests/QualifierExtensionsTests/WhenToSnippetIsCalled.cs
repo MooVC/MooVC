@@ -2,6 +2,8 @@
 
 using System;
 using System.Collections.Immutable;
+using Light.GuardClauses.Exceptions;
+using static MooVC.Syntax.QualifierExtensions_Resources;
 
 public sealed class WhenToSnippetIsCalled
 {
@@ -33,11 +35,10 @@ public sealed class WhenToSnippetIsCalled
         Snippet.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = qualifiers.ToSnippet(options!);
+        Action act = () => qualifiers.ToSnippet(options!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), RenderOptionsRequired);
     }
 
     [Test]
@@ -56,5 +57,18 @@ public sealed class WhenToSnippetIsCalled
 
         // Assert
         _ = await Assert.That(snippet.ToString()).IsEqualTo(expected);
+    }
+
+    [Test]
+    public async Task GivenNullQualifierThenExistingItemExceptionIsThrown()
+    {
+        // Arrange
+        ImmutableArray<Qualifier> usings = [null!];
+
+        // Act
+        Action act = () => usings.ToSnippet(Snippet.Options.Default);
+
+        // Assert
+        await GuardAssert.Throws<ExistingItemException>(act, nameof(usings), RenderUsingsRequired);
     }
 }

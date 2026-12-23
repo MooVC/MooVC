@@ -5,8 +5,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Qualification_Resources;
@@ -69,7 +69,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Qualification symbol)
         {
-            Guard.Against.Conversion<Qualification, string>(symbol);
+            _ = symbol.MustNotBeNullForConversionTo(typeof(string));
 
             return symbol.ToString();
         }
@@ -81,7 +81,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Qualification symbol)
         {
-            Guard.Against.Conversion<Qualification, Snippet>(symbol);
+            _ = symbol.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(symbol.ToString());
         }
@@ -93,7 +93,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Qualification" /> value.</returns>
         public static implicit operator Qualification(string name)
         {
-            Guard.Against.Conversion<string, Qualification>(name);
+            _ = name.MustNotBeNullForConversionTo(typeof(Qualification));
 
             return Create(name);
         }
@@ -105,7 +105,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Qualification" /> value.</returns>
         public static implicit operator Qualification(Moniker moniker)
         {
-            Guard.Against.Conversion<Moniker, Qualification>(moniker);
+            _ = moniker.MustNotBeNullForConversionTo(typeof(Qualification));
 
             return new Qualification()
                 .KnownAs(moniker);
@@ -118,7 +118,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Qualification" /> value.</returns>
         public static implicit operator Qualification(Kind type)
         {
-            Guard.Against.Conversion<Kind, Qualification>(type);
+            _ = type.MustNotBeNullForConversionTo(typeof(Qualification));
 
             return new Qualification()
                 .From(type)
@@ -132,7 +132,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Qualification" /> value.</returns>
         public static implicit operator Qualification((Moniker Name, Qualifier Qualifier) name)
         {
-            Guard.Against.Conversion<(Moniker Name, Qualifier Qualifier), Qualification>(name);
+            _ = name.Name.MustNotBeNull(message: QualificationNameRequired);
+            _ = name.Qualifier.MustNotBeNull(message: QualificationQualifierRequired);
 
             return new Qualification()
                 .From(name.Qualifier)
@@ -244,6 +245,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUnnamed)
             {
                 return Enumerable.Empty<ValidationResult>();
@@ -288,7 +291,7 @@ namespace MooVC.Syntax.CSharp
 
         private string ToString(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToStringOptionsRequired.Format(typeof(Qualification)));
+            _ = options.MustNotBeNull(message: ToStringOptionsRequired.Format(typeof(Qualification)));
 
             if (IsUnnamed)
             {

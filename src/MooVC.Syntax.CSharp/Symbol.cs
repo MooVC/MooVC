@@ -7,8 +7,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
     using Valuify;
@@ -39,6 +39,9 @@ namespace MooVC.Syntax.CSharp
         public static readonly Symbol Undefined = new Symbol();
         private const string Separator = ", ";
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Symbol" /> class with no name or type arguments.
+        /// </summary>
         internal Symbol()
         {
         }
@@ -82,7 +85,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Symbol symbol)
         {
-            Guard.Against.Conversion<Symbol, string>(symbol);
+            _ = symbol.MustNotBeNullForConversionTo(typeof(string));
 
             return symbol.ToString();
         }
@@ -94,7 +97,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Symbol symbol)
         {
-            Guard.Against.Conversion<Symbol, Snippet>(symbol);
+            _ = symbol.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(symbol.ToString());
         }
@@ -106,7 +109,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Symbol" /> value.</returns>
         public static implicit operator Symbol(CType type)
         {
-            Guard.Against.Conversion<CType, Symbol>(type);
+            _ = type.MustNotBeNullForConversionTo(typeof(Symbol));
 
             return new Symbol()
                 .IsArray(type.IsArray)
@@ -121,7 +124,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Symbol" /> value.</returns>
         public static implicit operator Symbol(Qualification name)
         {
-            Guard.Against.Conversion<Qualification, Symbol>(name);
+            _ = name.MustNotBeNullForConversionTo(typeof(Symbol));
 
             return new Symbol()
                 .Named(name);
@@ -134,11 +137,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Symbol" /> value.</returns>
         public static implicit operator Symbol((Moniker Name, Qualifier Qualifier) name)
         {
-            Guard.Against.Conversion<(Moniker Name, Qualifier Qualifier), Symbol>(name);
-
-            return new Qualification()
-                .From(name.Qualifier)
-                .KnownAs(name.Name);
+            return (Qualification)name;
         }
 
         /// <summary>
@@ -252,7 +251,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Qualification.Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Symbol)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Symbol)));
 
             return Snippet.From(options, ToString(options));
         }
@@ -265,6 +264,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();

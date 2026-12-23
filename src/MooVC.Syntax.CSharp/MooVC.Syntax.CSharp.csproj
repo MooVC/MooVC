@@ -27,10 +27,30 @@
     </ItemGroup>
   </Target>
   <ItemGroup>
+    <Compile Update="Aliases.Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Aliases.Resources.resx</DependentUpon>
+    </Compile>
     <Compile Update="Base.Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Base.Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Chaining\OneDotPerLine.Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>OneDotPerLine.Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Chaining\Parentheses.Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Parentheses.Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Class.Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Class.Resources.resx</DependentUpon>
     </Compile>
     <Compile Update="Extension.Resources.Designer.cs">
       <DesignTime>True</DesignTime>
@@ -61,6 +81,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Implementation.Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="IndexerExtensions.Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>IndexerExtensions.Resources.resx</DependentUpon>
     </Compile>
     <Compile Update="Moniker.Resources.Designer.cs">
       <DependentUpon>Moniker.Resources.resx</DependentUpon>
@@ -204,9 +229,25 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Update="Aliases.Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Aliases.Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Update="Base.Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Base.Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Chaining\OneDotPerLine.Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>OneDotPerLine.Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Chaining\Parentheses.Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Parentheses.Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Class.Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Class.Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Constraint.Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -227,6 +268,10 @@
     <EmbeddedResource Update="Implementation.Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Implementation.Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="IndexerExtensions.Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>IndexerExtensions.Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Moniker.Resources.resx">
       <LastGenOutput>Moniker.Resources.Designer.cs</LastGenOutput>

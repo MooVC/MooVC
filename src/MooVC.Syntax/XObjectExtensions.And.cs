@@ -3,6 +3,8 @@
     using System.Collections.Generic;
     using System.Linq;
     using System.Xml.Linq;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.XObjectExtensions_Resources;
 
     /// <summary>
     /// Provides helpers for composing XML object sequences.
@@ -21,7 +23,7 @@
             where T1 : XObject
             where T2 : XObject
         {
-            return first.Cast<XObject>().And(second);
+            return first.And<T2>(second);
         }
 
         /// <summary>
@@ -34,6 +36,9 @@
         public static IEnumerable<XObject> And<T>(this IEnumerable<XObject> first, IEnumerable<T> second)
             where T : XObject
         {
+            _ = first.MustNotBeNull(message: XmlFirstRequired);
+            _ = second.MustNotBeNull(message: XmlSecondRequired);
+
             return first.Concat(second);
         }
 
@@ -47,6 +52,9 @@
         public static IEnumerable<XObject> And<T>(this IEnumerable<XObject> first, T second)
             where T : XObject
         {
+            _ = first.MustNotBeNull(message: XmlFirstRequired);
+            _ = second.MustNotBeNull(message: XmlSecondRequired);
+
             return first.Concat(new XObject[] { second });
         }
     }

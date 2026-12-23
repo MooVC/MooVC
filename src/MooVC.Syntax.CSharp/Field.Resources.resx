@@ -117,8 +117,17 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="FieldNameRequired" xml:space="preserve">
+    <value>Provide the field name.</value>
+  </data>
+  <data name="FieldTypeRequired" xml:space="preserve">
+    <value>Provide the field type.</value>
+  </data>
   <data name="ToSnippetOptionsRequired" xml:space="preserve">
     <value>The `{0}` formatting options must be provided.</value>
+  </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
   </data>
   <data name="ValidateDefaultRequired" xml:space="preserve">
     <value>The `{0}` value for the `{1}` cannot be more than one line in length.</value>

@@ -68,5 +68,14 @@ namespace MooVC.Serialization.Composition {
                 return ResourceManager.GetString("CompressorsRequired", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the configuration for the requested type..
+        /// </summary>
+        internal static string CreateConfigurationRequired {
+            get {
+                return ResourceManager.GetString("CreateConfigurationRequired", resourceCulture);
+            }
+        }
     }
 }

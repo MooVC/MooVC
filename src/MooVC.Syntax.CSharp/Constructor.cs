@@ -6,8 +6,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
     using Valuify;
@@ -89,7 +89,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Constructor constructor)
         {
-            Guard.Against.Conversion<Constructor, string>(constructor);
+            _ = constructor.MustNotBeNullForConversionTo(typeof(string));
 
             return constructor.ToString();
         }
@@ -101,7 +101,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Constructor constructor)
         {
-            Guard.Against.Conversion<Constructor, Snippet>(constructor);
+            _ = constructor.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(constructor);
         }
@@ -137,7 +137,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Type.Options options, Type type)
         {
-            _ = Guard.Against.Null(type, message: ToStringTypeRequired.Format(nameof(Type), nameof(Constructor)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Constructor)));
+            _ = type.MustNotBeNull(message: ToStringTypeRequired.Format(nameof(Type), nameof(Constructor)));
 
             return ToSnippet(type.Declaration.Name, options);
         }
@@ -150,6 +151,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();
@@ -182,8 +185,6 @@ namespace MooVC.Syntax.CSharp
 
         private string ToSnippet(Name name, Type.Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Constructor)));
-
             if (IsUndefined)
             {
                 return Snippet.Empty;

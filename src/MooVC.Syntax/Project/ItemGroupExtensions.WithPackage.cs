@@ -1,6 +1,8 @@
 namespace MooVC.Syntax.Project
 {
     using System;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.Project.ItemGroupExtensions_Resources;
 
     /// <summary>
     /// Provides item-group helper extensions.
@@ -27,6 +29,9 @@ namespace MooVC.Syntax.Project
         /// <returns>The updated item group.</returns>
         public static ItemGroup WithPackage(this ItemGroup group, Qualifier name, Func<Item, Item> builder)
         {
+            _ = group.MustNotBeNull(message: ReferenceGroupRequired);
+            _ = name.MustNotBeNull(message: ReferencePackageRequired);
+
             return group.WithItems(package => package
                 .Named("PackageReference")
                 .WithInclude(name)

@@ -2,9 +2,6 @@ namespace MooVC.Syntax.Project
 {
     using Monify;
 
-    /// <summary>
-    /// Represents a MSBuild project attribute target task.
-    /// </summary>
     public partial class TargetTask
     {
         /// <summary>

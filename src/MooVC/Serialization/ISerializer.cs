@@ -1,9 +1,7 @@
 namespace MooVC.Serialization
 {
-    using System;
     using System.Collections.Generic;
     using System.IO;
-    using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
 
@@ -32,7 +30,7 @@ namespace MooVC.Serialization
         /// </summary>
         /// <typeparam name="T">The type of the object to serialize.</typeparam>
         /// <param name="instance">The object to serialize.</param>
-        /// <param name="target">The target stream to which to serialize the object.</param>
+        /// <param name="target">The writable stream to receive the serialized object.</param>
         /// <param name="cancellationToken">An optional <see cref="CancellationToken" /> that can be used to cancel the operation.</param>
         /// <returns>A <see cref="Task" /> that represents the asynchronous serialization operation.</returns>
         Task Serialize<T>(T instance, Stream target, CancellationToken cancellationToken);
@@ -53,7 +51,7 @@ namespace MooVC.Serialization
         /// Asynchronously deserializes a stream that represent an object of the specified type.
         /// </summary>
         /// <typeparam name="T">The type of the object to deserialize.</typeparam>
-        /// <param name="source">The stream from which the object is to be deserialized.</param>
+        /// <param name="source">The readable stream containing the serialized object.</param>
         /// <param name="cancellationToken">An optional <see cref="CancellationToken" /> that can be used to cancel the operation.</param>
         /// <returns>
         /// A <see cref="Task{TResult}" /> that represents the asynchronous serialization operation.

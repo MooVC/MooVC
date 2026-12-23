@@ -1,5 +1,7 @@
 namespace MooVC.Syntax.CSharp.BinaryTests;
 
+using static MooVC.Syntax.CSharp.Binary_Resources;
+
 public sealed class WhenToSnippetIsCalled
 {
     [Test]
@@ -40,5 +42,57 @@ public sealed class WhenToSnippetIsCalled
 
         // Assert
         _ = await Assert.That(result).StartsWith("public static Value operator +(Value left, Value other)");
+    }
+
+    [Test]
+    public async Task GivenNullOptionsThenThrows()
+    {
+        // Arrange
+        Binary subject = Binary.Undefined;
+        Options? options = default;
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(options!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Binary)));
+    }
+
+    [Test]
+    public async Task GivenNullSnippetOptionsThenThrows()
+    {
+        // Arrange
+        Binary subject = Binary.Undefined;
+        Snippet.Options? options = default;
+        OperatorsTestsData.TestType type = OperatorsTestsData.Create();
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(options!, type);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Binary)));
+    }
+
+    [Test]
+    public async Task GivenNullTypeThenThrows()
+    {
+        // Arrange
+        Binary subject = Binary.Undefined;
+        OperatorsTestsData.TestType? type = default;
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(Snippet.Options.Default, type!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(type),
+            ToSnippetTypeRequired.Format(nameof(Type), nameof(Binary)));
     }
 }

@@ -3,8 +3,8 @@ namespace MooVC.Syntax
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using MooVC.Syntax.Validation;
     using static System.IO.Path;
@@ -31,7 +31,7 @@ namespace MooVC.Syntax
         /// <summary>
         /// Initializes a new instance of the Path class.
         /// </summary>
-        /// <param name="value">The value.</param>
+        /// <param name="value">The path text, or <see langword="null"/> for an empty path.</param>
         public Path(string value)
         {
             _value = value ?? string.Empty;
@@ -74,7 +74,7 @@ namespace MooVC.Syntax
         /// <returns>The string.</returns>
         public static implicit operator string(Path path)
         {
-            Guard.Against.Conversion<Path, string>(path);
+            _ = path.MustNotBeNullForConversionTo(typeof(string));
 
             return path.ToString();
         }
@@ -82,7 +82,7 @@ namespace MooVC.Syntax
         /// <summary>
         /// Performs the change extension operation for the syntax element.
         /// </summary>
-        /// <param name="extension">The extension.</param>
+        /// <param name="extension">The new extension, or <see langword="null"/> to remove the extension.</param>
         /// <returns>The path.</returns>
         public Path ChangeExtension(string extension)
         {
@@ -96,26 +96,33 @@ namespace MooVC.Syntax
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if (IsEmpty)
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
+            return Validate();
+
+            IEnumerable<ValidationResult> Validate()
             {
-                yield break;
-            }
+                if (IsEmpty)
+                {
+                    yield break;
+                }
 
-            const int Unspecified = 0;
+                const int Unspecified = 0;
 
-            if (string.IsNullOrWhiteSpace(_value)
-             || _value.Length == Unspecified
-             || _value.IndexOfAny(GetInvalidPathChars()) >= 0)
-            {
-                yield return new ValidationResult(ValidateValueRequired.Format(_value, nameof(Path)), new[] { nameof(Path) });
-                yield break;
-            }
+                if (string.IsNullOrWhiteSpace(_value)
+                 || _value.Length == Unspecified
+                 || _value.IndexOfAny(GetInvalidPathChars()) >= 0)
+                {
+                    yield return new ValidationResult(ValidateValueRequired.Format(_value, nameof(Path)), new[] { nameof(Path) });
+                    yield break;
+                }
 
-            string fileName = FileName;
+                string fileName = FileName;
 
-            if (!string.IsNullOrEmpty(fileName) && fileName.IndexOfAny(GetInvalidFileNameChars()) >= 0)
-            {
-                yield return new ValidationResult(ValidateValueRequired.Format(_value, nameof(Path)), new[] { nameof(Path) });
+                if (!string.IsNullOrEmpty(fileName) && fileName.IndexOfAny(GetInvalidFileNameChars()) >= 0)
+                {
+                    yield return new ValidationResult(ValidateValueRequired.Format(_value, nameof(Path)), new[] { nameof(Path) });
+                }
             }
         }
 

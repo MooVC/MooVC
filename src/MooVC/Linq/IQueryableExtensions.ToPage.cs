@@ -10,10 +10,6 @@ namespace MooVC.Linq
     using System.Threading.Tasks;
     using MooVC.Paging;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="IQueryable{T}" />.
-    /// </summary>
-    /// <typeparam name="T">Specifies the type of elements in the sequence.</typeparam>
     public static partial class IEnumerableExtensions
     {
         /// <summary>

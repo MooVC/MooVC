@@ -7,6 +7,20 @@ using RuntimeType = System.Type;
 public sealed class WhenCanConvertFromIsCalled
 {
     [Test]
+    public async Task GivenNullSourceTypeThenConversionIsNotSupported()
+    {
+        // Arrange
+        ComponentTypeConverter converter = TypeDescriptor.GetConverter(typeof(Type));
+        RuntimeType? sourceType = default;
+
+        // Act
+        bool result = converter.CanConvertFrom(sourceType!);
+
+        // Assert
+        _ = await Assert.That(result).IsFalse();
+    }
+
+    [Test]
     public async Task GivenStringSourceThenConversionIsSupported()
     {
         // Arrange

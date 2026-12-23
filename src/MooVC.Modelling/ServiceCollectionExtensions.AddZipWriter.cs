@@ -1,13 +1,10 @@
 namespace MooVC.Modelling
 {
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using Microsoft.Extensions.Configuration;
     using Microsoft.Extensions.DependencyInjection;
     using static MooVC.Modelling.ServiceCollectionExtensions_Resources;
 
-    /// <summary>
-    /// Registers dependency injection services required by modelling writers.
-    /// </summary>
     public static partial class ServiceCollectionExtensions
     {
         private const string ZipServiceKey = "Zip";
@@ -19,7 +16,7 @@ namespace MooVC.Modelling
         /// <returns>The updated service collection.</returns>
         public static IServiceCollection AddZipWriter(this IServiceCollection services)
         {
-            _ = Guard.Against.Null(services, message: ServiceCollectionRequired);
+            _ = services.MustNotBeNull(message: ServiceCollectionRequired);
 
             return services.PerformAddZipWriter(default(IConfiguration));
         }
@@ -32,8 +29,8 @@ namespace MooVC.Modelling
         /// <returns>The updated service collection.</returns>
         public static IServiceCollection AddZipWriter(this IServiceCollection services, IConfiguration configuration)
         {
-            _ = Guard.Against.Null(services, message: ServiceCollectionRequired);
-            _ = Guard.Against.Null(configuration, message: ConfigurationRequired);
+            _ = services.MustNotBeNull(message: ServiceCollectionRequired);
+            _ = configuration.MustNotBeNull(message: ConfigurationRequired);
 
             return services.PerformAddZipWriter(configuration);
         }

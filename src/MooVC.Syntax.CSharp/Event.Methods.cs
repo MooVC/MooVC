@@ -1,16 +1,13 @@
 namespace MooVC.Syntax.CSharp
 {
     using System.Diagnostics;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Event_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
-    /// <summary>
-    /// Represents an event declaration model.
-    /// </summary>
     public partial class Event
     {
         /// <summary>
@@ -60,7 +57,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="string" /> value.</returns>
             public static implicit operator string(Methods methods)
             {
-                Guard.Against.Conversion<Methods, string>(methods);
+                _ = methods.MustNotBeNullForConversionTo(typeof(string));
 
                 return methods.ToString();
             }
@@ -72,7 +69,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Snippet" /> value.</returns>
             public static implicit operator Snippet(Methods methods)
             {
-                Guard.Against.Conversion<Methods, Snippet>(methods);
+                _ = methods.MustNotBeNullForConversionTo(typeof(Snippet));
 
                 return Snippet.From(methods);
             }
@@ -93,8 +90,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The generated snippet.</returns>
             public Snippet ToSnippet(Snippet.Options options)
             {
-                _ = Guard.Against.Null(
-                    options,
+                _ = options.MustNotBeNull(
                     message: MethodsToSnippetOptionsRequired.Format(
                         nameof(Snippet.Options),
                         nameof(Snippet),

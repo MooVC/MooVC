@@ -1,7 +1,37 @@
 ﻿namespace MooVC.Linq.IEnumerableExtensionsTests;
 
+using static MooVC.Linq.IEnumerableExtensions_Resources;
+
 public sealed class WhenWhereIfIsCalled
 {
+    [Test]
+    public async Task GivenANullConditionThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        IEnumerable<int> enumeration = [];
+        Func<bool>? condition = default;
+
+        // Act
+        Action act = () => enumeration.WhereIf(condition!, _ => true);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(condition), WhereIfConditionRequired);
+    }
+
+    [Test]
+    public async Task GivenANullPredicateWhenApplicableThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        IEnumerable<int> enumeration = [];
+        Func<int, bool>? predicate = default;
+
+        // Act
+        Action act = () => enumeration.WhereIf(true, predicate!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(predicate), WhereIfPredicateRequired);
+    }
+
     [Test]
     public async Task GivenAFailingConditionThenThePredicateIsNotApplied()
     {

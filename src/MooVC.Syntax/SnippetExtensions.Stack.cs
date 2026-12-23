@@ -1,11 +1,11 @@
 namespace MooVC.Syntax
 {
     using System.Collections.Immutable;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Syntax.SnippetExtensions_Resources;
 
     /// <summary>
-    /// Represents a syntax element snippet extensions.
+    /// Provides methods for stacking snippets and converting them to XML attributes.
     /// </summary>
     public static partial class SnippetExtensions
     {
@@ -17,7 +17,8 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public static Snippet Stack(this ImmutableArray<Snippet> snippets, Snippet.Options options)
         {
-            _ = Guard.Against.Null(options, message: OptionsRequired.Format(nameof(Snippet.Options), nameof(snippets)));
+            _ = options.MustNotBeNull(message: OptionsRequired.Format(nameof(Snippet.Options), nameof(snippets)));
+            _ = snippets.MustNotContainNull(message: StackSnippetsRequired);
 
             if (snippets.IsDefaultOrEmpty)
             {

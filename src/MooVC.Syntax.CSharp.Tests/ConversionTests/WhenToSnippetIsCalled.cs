@@ -1,5 +1,7 @@
 namespace MooVC.Syntax.CSharp.ConversionTests;
 
+using static MooVC.Syntax.CSharp.Conversion_Resources;
+
 public sealed class WhenToSnippetIsCalled
 {
     [Test]
@@ -39,5 +41,57 @@ public sealed class WhenToSnippetIsCalled
 
         // Assert
         _ = await Assert.That(result).StartsWith("public static implicit operator Value(Other value)");
+    }
+
+    [Test]
+    public async Task GivenNullOptionsThenThrows()
+    {
+        // Arrange
+        Conversion subject = Conversion.Undefined;
+        Options? options = default;
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(options!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Conversion)));
+    }
+
+    [Test]
+    public async Task GivenNullSnippetOptionsThenThrows()
+    {
+        // Arrange
+        Conversion subject = Conversion.Undefined;
+        Snippet.Options? options = default;
+        OperatorsTestsData.TestType type = OperatorsTestsData.Create();
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(options!, type);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Conversion)));
+    }
+
+    [Test]
+    public async Task GivenNullTypeThenThrows()
+    {
+        // Arrange
+        Conversion subject = Conversion.Undefined;
+        OperatorsTestsData.TestType? type = default;
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(Snippet.Options.Default, type!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(type),
+            ToSnippetTypeRequired.Format(nameof(Type), nameof(Conversion)));
     }
 }

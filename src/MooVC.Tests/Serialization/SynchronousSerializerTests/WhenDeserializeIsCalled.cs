@@ -2,9 +2,52 @@
 
 using System.IO;
 using MooVC.Compression;
+using static MooVC.Serialization.Serializer_Resources;
 
 public sealed class WhenDeserializeIsCalled
 {
+    [Test]
+    public async Task GivenNullDataThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var serializer = new TestableSynchronousSerializer();
+        IEnumerable<byte>? data = default;
+
+        // Act
+        Func<Task> act = () => serializer.Deserialize<string>(data!, CancellationToken.None);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(data), DeserializeAsyncDataRequired);
+    }
+
+    [Test]
+    public async Task GivenANullSourceThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var serializer = new TestableSynchronousSerializer();
+        Stream? source = default;
+
+        // Act
+        Func<Task> act = () => serializer.Deserialize<string>(source!, CancellationToken.None);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(source), DeserializeAsyncSourceRequired);
+    }
+
+    [Test]
+    public async Task GivenAnUnreadableSourceThenAnArgumentExceptionIsThrown()
+    {
+        // Arrange
+        var serializer = new TestableSynchronousSerializer();
+        using Stream source = Substitute.For<Stream>();
+
+        // Act
+        Func<Task> act = () => serializer.Deserialize<string>(source, CancellationToken.None);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentException>(act, nameof(source), ReadSourceRequired);
+    }
+
     [Test]
     public async Task GivenACompressorThenCompressAsyncIsInvoked()
     {

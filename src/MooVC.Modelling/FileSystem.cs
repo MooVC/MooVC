@@ -2,6 +2,8 @@ namespace MooVC.Modelling
 {
     using System.Diagnostics;
     using System.IO;
+    using Light.GuardClauses;
+    using static MooVC.Modelling.FileSystem_Resources;
 
     /// <summary>
     /// Provides file system operations for modelling writers.
@@ -25,7 +27,7 @@ namespace MooVC.Modelling
         /// <param name="path">The directory path to create.</param>
         public void CreateDirectory(string path)
         {
-            _ = Directory.CreateDirectory(path);
+            _ = Directory.CreateDirectory(path.MustNotBeNullOrEmpty(message: FileSystemPathEmpty));
         }
 
         /// <summary>
@@ -37,11 +39,11 @@ namespace MooVC.Modelling
         public Stream CreateFileStream(string path, int bufferSize)
         {
             return new FileStream(
-                path,
+                path.MustNotBeNullOrEmpty(message: FileSystemPathEmpty),
                 FileMode.Create,
                 FileAccess.Write,
                 FileShare.None,
-                bufferSize,
+                bufferSize.MustNotBeNegative(message: FileBufferSizeInvalid),
                 true);
         }
 
@@ -52,7 +54,7 @@ namespace MooVC.Modelling
         /// <returns>The directory name, if available.</returns>
         public string GetDirectoryName(string path)
         {
-            return Path.GetDirectoryName(path);
+            return Path.GetDirectoryName(path.MustNotBeNull(message: FileSystemPathRequired));
         }
 
         /// <summary>
@@ -62,7 +64,7 @@ namespace MooVC.Modelling
         /// <returns>The full path.</returns>
         public string GetFullPath(string path)
         {
-            return Path.GetFullPath(path);
+            return Path.GetFullPath(path.MustNotBeNullOrEmpty(message: FileSystemPathEmpty));
         }
 
         private string GetDebuggerDisplay()

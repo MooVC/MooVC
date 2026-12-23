@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Linq.IEnumerableExtensionsTests;
 
+using static MooVC.Linq.IEnumerableExtensions_Resources;
+
 public sealed class WhenForIsCalled
 {
     [Test]
@@ -51,8 +53,7 @@ public sealed class WhenForIsCalled
         Action act = () => enumeration.For(action!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(action));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(action), ForActionRequired);
     }
 
     [Test]

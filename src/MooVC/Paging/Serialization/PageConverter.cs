@@ -13,6 +13,7 @@ namespace MooVC.Paging.Serialization
     using System.Text.Json.Serialization;
     using System.Threading;
     using System.Threading.Tasks;
+    using Light.GuardClauses;
     using MooVC.Linq;
     using static MooVC.Paging.Serialization.PageConverter_Resources;
 
@@ -36,7 +37,11 @@ namespace MooVC.Paging.Serialization
         /// </remarks>
         public override bool CanConvert(Type typeToConvert)
         {
-            return typeToConvert.IsGenericType && typeToConvert.GetGenericTypeDefinition() == typeof(Page<>);
+            _ = typeToConvert.MustNotBeNull(message: PageConversionTypeRequired);
+
+            return typeToConvert.IsGenericType
+                && !typeToConvert.ContainsGenericParameters
+                && typeToConvert.GetGenericTypeDefinition() == typeof(Page<>);
         }
 
         /// <inheritdoc/>
@@ -45,6 +50,13 @@ namespace MooVC.Paging.Serialization
         /// </exception>
         public override object Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
+            if (!CanConvert(typeToConvert))
+            {
+                throw new ArgumentException(PageTypeRequired, nameof(typeToConvert));
+            }
+
+            _ = options.MustNotBeNull(message: PageOptionsRequired);
+
             ulong? total = default;
             Directive directive = default;
             object? values = default;
@@ -88,7 +100,17 @@ namespace MooVC.Paging.Serialization
         /// </exception>
         public override void Write(Utf8JsonWriter writer, object value, JsonSerializerOptions options)
         {
+            _ = writer.MustNotBeNull(message: PageWriterRequired);
+            _ = value.MustNotBeNull(message: PageValueRequired);
+            _ = options.MustNotBeNull(message: PageOptionsRequired);
+
             Type type = value.GetType();
+
+            if (!CanConvert(type))
+            {
+                throw new JsonException(PageTypeRequired);
+            }
+
             Directive directive = GetValue<Directive>(DirectiveKey, type, value);
             ulong? total = GetValue<ulong?>(TotalKey, type, value);
             IEnumerator enumerator = ((IEnumerable)value).GetEnumerator();

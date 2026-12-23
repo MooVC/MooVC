@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.InterfaceTests;
 
+using static MooVC.Syntax.CSharp.Type_Resources;
+
 public sealed class WhenToSnippetIsCalled
 {
     [Test]
@@ -7,12 +9,16 @@ public sealed class WhenToSnippetIsCalled
     {
         // Arrange
         Interface subject = InterfaceTestsData.Create();
+        Type.Options? options = default;
 
         // Act
-        Func<string> action = () => subject.ToSnippet(options: default);
+        Action act = () => _ = subject.ToSnippet(options!);
 
         // Assert
-        _ = await Assert.That(action).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Type)));
     }
 
     [Test]

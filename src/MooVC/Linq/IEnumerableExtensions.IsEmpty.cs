@@ -2,18 +2,11 @@ namespace MooVC.Linq
 {
     using System;
     using System.Collections.Generic;
-    using System.IO;
     using System.Linq;
     using System.Runtime.CompilerServices;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Linq.IEnumerableExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="IEnumerable{T}" />.
-    /// </summary>
-    /// <typeparam name="T">Specifies the type of elements in the enumeration.</typeparam>
     public static partial class IEnumerableExtensions
     {
         /// <summary>
@@ -26,7 +19,7 @@ namespace MooVC.Linq
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool IsEmpty<T>(this IEnumerable<T> source)
         {
-            _ = Guard.Against.Null(source, message: IsEmptySourceRequired);
+            _ = source.MustNotBeNull(message: IsEmptySourceRequired);
 
 #if NET6_0_OR_GREATER
             if (source.TryGetNonEnumeratedCount(out int count))

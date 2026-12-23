@@ -3,16 +3,12 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Diagnostics.CodeAnalysis;
-    using Ardalis.GuardClauses;
     using Fluentify;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Qualification_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
-    /// <summary>
-    /// Represents a symbol reference, including qualification and generic arguments.
-    /// </summary>
     public partial class Qualification
     {
         /// <summary>
@@ -80,12 +76,17 @@ namespace MooVC.Syntax.CSharp
             /// Gets the options for the Snippets.
             /// </summary>
             /// <value>The behaviour.</value>
-            [Required(ErrorMessageResourceName = nameof(OptionsSnippetsRequired), ErrorMessageResourceType = typeof(Property_Resources))]
+            [Required(ErrorMessageResourceName = nameof(OptionsSnippetsRequired), ErrorMessageResourceType = typeof(Qualification_Resources))]
             public Snippet.Options Snippets { get; internal set; } = Snippet.Options.Unspecified;
 
+            /// <summary>
+            /// Extracts the format used to qualify symbol names.
+            /// </summary>
+            /// <param name="options">The qualification settings to read.</param>
+            /// <returns>The format selected by <paramref name="options" />.</returns>
             public static implicit operator Formats(Options options)
             {
-                Guard.Against.Conversion<Options, Formats>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Formats));
 
                 return options.Format;
             }
@@ -97,7 +98,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Snippet.Options" /> value.</returns>
             public static implicit operator Snippet.Options(Options options)
             {
-                Guard.Against.Conversion<Options, Snippet.Options>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Snippet.Options));
 
                 return options.Snippets;
             }

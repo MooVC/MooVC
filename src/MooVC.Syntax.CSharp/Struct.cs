@@ -7,10 +7,12 @@ namespace MooVC.Syntax.CSharp
     using System.Diagnostics;
     using System.Linq;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.CSharp.Syntax;
     using MooVC.Syntax.Formatting;
     using MooVC.Syntax.Validation;
     using Valuify;
+    using static MooVC.Syntax.CSharp.Struct_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
     /// <summary>
@@ -90,6 +92,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();

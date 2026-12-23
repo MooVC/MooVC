@@ -1,0 +1,5 @@
+is_global = true
+
+# Source generators do not receive per-file settings. Use this fallback for
+# generated members and require CS1591 on handwritten APIs in .editorconfig.
+dotnet_diagnostic.CS1591.severity = none

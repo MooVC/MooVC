@@ -1,11 +1,8 @@
 namespace MooVC.Syntax.Formatting
 {
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Syntax.Formatting.StringExtensions_Resources;
 
-    /// <summary>
-    /// Represents a formatting helper string extensions.
-    /// </summary>
     public static partial class StringExtensions
     {
         /// <summary>
@@ -15,7 +12,7 @@ namespace MooVC.Syntax.Formatting
         /// <returns>The string.</returns>
         public static string ToKebabCase(this string value)
         {
-            _ = Guard.Against.NullOrWhiteSpace(value, message: ToKebabCaseValueRequired);
+            _ = value.MustNotBeNullOrWhiteSpace(input => CreateArgumentException(input, nameof(value), ToKebabCaseValueRequired));
 
             return ToSeparatedCase(value, Hyphen);
         }

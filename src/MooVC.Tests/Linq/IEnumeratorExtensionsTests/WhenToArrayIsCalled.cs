@@ -3,6 +3,7 @@
 using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using static MooVC.Linq.IEnumeratorExtensions_Resources;
 
 public sealed class WhenToArrayIsCalled
 {
@@ -77,8 +78,7 @@ public sealed class WhenToArrayIsCalled
         Action act = () => enumerator!.ToArray();
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(enumerator));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(enumerator), PerformToArrayEnumeratorRequired);
     }
 
     [Test]
@@ -91,7 +91,6 @@ public sealed class WhenToArrayIsCalled
         Action act = () => enumerator!.ToArray();
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(enumerator));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(enumerator), PerformToArrayEnumeratorRequired);
     }
 }

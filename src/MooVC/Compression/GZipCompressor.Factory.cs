@@ -1,12 +1,11 @@
 ﻿namespace MooVC.Compression
 {
+    using Light.GuardClauses;
     using Microsoft.Extensions.Configuration;
     using MooVC.Composition;
     using MooVC.Compression.Configuration;
+    using static MooVC.Compression.GZipCompressor_Resources;
 
-    /// <summary>
-    /// Defines a factory for creating instances of <see cref="GZipCompressor"/>.
-    /// </summary>
     public partial class GZipCompressor
     {
         /// <summary>
@@ -26,6 +25,8 @@
             {
                 if (type == GZip)
                 {
+                    _ = configuration.MustNotBeNull(message: CreateConfigurationRequired);
+
                     Options options = configuration.Get<Options>();
                     instance = new GZipCompressor(options);
 

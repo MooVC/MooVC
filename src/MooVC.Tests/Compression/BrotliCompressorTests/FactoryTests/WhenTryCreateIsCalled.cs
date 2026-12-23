@@ -1,10 +1,11 @@
 namespace MooVC.Compression.BrotliCompressorTests.FactoryTests;
 
-using System.ComponentModel;
 using System.Globalization;
 using System.IO.Compression;
 using System.Text;
 using Microsoft.Extensions.Configuration;
+using static MooVC.Compression.BrotliCompressor_Resources;
+using static MooVC.Compression.StreamCompressor_Resources;
 using Type = MooVC.Compression.Configuration.Type;
 
 public sealed class WhenTryCreateIsCalled
@@ -13,6 +14,20 @@ public sealed class WhenTryCreateIsCalled
     private const string LevelKey = "Compression:Level";
     private const string Payload = "A repeated compression payload. A repeated compression payload. A repeated compression payload.";
     private const string SectionName = "Compression";
+
+    [Test]
+    public async Task GivenMatchingTypeAndNullConfigurationThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var factory = new BrotliCompressor.Factory();
+        IConfigurationSection? configuration = default;
+
+        // Act
+        Action act = () => factory.TryCreate(configuration!, BrotliCompressor.Brotli, out _);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(configuration), CreateConfigurationRequired);
+    }
 
     [Test]
     [Arguments(CompressionLevel.Optimal)]
@@ -65,17 +80,17 @@ public sealed class WhenTryCreateIsCalled
         Action act = () => factory.TryCreate(configuration, BrotliCompressor.Brotli, out _);
 
         // Assert
-        _ = await Assert.That(act).Throws<ArgumentException>();
+        await GuardAssert.Throws<ArgumentException>(act, nameof(bufferSize), BufferSizeRequired);
     }
 
     [Test]
     public async Task GivenMatchingTypeAndInvalidLevelThenAnInvalidEnumArgumentExceptionIsThrown()
     {
         // Arrange
-        const string invalidLevel = "99";
+        const CompressionLevel level = (CompressionLevel)99;
         var factory = new BrotliCompressor.Factory();
         IConfigurationSection configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?> { [LevelKey] = invalidLevel })
+            .AddInMemoryCollection(new Dictionary<string, string?> { [LevelKey] = level.ToString() })
             .Build()
             .GetSection(SectionName);
 
@@ -83,7 +98,7 @@ public sealed class WhenTryCreateIsCalled
         Action act = () => factory.TryCreate(configuration, BrotliCompressor.Brotli, out _);
 
         // Assert
-        _ = await Assert.That(act).Throws<InvalidEnumArgumentException>();
+        await GuardAssert.ThrowsInvalidEnum(act, nameof(level), level);
     }
 
     [Test]

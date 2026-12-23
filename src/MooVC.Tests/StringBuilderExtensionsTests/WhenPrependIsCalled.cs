@@ -1,6 +1,7 @@
 ﻿namespace MooVC.StringBuilderExtensionsTests;
 
 using System.Text;
+using static MooVC.StringBuilderExtensions_Resources;
 
 public sealed class WhenPrependIsCalled
 {
@@ -92,7 +93,7 @@ public sealed class WhenPrependIsCalled
         Action act = () => _ = builder!.Prepend(LetterChar);
 
         // Assert
-        _ = await Assert.That(act).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(builder), PrependBuilderRequired.Format(LetterChar));
     }
 
     [Test]
@@ -105,7 +106,7 @@ public sealed class WhenPrependIsCalled
         Action act = () => _ = builder!.Prepend(Greeting);
 
         // Assert
-        _ = await Assert.That(act).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(builder), PrependBuilderRequired.Format(Greeting));
     }
 
     [Test]
@@ -119,7 +120,7 @@ public sealed class WhenPrependIsCalled
         Action act = () => _ = builder.Prepend(value!);
 
         // Assert
-        _ = await Assert.That(act).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(value), PrependValueRequired);
     }
 
     [Test]

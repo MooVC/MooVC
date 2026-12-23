@@ -2,10 +2,9 @@ namespace MooVC.Modelling
 {
     using System.Diagnostics;
     using System.IO.Compression;
+    using Light.GuardClauses;
+    using static MooVC.Modelling.ZipWriter_Resources;
 
-    /// <summary>
-    /// Writes generated modelling files to a zip archive.
-    /// </summary>
     public partial class ZipWriter
     {
         /// <summary>
@@ -38,12 +37,13 @@ namespace MooVC.Modelling
             /// <param name="compression">The compression level to use for archive entries.</param>
             public Options(CompressionLevel compression)
             {
-                Compression = compression;
+                Compression = compression.MustBeValidEnumValue(message: ZipCompressionInvalid);
             }
 
             /// <summary>
             /// Gets or sets the compression level to use for archive entries.
             /// </summary>
+            /// <value>The compression level for each entry. The default is <see cref="CompressionLevel.Optimal"/>.</value>
             public CompressionLevel Compression { get; set; }
 
             private string GetDebuggerDisplay()

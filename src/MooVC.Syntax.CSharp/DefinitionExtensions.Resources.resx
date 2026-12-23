@@ -117,6 +117,15 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ConfigureBuilderRequired" xml:space="preserve">
+    <value>Provide the function that builds the type.</value>
+  </data>
+  <data name="ConfigureDefinitionRequired" xml:space="preserve">
+    <value>Provide the definition to configure.</value>
+  </data>
+  <data name="ImportExclusionsRequired" xml:space="preserve">
+    <value>Provide the qualifiers to exclude, without null entries. Use an empty array to include all qualifiers.</value>
+  </data>
   <data name="ImportReferencesDefinitionRequired" xml:space="preserve">
     <value>The Definition to which the references are to be applied must be provided.</value>
   </data>

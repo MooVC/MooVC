@@ -1,40 +1,62 @@
 ﻿#if NET6_0_OR_GREATER
 namespace MooVC.Serialization.Json.SerializerTests;
 
+using System.Text.Json;
+using MooVC.Compression;
+using static MooVC.Serialization.Json.Serializer_Resources;
 using Serializer = MooVC.Serialization.Json.Serializer;
 
 public sealed class WhenDeserializeIsCalled
 {
     [Test]
-    public async Task GivenACancellationThenOperationCanceledExceptionIsThrown()
+    public async Task GivenAJsonNullLiteralThenAJsonExceptionIsThrown()
     {
         // Arrange
         var serializer = new Serializer();
-        byte[] sequence = [1, 2, 3, 4];
+        byte[] data = "null"u8.ToArray();
+
+        // Act
+        Func<Task> act = () => serializer.Deserialize<TestClass>(data, CancellationToken.None);
+
+        // Assert
+        JsonException exception = await Assert.That(act).ThrowsExactly<JsonException>().And.IsNotNull();
+        _ = await Assert.That(exception.Message).IsEqualTo(PerformDeserializeFailed.Format(typeof(TestClass)));
+    }
+
+    [Test]
+    public async Task GivenACancelledTokenThenTheByteSequenceIsNotEnumerated()
+    {
+        // Arrange
+        var serializer = new Serializer();
+        IEnumerable<byte> sequence = Substitute.For<IEnumerable<byte>>();
         using var cancellationTokenSource = new CancellationTokenSource();
         await cancellationTokenSource.CancelAsync();
 
         // Act
-        Func<Task> act = async () => await serializer.Deserialize<TestClass>(sequence, cancellationTokenSource.Token);
+        Func<Task> act = () => serializer.Deserialize<TestClass>(sequence, cancellationTokenSource.Token);
 
         // Assert
-        _ = await Assert.That(act).Throws<OperationCanceledException>();
+        await GuardAssert.ThrowsCancellation(act, cancellationTokenSource.Token);
+        _ = sequence.DidNotReceive().GetEnumerator();
     }
 
     [Test]
-    public async Task GivenACancellationThenOperationCanceledExceptionIsThrownAsync()
+    public async Task GivenACancelledTokenThenTheStreamIsNotDecompressed()
     {
         // Arrange
-        var serializer = new Serializer();
+        ICompressor compressor = Substitute.For<ICompressor>();
+        var serializer = new Serializer(compressor, options: default);
         using var stream = new MemoryStream([1, 2, 3, 4]);
         using var cancellationTokenSource = new CancellationTokenSource();
         await cancellationTokenSource.CancelAsync();
 
         // Act
-        Func<Task> act = async () => await serializer.Deserialize<TestClass>(stream, cancellationTokenSource.Token);
+        Func<Task> act = () => serializer.Deserialize<TestClass>(stream, cancellationTokenSource.Token);
 
         // Assert
-        _ = await Assert.That(act).Throws<OperationCanceledException>();
+        await GuardAssert.ThrowsCancellation(act, cancellationTokenSource.Token);
+        _ = await compressor.DidNotReceive().Decompress(Arg.Any<Stream>(), Arg.Any<CancellationToken>());
+        _ = await Assert.That(stream.Position).IsEqualTo(0L);
     }
 
     [Test]

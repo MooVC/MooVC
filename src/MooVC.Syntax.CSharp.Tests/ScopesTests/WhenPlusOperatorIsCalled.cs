@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.ScopesTests;
 
+using static MooVC.Syntax.CSharp.Scopes_Resources;
+
 public sealed class WhenPlusOperatorIsCalled
 {
     [Test]
@@ -10,10 +12,11 @@ public sealed class WhenPlusOperatorIsCalled
         Scopes right = Scopes.Public;
 
         // Act
-        Func<Scopes> result = () => left + right;
+        Action act = () => _ = left + right;
 
         // Assert
-        _ = await Assert.That(result).Throws<InvalidOperationException>();
+        InvalidOperationException exception = await Assert.That(act).ThrowsExactly<InvalidOperationException>().And.IsNotNull();
+        _ = await Assert.That(exception.Message).IsEqualTo(PlusOperatorNotSupported.Format(left, right));
     }
 
     [Test]
@@ -24,10 +27,13 @@ public sealed class WhenPlusOperatorIsCalled
         Scopes right = Scopes.Public;
 
         // Act
-        Func<Scopes> result = () => left! + right;
+        Action act = () => _ = left! + right;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(left),
+            PlusOperatorLeftRequired.Format(nameof(Scopes), right));
     }
 
     [Test]
@@ -38,10 +44,13 @@ public sealed class WhenPlusOperatorIsCalled
         Scopes? right = default;
 
         // Act
-        Func<Scopes> result = () => left + right!;
+        Action act = () => _ = left + right!;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(right),
+            PlusOperatorRightRequired.Format(nameof(Scopes), left));
     }
 
     [Test]

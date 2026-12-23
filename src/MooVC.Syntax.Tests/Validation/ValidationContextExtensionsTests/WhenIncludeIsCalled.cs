@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.Validation.ValidationContextExtensionsTests;
 
 using System.ComponentModel.DataAnnotations;
+using static MooVC.Syntax.Validation.ValidationContextExtensions_Resources;
 
 public sealed class WhenIncludeIsCalled
 {
@@ -73,19 +74,23 @@ public sealed class WhenIncludeIsCalled
     }
 
     [Test]
-    public async Task GivenResultsAreNullThenArgumentNullExceptionIsThrown()
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenResultsAreNullThenArgumentNullExceptionIsThrown(bool useCollection)
     {
         // Arrange
         var validatable = new StubValidatable();
         var context = new ValidationContext(validatable);
         IEnumerable<ValidationResult>? results = default;
+        string expected = IncludeResultsRequired.Format(nameof(validatable), typeof(StubValidatable));
 
         // Act
-        Action action = () => context.Include(nameof(validatable), results!, validatable);
+        Action action = useCollection
+            ? () => context.Include(nameof(validatable), results!, [validatable])
+            : () => context.Include(nameof(validatable), results!, validatable);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(action).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(results));
+        await GuardAssert.Throws<ArgumentNullException>(action, nameof(results), expected);
     }
 
     [Test]
@@ -95,13 +100,13 @@ public sealed class WhenIncludeIsCalled
         var validatable = new StubValidatable();
         var context = new ValidationContext(validatable);
         IValidatableObject? target = default;
+        string expected = IncludeValidatableRequired.Format(nameof(validatable), typeof(IValidatableObject));
 
         // Act
         Action action = () => context.Include(nameof(validatable), target!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(action).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(validatable));
+        await GuardAssert.Throws<ArgumentNullException>(action, nameof(validatable), expected);
     }
 
     [Test]
@@ -111,13 +116,13 @@ public sealed class WhenIncludeIsCalled
         IValidatableObject[] validatables = [new StubValidatable()];
         var context = new ValidationContext(validatables);
         IEnumerable<IValidatableObject>? targets = default;
+        string expected = IncludeValidatablesRequired.Format(nameof(validatables), typeof(IValidatableObject));
 
         // Act
         Action action = () => context.Include(nameof(validatables), targets!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(action).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(validatables));
+        await GuardAssert.Throws<ArgumentNullException>(action, nameof(validatables), expected);
     }
 
     [Test]
@@ -140,18 +145,78 @@ public sealed class WhenIncludeIsCalled
     }
 
     [Test]
-    public async Task GivenValidationContextIsNullThenArgumentNullExceptionIsThrown()
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenValidationContextIsNullThenArgumentNullExceptionIsThrown(bool useCollection)
     {
         // Arrange
         ValidationContext? validationContext = default;
         var validatable = new StubValidatable();
+        string expected = IncludeValidationContextRequired.Format(nameof(validatable), typeof(StubValidatable));
 
         // Act
-        Action action = () => validationContext!.Include(nameof(validatable), validatable);
+        Action action = useCollection
+            ? () => validationContext!.Include(nameof(validatable), [validatable])
+            : () => validationContext!.Include(nameof(validatable), validatable);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(action).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(validationContext));
+        await GuardAssert.Throws<ArgumentNullException>(action, nameof(validationContext), expected);
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenNullMemberNameThenArgumentNullExceptionIsThrown(bool useCollection)
+    {
+        // Arrange
+        var validatable = new StubValidatable();
+        var context = new ValidationContext(validatable);
+        string? memberName = default;
+        string expected = IncludeMemberNameRequired.Format(typeof(StubValidatable));
+
+        // Act
+        Action act = useCollection
+            ? () => context.Include(memberName!, [validatable])
+            : () => context.Include(memberName!, validatable);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(memberName), expected);
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenNullPredicateThenArgumentNullExceptionIsThrown(bool useCollection)
+    {
+        // Arrange
+        var validatable = new StubValidatable();
+        var context = new ValidationContext(validatable);
+        Predicate<StubValidatable>? predicate = default;
+        string expected = IncludePredicateRequired.Format(nameof(validatable), typeof(StubValidatable));
+
+        // Act
+        Action act = useCollection
+            ? () => context.Include(nameof(validatable), predicate!, [validatable])
+            : () => context.Include(nameof(validatable), predicate!, validatable);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(predicate), expected);
+    }
+
+    [Test]
+    public async Task GivenNullCollectionEntryThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var context = new ValidationContext(new StubValidatable());
+        IValidatableObject? validatable = default;
+        IValidatableObject[] validatables = [validatable!];
+        string expected = IncludeValidatableRequired.Format(nameof(validatables), typeof(IValidatableObject));
+
+        // Act
+        Action act = () => context.Include(nameof(validatables), validatables);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(validatable), expected);
     }
 
     private sealed class StubValidatable : IValidatableObject

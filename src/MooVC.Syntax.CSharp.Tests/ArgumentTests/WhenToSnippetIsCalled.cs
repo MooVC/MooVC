@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.ArgumentTests;
 
 using System;
+using static MooVC.Syntax.CSharp.Argument_Resources;
 
 public sealed class WhenToSnippetIsCalled
 {
@@ -62,10 +63,12 @@ public sealed class WhenToSnippetIsCalled
         Argument.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => subject.ToSnippet(options!);
+        Action act = () => _ = subject.ToSnippet(options!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Argument)));
     }
 }

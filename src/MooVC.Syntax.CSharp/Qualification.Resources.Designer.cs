@@ -79,11 +79,38 @@ namespace MooVC.Syntax.CSharp {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the name to qualify..
+        /// </summary>
+        internal static string QualificationNameRequired {
+            get {
+                return ResourceManager.GetString("QualificationNameRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the qualifier for the name..
+        /// </summary>
+        internal static string QualificationQualifierRequired {
+            get {
+                return ResourceManager.GetString("QualificationQualifierRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The `{0}` formatting options must be provided..
         /// </summary>
         internal static string ToStringOptionsRequired {
             get {
                 return ResourceManager.GetString("ToStringOptionsRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
             }
         }
     }

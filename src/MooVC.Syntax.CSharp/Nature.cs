@@ -1,6 +1,5 @@
 namespace MooVC.Syntax.CSharp
 {
-    using Ardalis.GuardClauses;
     using Fluentify;
     using Monify;
     using MooVC.Syntax.Validation;
@@ -55,7 +54,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="string" /> value.</returns>
         public static implicit operator string(Natures nature)
         {
-            Guard.Against.Conversion<Natures, string>(nature);
+            _ = nature.MustNotBeNullForConversionTo(typeof(string));
 
             return nature.ToString();
         }
@@ -67,7 +66,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The converted <see cref="Snippet" /> value.</returns>
         public static implicit operator Snippet(Natures nature)
         {
-            Guard.Against.Conversion<Natures, Snippet>(nature);
+            _ = nature.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(nature.ToString());
         }

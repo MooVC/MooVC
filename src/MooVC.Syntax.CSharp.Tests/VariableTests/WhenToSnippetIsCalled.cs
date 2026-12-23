@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.VariableTests;
 
 using MooVC.Syntax.Formatting;
+using static MooVC.Syntax.CSharp.Variable_Resources;
 using Casing = MooVC.Syntax.Identifier.Casing;
 using Options = MooVC.Syntax.CSharp.Variable.Options;
 
@@ -17,10 +18,13 @@ public sealed class WhenToSnippetIsCalled
         Options? options = default;
 
         // Act
-        Func<string> act = () => subject.ToSnippet(options);
+        Action act = () => _ = subject.ToSnippet(options);
 
         // Assert
-        _ = await Assert.That(act).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Variable)));
     }
 
     [Test]

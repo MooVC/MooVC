@@ -2,6 +2,7 @@
 
 using System.Collections.Immutable;
 using System.Linq;
+using static MooVC.Syntax.Formatting.StringExtensions_Resources;
 
 public sealed class WhenCombineIsCalled
 {
@@ -33,7 +34,7 @@ public sealed class WhenCombineIsCalled
         Action action = () => Separator.Combine(elements, formatter!);
 
         // Assert
-        _ = await Assert.That(action).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(action, nameof(formatter), CombineFormatterRequired);
     }
 
     [Test]
@@ -67,11 +68,12 @@ public sealed class WhenCombineIsCalled
     {
         // Arrange
         string[]? values = default;
+        string expected = CombineValuesRequired.Format(Separator.ToString());
 
         // Act
         Action action = () => Separator.Combine(values!);
 
         // Assert
-        _ = await Assert.That(action).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(action, nameof(values), expected);
     }
 }

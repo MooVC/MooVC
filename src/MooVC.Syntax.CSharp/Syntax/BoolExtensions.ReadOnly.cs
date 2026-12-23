@@ -1,8 +1,5 @@
 ﻿namespace MooVC.Syntax.CSharp.Syntax
 {
-    /// <summary>
-    /// Provides fluent helpers for emitting C# boolean-related keywords.
-    /// </summary>
     internal static partial class BoolExtensions
     {
         /// <summary>

@@ -61,6 +61,15 @@ namespace MooVC {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the array of format arguments. Use an empty array when there are no arguments..
+        /// </summary>
+        internal static string FormatArgumentsRequired {
+            get {
+                return ResourceManager.GetString("FormatArgumentsRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The value to which the formatting is to be applied must be provided..
         /// </summary>
         internal static string FormatValueRequired {

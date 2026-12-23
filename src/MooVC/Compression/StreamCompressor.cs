@@ -1,18 +1,17 @@
 namespace MooVC.Compression
 {
     using System;
-    using System.Collections.Generic;
+    using System.ComponentModel;
     using System.Diagnostics;
     using System.IO;
     using System.IO.Compression;
-    using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Compression.StreamCompressor_Resources;
 
     /// <summary>
-    /// Represents a class that uses the Brotli algorithm to compress and decompress streams.
+    /// Provides a base class for compressing and decompressing data through streams.
     /// </summary>
     [DebuggerDisplay("{GetDebuggerDisplay(),nq}")]
     public abstract partial class StreamCompressor
@@ -32,7 +31,7 @@ namespace MooVC.Compression
         /// <param name="options">The options for configuring the compressor.</param>
         protected StreamCompressor(Options options)
             : this(
-                  bufferSize: Guard.Against.Null(options, nameof(options), message: OptionsRequired).BufferSize,
+                  bufferSize: options.MustNotBeNull(message: OptionsRequired).BufferSize,
                   level: options.Level)
         {
         }
@@ -44,8 +43,16 @@ namespace MooVC.Compression
         /// <param name="level">The <see cref="CompressionLevel" /> to use for compression and decompression.</param>
         protected StreamCompressor(int bufferSize = DefaultBufferSize, CompressionLevel level = CompressionLevel.Optimal)
         {
-            _bufferSize = Guard.Against.NegativeOrZero(bufferSize, nameof(bufferSize), message: BufferSizeRequired);
-            _level = Guard.Against.EnumOutOfRange(level, nameof(level), message: LevelRequired);
+            _bufferSize = bufferSize.MustBePositive(_ => CreateBufferSizeException(nameof(bufferSize)));
+            _level = level.MustBeValidEnumValue(value => new InvalidEnumArgumentException(nameof(level), (int)value, typeof(CompressionLevel)));
+
+#if NET6_0_OR_GREATER
+            static
+#endif
+            ArgumentException CreateBufferSizeException(string parameterName)
+            {
+                return new ArgumentException(BufferSizeRequired, parameterName);
+            }
         }
 
         /// <summary>
@@ -56,6 +63,10 @@ namespace MooVC.Compression
         /// <returns>A <see cref="Task{TResult}" /> that represents the asynchronous operation, containing the compressed stream as the result.</returns>
         public override async Task<Stream> Compress(Stream source, CancellationToken cancellationToken)
         {
+            _ = source.MustBeReadable(message: ReadSourceRequired);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
             var compressed = new MemoryStream();
 
             using (Stream compressor = CreateCompressor(_level, compressed))
@@ -78,6 +89,10 @@ namespace MooVC.Compression
         /// </returns>
         public override async Task<Stream> Decompress(Stream source, CancellationToken cancellationToken)
         {
+            _ = source.MustBeReadable(message: ReadSourceRequired);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
             var decompressed = new MemoryStream();
 
             using (Stream decompressor = CreateDecompressor(_level, source))

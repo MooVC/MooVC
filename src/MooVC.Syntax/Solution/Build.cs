@@ -7,8 +7,10 @@ namespace MooVC.Syntax.Solution
     using System.Linq;
     using System.Xml.Linq;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Validation;
     using Valuify;
+    using static MooVC.Syntax.Solution.Build_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
     /// <summary>
@@ -26,6 +28,10 @@ namespace MooVC.Syntax.Solution
         /// </summary>
         public static readonly Build Undefined = new Build();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Build"/> class.
+        /// The project and solution build configurations are initially empty.
+        /// </summary>
         internal Build()
         {
         }
@@ -100,6 +106,8 @@ namespace MooVC.Syntax.Solution
         /// </returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();

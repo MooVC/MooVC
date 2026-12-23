@@ -5,8 +5,8 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
     using System.Linq;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Conversion_Resources;
@@ -49,8 +49,12 @@ namespace MooVC.Syntax.CSharp
         public Intents Direction { get; internal set; } = Intents.To;
 
         /// <summary>
-        /// Gets the input parameter, which defaults to the type selected by the direction and the name <c>subject</c>.
+        /// Gets the parameter of the conversion operator.
         /// </summary>
+        /// <value>
+        /// The input parameter, named <c>subject</c> by default. Its type defaults to the containing type for
+        /// <see cref="Intents.To" /> and to <see cref="Target" /> for <see cref="Intents.From" />.
+        /// </value>
         public Parameter Input { get; internal set; } = Parameter.Undefined;
 
         /// <summary>
@@ -67,8 +71,12 @@ namespace MooVC.Syntax.CSharp
         public Types Mode { get; internal set; } = Types.Implicit;
 
         /// <summary>
-        /// Gets the result type, which defaults to the type selected by the direction.
+        /// Gets the return type of the conversion operator.
         /// </summary>
+        /// <value>
+        /// The return type, defaulting to <see cref="Target" /> for <see cref="Intents.To" /> and to the
+        /// containing type for <see cref="Intents.From" />.
+        /// </value>
         public Symbol Result { get; internal set; } = Symbol.Undefined;
 
         /// <summary>
@@ -121,8 +129,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Snippet.Options options, Concept type)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Conversion)));
-            _ = Guard.Against.Null(type, message: ToSnippetTypeRequired.Format(nameof(Types), nameof(Conversion)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Conversion)));
+            _ = type.MustNotBeNull(message: ToSnippetTypeRequired.Format(nameof(Type), nameof(Conversion)));
 
             return Render(type.Declaration, Type.Options.Default.WithSnippets(options));
         }
@@ -134,7 +142,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet, or an empty snippet when a type is missing.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Conversion)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Conversion)));
 
             return Render(Declaration.Unspecified, options);
         }
@@ -147,6 +155,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Enumerable.Empty<ValidationResult>();
@@ -185,10 +195,16 @@ namespace MooVC.Syntax.CSharp
             return GetEnumerator();
         }
 
+        /// <summary>
+        /// Renders the conversion operator as a member of its containing type.
+        /// </summary>
+        /// <param name="options">The formatting options for the containing type.</param>
+        /// <param name="type">The containing type used to infer the input or return type from the conversion direction.</param>
+        /// <returns>The operator declaration, or an empty snippet if the operator is undefined.</returns>
         internal Snippet ToSnippet(Type.Options options, Concept type)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Conversion)));
-            _ = Guard.Against.Null(type, message: ToSnippetTypeRequired.Format(nameof(Types), nameof(Conversion)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Conversion)));
+            _ = type.MustNotBeNull(message: ToSnippetTypeRequired.Format(nameof(Type), nameof(Conversion)));
 
             return Render(type.Declaration, options);
         }

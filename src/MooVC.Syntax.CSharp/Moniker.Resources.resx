@@ -120,4 +120,7 @@
   <data name="MonikerValidateValueRequired" xml:space="preserve">
     <value>The value '{0}' is not valid for '{1}'. Please use a valid C# identifier, starting with an uppercase letter, containing letters, digits, or underscores, and excluding spaces or reserved keywords.</value>
   </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

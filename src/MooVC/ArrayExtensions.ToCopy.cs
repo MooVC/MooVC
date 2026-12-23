@@ -1,18 +1,11 @@
 namespace MooVC
 {
     using System;
-    using System.Collections.Generic;
-    using System.IO;
     using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using MooVC.Linq;
     using static MooVC.ArrayExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="Array" />.
-    /// </summary>
     public static partial class ArrayExtensions
     {
         /// <summary>
@@ -27,7 +20,7 @@ namespace MooVC
         /// <returns>An array that contains the elements of the snapshot.</returns>
         public static T[] ToCopy<T>(this T[] values, Func<T, bool> predicate = default)
         {
-            _ = Guard.Against.Null(values, message: ToCopyArrayRequired);
+            _ = values.MustNotBeNull(message: ToCopyArrayRequired);
 
             if (values.Length == 0)
             {

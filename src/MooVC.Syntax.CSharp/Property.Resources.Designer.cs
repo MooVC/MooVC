@@ -61,6 +61,15 @@ namespace MooVC.Syntax.CSharp {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the scope of the accessor..
+        /// </summary>
+        internal static string AccessorScopeRequired {
+            get {
+                return ResourceManager.GetString("AccessorScopeRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The `{0}` formatting options must be provided..
         /// </summary>
         internal static string MethodsToStringOptionsRequired {
@@ -106,6 +115,24 @@ namespace MooVC.Syntax.CSharp {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the property name..
+        /// </summary>
+        internal static string PropertyNameRequired {
+            get {
+                return ResourceManager.GetString("PropertyNameRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the property type..
+        /// </summary>
+        internal static string PropertyTypeRequired {
+            get {
+                return ResourceManager.GetString("PropertyTypeRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The `{0}` formatting options must be provided..
         /// </summary>
         internal static string ToSnippetOptionsRequired {
@@ -114,6 +141,15 @@ namespace MooVC.Syntax.CSharp {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to The `{0}` value for the `{1}` cannot be more than one line in length..
         /// </summary>

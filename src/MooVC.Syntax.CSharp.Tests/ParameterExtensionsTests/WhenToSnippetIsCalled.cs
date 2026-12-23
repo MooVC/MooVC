@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Immutable;
 using MooVC.Syntax.CSharp.ParameterTests;
+using static MooVC.Syntax.CSharp.Parameter_Resources;
 
 public sealed class WhenToSnippetIsCalled
 {
@@ -36,11 +37,13 @@ public sealed class WhenToSnippetIsCalled
         Parameter.Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = parameters.ToSnippet(options!);
+        Action act = () => _ = parameters.ToSnippet(options!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToStringOptionsRequired.Format(typeof(Parameter)));
     }
 
     [Test]

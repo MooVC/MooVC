@@ -123,4 +123,7 @@
   <data name="RelativePathValidateValueInvalid" xml:space="preserve">
     <value>The `{0}` value of `{2}` is invalid for `{1}`. The value should be relative to the solution (no leading `/` or `\`, no drive letters like `C:\`, and no UNC paths), using normal folder separators between non-empty segments and avoiding invalid characters such as `&lt; &gt; : " | ? *`.</value>
   </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

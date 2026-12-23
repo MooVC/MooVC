@@ -1,11 +1,9 @@
 namespace MooVC.Threading.Coordination
 {
     using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
     using System.Threading;
-    using System.Threading.Tasks;
+    using Light.GuardClauses;
+    using static MooVC.Threading.Coordination.Context_Resources;
 
     /// <summary>
     /// Represents the context in which coordination has been applied.
@@ -24,8 +22,8 @@ namespace MooVC.Threading.Coordination
         /// <param name="semaphore">The semaphore used to apply coordination.</param>
         public Context(SemaphoreSlim semaphore, T subject)
         {
-            _semaphore = semaphore;
-            Subject = subject;
+            _semaphore = semaphore.MustNotBeNull(message: CoordinationSemaphoreRequired);
+            Subject = subject.MustNotBeNullReference(message: CoordinationSubjectRequired);
         }
 
         /// <summary>
@@ -53,7 +51,7 @@ namespace MooVC.Threading.Coordination
         public DateTimeOffset TimeStamp { get; } = DateTimeOffset.UtcNow;
 
         /// <summary>
-        /// Releases coordination on the <see cref="Context" /> and sets the final <see cref="Duration" /> for which it was held.
+        /// Releases the semaphore for this <see cref="Context{T}" /> and records the final <see cref="Duration" />.
         /// </summary>
         public void Dispose()
         {

@@ -171,4 +171,13 @@
   <data name="BlockOpeningRequired" xml:space="preserve">
     <value>The opening snippet for the block must be provided.</value>
   </data>
+  <data name="SnippetChainsRequired" xml:space="preserve">
+    <value>The list of chaining strategies cannot contain a null strategy.</value>
+  </data>
+  <data name="SnippetLinesRequired" xml:space="preserve">
+    <value>A multiline snippet cannot contain a null line.</value>
+  </data>
+  <data name="ValidateContextRequired" xml:space="preserve">
+    <value>Provide a validation context.</value>
+  </data>
 </root>

@@ -2,9 +2,11 @@
 {
     using System.Collections.Immutable;
     using System.Linq;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.QualifierExtensions_Resources;
 
     /// <summary>
-    /// Represents a syntax element qualifier extensions.
+    /// Renders qualifiers as snippets and XML attributes.
     /// </summary>
     internal static partial class QualifierExtensions
     {
@@ -16,6 +18,9 @@
         /// <returns>The generated snippet.</returns>
         public static Snippet ToSnippet(this ImmutableArray<Qualifier> usings, Snippet.Options options)
         {
+            _ = options.MustNotBeNull(message: RenderOptionsRequired);
+            _ = usings.MustNotContainNull(message: RenderUsingsRequired);
+
             if (usings.IsDefaultOrEmpty)
             {
                 return Snippet.Empty;

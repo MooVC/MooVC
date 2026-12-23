@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.Project.ItemGroupExtensionsTests;
 
+using static MooVC.Syntax.Project.ItemGroupExtensions_Resources;
+
 public sealed class WhenWithPackageIsCalled
 {
     private const string Condition = "Condition";
@@ -39,5 +41,32 @@ public sealed class WhenWithPackageIsCalled
         _ = await Assert.That(result.Items[0].Condition.ToString()).IsEqualTo(Condition);
         _ = await Assert.That(result.Items[0].Exclude.ToString()).IsEqualTo(Exclude);
         _ = await Assert.That(result.Items[0].Include.ToString()).IsEqualTo(PackageName);
+    }
+
+    [Test]
+    public async Task GivenNullGroupThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        ItemGroup? group = default;
+
+        // Act
+        Action act = () => group!.WithPackage(PackageName);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(group), ReferenceGroupRequired);
+    }
+
+    [Test]
+    public async Task GivenNullNameThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var subject = new ItemGroup();
+        Qualifier? name = default;
+
+        // Act
+        Action act = () => subject.WithPackage(name!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(name), ReferencePackageRequired);
     }
 }

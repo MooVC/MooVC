@@ -18,6 +18,9 @@ public sealed partial class Serializer
     : SynchronousSerializer,
       IDisposable
 {
+    /// <summary>
+    /// Identifies the Apex binary serialization format in configuration.
+    /// </summary>
     public static readonly Type Apex = "Apex";
 
     private readonly IBinary _binary;
@@ -46,11 +49,13 @@ public sealed partial class Serializer
         GC.SuppressFinalize(this);
     }
 
+    /// <inheritdoc/>
     protected override T PerformDeserialize<T>(Stream source)
     {
         return _binary.Read<T>(source);
     }
 
+    /// <inheritdoc/>
     protected override void PerformSerialize<T>(T instance, Stream target)
     {
         _binary.Write(instance, target);

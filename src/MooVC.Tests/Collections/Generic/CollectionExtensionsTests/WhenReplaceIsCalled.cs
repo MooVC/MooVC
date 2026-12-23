@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Collections.Generic.CollectionExtensionsTests;
 
+using static MooVC.Collections.Generic.ICollectionExtensions_Resources;
+
 public sealed class WhenReplaceIsCalled
 {
     [Test]
@@ -55,7 +57,7 @@ public sealed class WhenReplaceIsCalled
         Action act = () => target!.Replace(items);
 
         // Assert
-        _ = await Assert.That(act).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(target), ReplaceTargetRequired);
     }
 
     [Test]

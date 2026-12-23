@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Linq.IEnumerableExtensionsTests;
 
 using System.Globalization;
+using static MooVC.Linq.IEnumerableExtensions_Resources;
 
 public sealed class WhenToIndexIsCalled
 {
@@ -15,8 +16,7 @@ public sealed class WhenToIndexIsCalled
         Action act = () => source.ToIndex(selector!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(selector));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(selector), ToIndexSelectorRequired);
     }
 
     [Test]
@@ -44,8 +44,7 @@ public sealed class WhenToIndexIsCalled
         Action act = () => source.ToIndex(value => value, transform!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(transform));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(transform), ToIndexTransformRequired);
     }
 
     [Test]

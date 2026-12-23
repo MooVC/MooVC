@@ -1,10 +1,26 @@
 namespace MooVC.Composition.ICollectionStrategyExtensionsTests;
 
+using static MooVC.Composition.ICollectionStrategyExtensions_Resources;
+
 public sealed class WhenTryCreateIsCalled
 {
     private const int ExpectedCalls = 1;
     private const int OutArgumentIndex = 2;
     private const int SelectedType = 13;
+
+    [Test]
+    public async Task GivenANullStrategyThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        IEnumerable<ICollectionStrategy<object, object, int>> strategies = [null!];
+        var options = new object();
+
+        // Act
+        Action act = () => strategies.TryCreate(options, SelectedType, out _);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(strategies), CreateStrategyRequired);
+    }
 
     [Test]
     public async Task GivenNullStrategiesThenAnArgumentNullExceptionIsThrown()
@@ -14,11 +30,10 @@ public sealed class WhenTryCreateIsCalled
         object options = new object();
 
         // Act
-        Func<bool> act = () => strategies.TryCreate(options, SelectedType, out _);
+        Action act = () => strategies.TryCreate(options, SelectedType, out _);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(strategies));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(strategies), GetStrategiesRequired);
     }
 
     [Test]
@@ -30,11 +45,10 @@ public sealed class WhenTryCreateIsCalled
         object options = null!;
 
         // Act
-        Func<bool> act = () => strategies.TryCreate(options, SelectedType, out _);
+        Action act = () => strategies.TryCreate(options, SelectedType, out _);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), GetOptionsRequired);
         _ = strategy.DidNotReceiveWithAnyArgs().TryCreate(default!, default, out _);
     }
 

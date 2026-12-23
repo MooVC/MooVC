@@ -5,12 +5,10 @@ namespace MooVC.Syntax.Solution
     using System.ComponentModel.DataAnnotations;
     using System.Text.RegularExpressions;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using static MooVC.Syntax.Solution.Project_Resources;
 
-    /// <summary>
-    /// Represents a MSBuild solution attribute project.
-    /// </summary>
     public sealed partial class Project
     {
         /// <summary>
@@ -51,16 +49,23 @@ namespace MooVC.Syntax.Solution
             /// </returns>
             public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
             {
-                if (IsUnspecified)
-                {
-                    yield break;
-                }
+                _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
 
-                if (_value is null || !_rule.IsMatch(_value))
+                return Validate();
+
+                IEnumerable<ValidationResult> Validate()
                 {
-                    yield return new ValidationResult(
-                        RelativePathValidateValueInvalid.Format(nameof(Path), nameof(Project), _value),
-                        new[] { nameof(RelativePath) });
+                    if (IsUnspecified)
+                    {
+                        yield break;
+                    }
+
+                    if (_value is null || !_rule.IsMatch(_value))
+                    {
+                        yield return new ValidationResult(
+                            RelativePathValidateValueInvalid.Format(nameof(Path), nameof(Project), _value),
+                            new[] { nameof(RelativePath) });
+                    }
                 }
             }
         }

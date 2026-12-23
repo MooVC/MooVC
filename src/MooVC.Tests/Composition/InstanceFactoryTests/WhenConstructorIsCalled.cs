@@ -1,5 +1,7 @@
 namespace MooVC.Composition.InstanceFactoryTests;
 
+using static MooVC.Composition.InstanceFactory_Resources;
+
 public sealed class WhenConstructorIsCalled
 {
     [Test]
@@ -9,11 +11,10 @@ public sealed class WhenConstructorIsCalled
         IEnumerable<IInstanceStrategy<object, int>> strategies = null!;
 
         // Act
-        Func<InstanceFactory<object, int>> act = () => new InstanceFactory<object, int>(strategies);
+        Action act = () => _ = new InstanceFactory<object, int>(strategies);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(strategies));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(strategies), StrategiesRequired);
     }
 
     [Test]

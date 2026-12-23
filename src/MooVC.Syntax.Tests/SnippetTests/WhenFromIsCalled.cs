@@ -1,6 +1,8 @@
 ﻿namespace MooVC.Syntax.SnippetTests;
 
 using System.Collections.Immutable;
+using Light.GuardClauses.Exceptions;
+using static MooVC.Syntax.Snippet_Resources;
 
 public sealed class WhenFromIsCalled
 {
@@ -55,15 +57,15 @@ public sealed class WhenFromIsCalled
     public async Task GivenNullOptionsThenThrows()
     {
         // Arrange
-        string value = "alpha";
+        string[] values = [First];
         Snippet.Options? options = default;
+        string expected = FromOptionsRequired.Format(nameof(Snippet.Options), nameof(values));
 
         // Act
-        Func<Snippet> act = () => _ = Snippet.From(options!, value);
+        Action act = () => Snippet.From(options!, values);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), expected);
     }
 
     [Test]
@@ -71,13 +73,13 @@ public sealed class WhenFromIsCalled
     {
         // Arrange
         string[]? values = default;
+        string expected = FromValueRequired.Format(nameof(values));
 
         // Act
-        Func<Snippet> act = () => _ = Snippet.From(values!);
+        Action act = () => Snippet.From(values!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(values));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(values), expected);
     }
 
     [Test]
@@ -95,5 +97,18 @@ public sealed class WhenFromIsCalled
 
         // Assert
         _ = await Assert.That(converted).IsEquivalentTo([First, Second]);
+    }
+
+    [Test]
+    public async Task GivenMultipleLinesContainingNullThenExistingItemExceptionIsThrown()
+    {
+        // Arrange
+        string[] values = [First, null!];
+
+        // Act
+        Action act = () => Snippet.From(values);
+
+        // Assert
+        await GuardAssert.Throws<ExistingItemException>(act, nameof(values), SnippetLinesRequired);
     }
 }

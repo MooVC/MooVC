@@ -8,9 +8,11 @@ namespace MooVC.Syntax.Project
     using System.Linq;
     using System.Xml.Linq;
     using Fluentify;
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.Validation;
     using Valuify;
+    using static MooVC.Syntax.Project.Project_Resources;
     using Ignore = Valuify.IgnoreAttribute;
     using Resource = MooVC.Syntax.Resource.Item;
 
@@ -89,6 +91,8 @@ namespace MooVC.Syntax.Project
         /// <returns>The validation results.</returns>
         public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Array.Empty<ValidationResult>();

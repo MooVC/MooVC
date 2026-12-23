@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.QualifierTests;
 
+using static MooVC.Syntax.Qualifier_Resources;
+
 public sealed class WhenStartsWithIsCalled
 {
     [Test]
@@ -8,13 +10,13 @@ public sealed class WhenStartsWithIsCalled
         // Arrange
         Qualifier subject = "MooVC.Syntax";
         Qualifier? other = default;
+        string expected = StartsWithOtherRequired.Format(typeof(Qualifier));
 
         // Act
-        Func<bool> action = () => subject.StartsWith(other!);
+        Action action = () => subject.StartsWith(other!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(action).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(other));
+        await GuardAssert.Throws<ArgumentNullException>(action, nameof(other), expected);
     }
 
     [Test]

@@ -2,6 +2,8 @@
 
 using System.Collections.Immutable;
 using System.Xml.Linq;
+using Light.GuardClauses.Exceptions;
+using static MooVC.Syntax.XElementExtensions_Resources;
 
 public sealed class WhenMergeIsCalled
 {
@@ -35,5 +37,18 @@ public sealed class WhenMergeIsCalled
 
         // Assert
         _ = await Assert.That(result).IsEqualTo(expected);
+    }
+
+    [Test]
+    public async Task GivenNullElementThenExistingItemExceptionIsThrown()
+    {
+        // Arrange
+        ImmutableArray<XElement> elements = [null!];
+
+        // Act
+        Action act = () => elements.Merge();
+
+        // Assert
+        await GuardAssert.Throws<ExistingItemException>(act, nameof(elements), XmlElementsRequired);
     }
 }

@@ -2,12 +2,9 @@
 {
     using System.Collections.Generic;
     using System.Linq;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Syntax.StringExtensions_Resources;
 
-    /// <summary>
-    /// Provides helpers for string analysis used by syntax generation.
-    /// </summary>
     public static partial class StringExtensions
     {
         /// <summary>
@@ -28,8 +25,8 @@
         /// <returns>The created snippet.</returns>
         public static Snippet ToSnippet(this IEnumerable<string> lines, Snippet.Options options)
         {
-            _ = Guard.Against.Null(lines, message: ToSnippetLinesRequired);
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired);
+            _ = lines.MustNotBeNull(message: ToSnippetLinesRequired);
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired);
 
             return Snippet.From(options, lines.ToArray());
         }

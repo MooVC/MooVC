@@ -2,15 +2,11 @@ namespace MooVC.Syntax.CSharp
 {
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics;
-    using Ardalis.GuardClauses;
     using Fluentify;
     using MooVC.Syntax.Validation;
     using Valuify;
     using static MooVC.Syntax.CSharp.Argument_Resources;
 
-    /// <summary>
-    /// Represents an argument expression used in generated C# member invocations.
-    /// </summary>
     public partial class Argument
     {
         /// <summary>
@@ -65,7 +61,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Formatters" /> value.</returns>
             public static implicit operator Formatters(Options options)
             {
-                Guard.Against.Conversion<Options, Formatters>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Formatters));
 
                 return options.Formatter;
             }
@@ -77,7 +73,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Variable.Options" /> value.</returns>
             public static implicit operator Variable.Options(Options options)
             {
-                Guard.Against.Conversion<Options, Variable.Options>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Variable.Options));
 
                 return options.Naming;
             }
@@ -89,7 +85,7 @@ namespace MooVC.Syntax.CSharp
             /// <returns>The converted <see cref="Snippet.Options" /> value.</returns>
             public static implicit operator Snippet.Options(Options options)
             {
-                Guard.Against.Conversion<Options, Snippet.Options>(options);
+                _ = options.MustNotBeNullForConversionTo(typeof(Snippet.Options));
 
                 return options.Snippets;
             }

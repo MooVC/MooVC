@@ -1,5 +1,6 @@
 namespace MooVC.Modelling
 {
+    using System;
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Diagnostics.CodeAnalysis;
@@ -8,7 +9,9 @@ namespace MooVC.Modelling
     using System.Text;
     using System.Threading;
     using System.Threading.Tasks;
+    using Light.GuardClauses;
     using Microsoft.Extensions.Options;
+    using static MooVC.Modelling.ZipWriter_Resources;
 
     /// <summary>
     /// Writes modelling files to a zip archive.
@@ -22,16 +25,27 @@ namespace MooVC.Modelling
         /// <summary>
         /// Initializes a new instance of the <see cref="ZipWriter"/> class.
         /// </summary>
+        /// <param name="options">The options that specify the compression level for archive entries.</param>
         public ZipWriter(IOptionsSnapshot<ZipWriter.Options> options)
         {
-            _options = options;
+            _options = options.MustNotBeNull(message: WriteOptionsRequired);
         }
 
         /// <summary>
         /// Writes the provided files to the target stream as a zip archive.
         /// </summary>
+        /// <param name="files">The asynchronous sequence of files to add as UTF-8 text entries.</param>
+        /// <param name="stream">The writable destination stream, which remains open after the archive is closed.</param>
+        /// <param name="cancellationToken">A token that can cancel file enumeration and writing.</param>
+        /// <returns>A task that completes when the archive has been finalized.</returns>
+        /// <exception cref="OperationCanceledException">Cancellation was requested before or during writing.</exception>
         public async Task Write(IAsyncEnumerable<File> files, Stream stream, CancellationToken cancellationToken)
         {
+            _ = files.MustNotBeNull(message: WriteFilesRequired);
+            _ = stream.MustBeWritable(message: WriteZipStreamRequired);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
             using (var archive = new ZipArchive(stream, ZipArchiveMode.Create, true))
             {
                 IAsyncEnumerator<File> enumerator = files.GetAsyncEnumerator(cancellationToken);
@@ -40,7 +54,11 @@ namespace MooVC.Modelling
                 {
                     while (await enumerator.MoveNextAsync().ConfigureAwait(false))
                     {
-                        await Write(archive, enumerator.Current, cancellationToken)
+                        cancellationToken.ThrowIfCancellationRequested();
+
+                        File file = enumerator.Current ?? throw new ArgumentNullException(nameof(files), WriteFileRequired);
+
+                        await Write(archive, file, cancellationToken)
                             .ConfigureAwait(false);
                     }
                 }
@@ -65,8 +83,11 @@ namespace MooVC.Modelling
 
             using (Stream stream = entry.Open())
             {
-                await stream.WriteAsync(contentBytes, 0, contentBytes.Length, cancellationToken)
-                    .ConfigureAwait(false);
+#if NETSTANDARD2_0
+                await stream.WriteAsync(contentBytes, 0, contentBytes.Length, cancellationToken).ConfigureAwait(false);
+#else
+                await stream.WriteAsync(contentBytes, cancellationToken).ConfigureAwait(false);
+#endif
             }
         }
 

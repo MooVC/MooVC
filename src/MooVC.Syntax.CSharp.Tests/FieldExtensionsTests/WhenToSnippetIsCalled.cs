@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Immutable;
+using static MooVC.Syntax.CSharp.Field_Resources;
 using Options = MooVC.Syntax.CSharp.Type.Options;
 
 public sealed class WhenToSnippetIsCalled
@@ -35,11 +36,13 @@ public sealed class WhenToSnippetIsCalled
         Options? options = default;
 
         // Act
-        Func<Snippet> act = () => _ = fields.ToSnippet(options!);
+        Action act = () => _ = fields.ToSnippet(options!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(options));
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            ToSnippetOptionsRequired.Format(typeof(Field)));
     }
 
     [Test]

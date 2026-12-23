@@ -8,7 +8,7 @@ namespace MooVC.Infrastructure.Serialization.MessagePack
     using global::MessagePack;
     using MooVC.Compression;
     using static System.String;
-    using static MooVC.Infrastructure.Serialization.MessagePack.Resources;
+    using static MooVC.Infrastructure.Serialization.MessagePack.Serializer_Resources;
     using Base = MooVC.Serialization.Serializer;
     using Type = MooVC.Serialization.Configuration.Type;
 
@@ -41,8 +41,10 @@ namespace MooVC.Infrastructure.Serialization.MessagePack
         /// <summary>
         /// Gets the MessagePack serializer options used for serialization operations.
         /// </summary>
+        /// <value>The supplied options or <see cref="MessagePackSerializerOptions.Standard"/> if none were provided.</value>
         public MessagePackSerializerOptions Options { get; }
 
+        /// <inheritdoc/>
         protected override async Task<T> PerformDeserialize<T>(Stream source, CancellationToken cancellationToken)
         {
             T result = await MessagePackSerializer
@@ -57,6 +59,7 @@ namespace MooVC.Infrastructure.Serialization.MessagePack
             return result;
         }
 
+        /// <inheritdoc/>
         protected override Task PerformSerialize<T>(T instance, Stream target, CancellationToken cancellationToken)
         {
             return MessagePackSerializer.SerializeAsync(

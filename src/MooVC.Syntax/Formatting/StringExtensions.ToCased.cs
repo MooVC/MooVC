@@ -2,9 +2,6 @@ namespace MooVC.Syntax.Formatting
 {
     using System;
 
-    /// <summary>
-    /// Represents a formatting helper string extensions.
-    /// </summary>
     public static partial class StringExtensions
     {
         private static string ToCased(this string value, Func<char, char> transformFirstCharacter)

@@ -1,8 +1,5 @@
 namespace MooVC.Syntax.Resource
 {
-    /// <summary>
-    /// Represents a resource file attribute resource.
-    /// </summary>
     public partial class Item
     {
         /// <summary>
@@ -10,7 +7,14 @@ namespace MooVC.Syntax.Resource
         /// </summary>
         public enum Scope
         {
+            /// <summary>
+            /// Generates a strongly typed resource class accessible within the assembly.
+            /// </summary>
             Internal,
+
+            /// <summary>
+            /// Generates a strongly typed resource class accessible from other assemblies.
+            /// </summary>
             Public,
         }
     }

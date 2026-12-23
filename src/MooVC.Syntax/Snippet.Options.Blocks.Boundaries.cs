@@ -7,19 +7,10 @@ namespace MooVC.Syntax
     using static MooVC.Syntax.Snippet_Resources;
     using Ignore = Valuify.IgnoreAttribute;
 
-    /// <summary>
-    /// Represents a syntax element snippet.
-    /// </summary>
     public partial class Snippet
     {
-        /// <summary>
-        /// Defines options for the Snippet syntax element.
-        /// </summary>
         public partial class Options
         {
-            /// <summary>
-            /// Represents a syntax element block options.
-            /// </summary>
             public partial class Blocks
             {
                 /// <summary>

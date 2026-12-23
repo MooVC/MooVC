@@ -2,17 +2,9 @@ namespace MooVC.Linq
 {
     using System;
     using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.Linq.IEnumerableExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="IEnumerable{T}" />.
-    /// </summary>
-    /// <typeparam name="T">Specifies the type of elements in the enumeration.</typeparam>
     public static partial class IEnumerableExtensions
     {
         /// <summary>
@@ -29,7 +21,7 @@ namespace MooVC.Linq
                 return;
             }
 
-            _ = Guard.Against.Null(action, message: ForActionRequired);
+            _ = action.MustNotBeNull(message: ForActionRequired);
 
             items.For((_, item) => action(item));
         }

@@ -61,6 +61,24 @@ namespace MooVC.Syntax.CSharp {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provide the alias for the using directive..
+        /// </summary>
+        internal static string DirectiveAliasRequired {
+            get {
+                return ResourceManager.GetString("DirectiveAliasRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide the namespace for the using directive..
+        /// </summary>
+        internal static string DirectiveQualifierRequired {
+            get {
+                return ResourceManager.GetString("DirectiveQualifierRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The `{0}` formatting options must be provided..
         /// </summary>
         internal static string ToSnippetOptionsRequired {
@@ -69,6 +87,15 @@ namespace MooVC.Syntax.CSharp {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to `{1}` `{0}` cannot be applied to a Static Using for `{3}` `{2}`..
         /// </summary>

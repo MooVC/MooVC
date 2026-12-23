@@ -23,6 +23,7 @@
     <ProjectReference Include="..\$(RootNamespace)\$(RootNamespace).csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)../src/Testing/GuardAssert.cs" Link="GuardAssert.cs" />
     <Using Include="Bogus" />
     <Using Include="NSubstitute" />
     <Using Include="TUnit.Core"/>

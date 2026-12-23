@@ -1,12 +1,11 @@
 namespace MooVC.Compression
 {
-    using System;
-    using System.Collections.Generic;
     using System.Diagnostics;
     using System.IO;
-    using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
+    using Light.GuardClauses;
+    using static MooVC.Compression.SynchronousCompressor_Resources;
 
     /// <summary>
     /// Abstract base class for implementing a synchronous data compressor.
@@ -26,6 +25,10 @@ namespace MooVC.Compression
         /// </returns>
         public override Task<Stream> Compress(Stream source, CancellationToken cancellationToken)
         {
+            _ = source.MustBeReadable(message: ReadSourceRequired);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
             return Task.FromResult(PerformCompress(source));
         }
 
@@ -40,6 +43,10 @@ namespace MooVC.Compression
         /// </returns>
         public override Task<Stream> Decompress(Stream source, CancellationToken cancellationToken)
         {
+            _ = source.MustBeReadable(message: ReadSourceRequired);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
             return Task.FromResult(PerformDecompress(source));
         }
 

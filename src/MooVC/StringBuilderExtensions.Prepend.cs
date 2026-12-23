@@ -1,13 +1,7 @@
 namespace MooVC
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
     using System.Text;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using static MooVC.StringBuilderExtensions_Resources;
 
     /// <summary>
@@ -23,8 +17,7 @@ namespace MooVC
         /// <returns>The same <see cref="StringBuilder"/> instance for chaining.</returns>
         public static StringBuilder Prepend(this StringBuilder builder, char value)
         {
-            _ = Guard.Against.Null(builder, message: PrependBuilderRequired.Format(value));
-            _ = Guard.Against.Null(value, message: PrependValueRequired);
+            _ = builder.MustNotBeNull(message: PrependBuilderRequired.Format(value));
 
             return builder.Insert(0, value);
         }
@@ -37,8 +30,8 @@ namespace MooVC
         /// <returns>The same <see cref="StringBuilder"/> instance for chaining.</returns>
         public static StringBuilder Prepend(this StringBuilder builder, string value)
         {
-            _ = Guard.Against.Null(builder, message: PrependBuilderRequired.Format(value));
-            _ = Guard.Against.Null(value, message: PrependValueRequired);
+            _ = builder.MustNotBeNull(message: PrependBuilderRequired.Format(value));
+            _ = value.MustNotBeNull(message: PrependValueRequired);
 
             return builder.Insert(0, value);
         }

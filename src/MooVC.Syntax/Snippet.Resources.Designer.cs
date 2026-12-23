@@ -214,6 +214,33 @@ namespace MooVC.Syntax {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The list of chaining strategies cannot contain a null strategy..
+        /// </summary>
+        internal static string SnippetChainsRequired {
+            get {
+                return ResourceManager.GetString("SnippetChainsRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A multiline snippet cannot contain a null line..
+        /// </summary>
+        internal static string SnippetLinesRequired {
+            get {
+                return ResourceManager.GetString("SnippetLinesRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Provide a validation context..
+        /// </summary>
+        internal static string ValidateContextRequired {
+            get {
+                return ResourceManager.GetString("ValidateContextRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The number of `{0}` totaling `{1}` does not match the required amount of `{2}`..
         /// </summary>
         internal static string ValidateLinesMismatch {

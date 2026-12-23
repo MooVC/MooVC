@@ -1,6 +1,5 @@
 ﻿namespace MooVC.Compression.BrotliCompressorTests;
 
-using System.ComponentModel;
 using System.IO.Compression;
 using System.Text;
 using static MooVC.Compression.StreamCompressor_Resources;
@@ -16,10 +15,10 @@ public sealed class WhenBrotliCompressorIsConstructed
         var options = new StreamCompressor.Options { BufferSize = bufferSize };
 
         // Act
-        Func<ICompressor> act = () => new BrotliCompressor(options);
+        Action act = () => _ = new BrotliCompressor(options);
 
         // Assert
-        _ = await Assert.That(act).Throws<ArgumentException>();
+        await GuardAssert.Throws<ArgumentException>(act, nameof(bufferSize), BufferSizeRequired);
     }
 
     [Test]
@@ -31,10 +30,10 @@ public sealed class WhenBrotliCompressorIsConstructed
         var options = new StreamCompressor.Options { Level = level };
 
         // Act
-        Func<ICompressor> act = () => new BrotliCompressor(options);
+        Action act = () => _ = new BrotliCompressor(options);
 
         // Assert
-        _ = await Assert.That(act).Throws<InvalidEnumArgumentException>();
+        await GuardAssert.ThrowsInvalidEnum(act, nameof(level), level);
     }
 
     [Test]
@@ -53,11 +52,14 @@ public sealed class WhenBrotliCompressorIsConstructed
     [Test]
     public async Task GivenNullOptionsThenAnArgumentNullExceptionIsThrown()
     {
+        // Arrange
+        StreamCompressor.Options? options = default;
+
         // Act
-        Func<ICompressor> act = () => new BrotliCompressor(null!);
+        Action act = () => _ = new BrotliCompressor(options!);
 
         // Assert
-        _ = await Assert.That(act).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), OptionsRequired);
     }
 
     [Test]
@@ -159,11 +161,10 @@ public sealed class WhenBrotliCompressorIsConstructed
     public async Task GivenAnInvalidBufferArgumentThenAnArgumentExceptionNamesTheParameter(int bufferSize)
     {
         // Act
-        Func<ICompressor> act = () => new BrotliCompressor(bufferSize: bufferSize);
+        Action act = () => _ = new BrotliCompressor(bufferSize: bufferSize);
 
         // Assert
-        ArgumentException exception = await Assert.That(act).Throws<ArgumentException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(bufferSize));
+        await GuardAssert.Throws<ArgumentException>(act, nameof(bufferSize), BufferSizeRequired);
     }
 
     [Test]
@@ -172,12 +173,10 @@ public sealed class WhenBrotliCompressorIsConstructed
     public async Task GivenAnInvalidLevelArgumentThenAnInvalidEnumArgumentExceptionIsThrown(CompressionLevel level)
     {
         // Act
-        Func<ICompressor> act = () => new BrotliCompressor(level: level);
+        Action act = () => _ = new BrotliCompressor(level: level);
 
         // Assert
-        InvalidEnumArgumentException exception = await Assert.That(act).Throws<InvalidEnumArgumentException>().And.IsNotNull();
-        _ = await Assert.That(exception.Message).IsEqualTo(LevelRequired);
-        _ = await Assert.That(exception.ParamName).IsNull();
+        await GuardAssert.ThrowsInvalidEnum(act, nameof(level), level);
     }
 
     private static async Task AssertCompressionMatches(ICompressor compressor, StreamCompressor.Options options)

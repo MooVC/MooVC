@@ -2,6 +2,7 @@
 
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using static MooVC.Hosting.ThreadSafeHostedService_Resources;
 
 public sealed class WhenThreadSafeHostedServiceIsConstructed
 {
@@ -27,11 +28,10 @@ public sealed class WhenThreadSafeHostedServiceIsConstructed
         IHostedService[]? services = default;
 
         // Act
-        Func<IHostedService> act = () => new ThreadSafeHostedService(logger, services!);
+        Action act = () => _ = new ThreadSafeHostedService(logger, services!);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(services));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(services), ServicesRequired);
     }
 
     [Test]
@@ -56,10 +56,9 @@ public sealed class WhenThreadSafeHostedServiceIsConstructed
         IHostedService service = Substitute.For<IHostedService>();
 
         // Act
-        Func<IHostedService> act = () => new ThreadSafeHostedService(logger!, [service]);
+        Action act = () => _ = new ThreadSafeHostedService(logger!, [service]);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(logger));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(logger), LoggerRequired);
     }
 }

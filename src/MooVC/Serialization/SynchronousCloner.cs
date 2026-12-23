@@ -1,12 +1,10 @@
 namespace MooVC.Serialization
 {
-    using System;
-    using System.Collections.Generic;
     using System.Diagnostics;
-    using System.IO;
-    using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
+    using Light.GuardClauses;
+    using static MooVC.Serialization.SynchronousCloner_Resources;
 
     /// <summary>
     /// Faciliates implementation of a synchronous implementation of the <see cref="ICloner" /> contract for cloning objects.
@@ -27,6 +25,10 @@ namespace MooVC.Serialization
         /// </returns>
         public Task<T> Clone<T>(T original, CancellationToken cancellationToken)
         {
+            _ = original.MustNotBeNullReference(message: CloneAsyncOriginalRequired);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
             return Task.FromResult(PerformClone(original));
         }
 

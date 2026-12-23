@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.CSharp.PropertyTests.MethodsTests;
 
+using static MooVC.Syntax.CSharp.Property_Resources;
+
 public sealed class WhenToSnippetIsCalled
 {
     [Test]
@@ -13,6 +15,37 @@ public sealed class WhenToSnippetIsCalled
 
         // Assert
         _ = await Assert.That(representation).IsEqualTo("get; init;");
+    }
+
+    [Test]
+    public async Task GivenNullOptionsThenThrows()
+    {
+        // Arrange
+        var subject = new Property.Methods();
+        Snippet.Options? options = default;
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(options!, Scopes.Public);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(
+            act,
+            nameof(options),
+            MethodsToStringOptionsRequired.Format(typeof(Property.Methods)));
+    }
+
+    [Test]
+    public async Task GivenNullScopeThenThrows()
+    {
+        // Arrange
+        var subject = new Property.Methods();
+        Scopes? scope = default;
+
+        // Act
+        Action act = () => _ = subject.ToSnippet(Snippet.Options.Default, scope!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(scope), AccessorScopeRequired);
     }
 
     [Test]

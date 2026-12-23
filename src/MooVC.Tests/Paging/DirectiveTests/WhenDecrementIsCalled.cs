@@ -1,8 +1,25 @@
 ﻿#if NET6_0_OR_GREATER
 namespace MooVC.Paging.DirectiveTests;
 
+using static MooVC.Paging.Directive_Resources;
+
 public sealed class WhenDecrementIsCalled
 {
+    [Test]
+    [Arguments(int.MinValue)]
+    [Arguments(int.MaxValue)]
+    public async Task GivenAnOutOfRangePageThenAnArgumentOutOfRangeExceptionIsThrown(int decrement)
+    {
+        // Arrange
+        var directive = new Directive(Page: 1);
+
+        // Act
+        Action act = () => _ = directive - decrement;
+
+        // Assert
+        await GuardAssert.Throws<ArgumentOutOfRangeException>(act, nameof(decrement), PageOffsetInvalid);
+    }
+
     [Test]
     [Arguments(0)]
     [Arguments(1)]

@@ -4,8 +4,8 @@ namespace MooVC.Syntax
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.Text.RegularExpressions;
-    using Ardalis.GuardClauses;
     using Fluentify;
+    using Light.GuardClauses;
     using Monify;
     using MooVC.Syntax.Validation;
     using static MooVC.Syntax.Name_Resources;
@@ -44,7 +44,7 @@ namespace MooVC.Syntax
         /// <returns>The string.</returns>
         public static implicit operator string(Name name)
         {
-            Guard.Against.Conversion<Name, string>(name);
+            _ = name.MustNotBeNullForConversionTo(typeof(string));
 
             return name.ToString();
         }
@@ -56,7 +56,7 @@ namespace MooVC.Syntax
         /// <returns>The snippet.</returns>
         public static implicit operator Snippet(Name name)
         {
-            Guard.Against.Conversion<Name, Snippet>(name);
+            _ = name.MustNotBeNullForConversionTo(typeof(Snippet));
 
             return Snippet.From(name.ToString());
         }
@@ -68,18 +68,25 @@ namespace MooVC.Syntax
         /// <returns>The validation results.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if (IsUnnamed)
-            {
-                yield break;
-            }
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
 
-            const int Unspecified = 0;
+            return Validate();
 
-            if (_value is null || _value.Length == Unspecified || !_rule.IsMatch(_value))
+            IEnumerable<ValidationResult> Validate()
             {
-                yield return new ValidationResult(
-                    ValidateValueRequired.Format(_value, nameof(Name)),
-                    new[] { nameof(Name) });
+                if (IsUnnamed)
+                {
+                    yield break;
+                }
+
+                const int Unspecified = 0;
+
+                if (_value is null || _value.Length == Unspecified || !_rule.IsMatch(_value))
+                {
+                    yield return new ValidationResult(
+                        ValidateValueRequired.Format(_value, nameof(Name)),
+                        new[] { nameof(Name) });
+                }
             }
         }
     }

@@ -4,10 +4,9 @@ namespace MooVC.Syntax
     using System.Collections.Generic;
     using System.Diagnostics.CodeAnalysis;
     using System.Xml.Linq;
+    using Light.GuardClauses;
+    using static MooVC.Syntax.ObjectExtensions_Resources;
 
-    /// <summary>
-    /// Represents a syntax element snippet extensions.
-    /// </summary>
     internal static partial class ObjectExtensions
     {
         /// <summary>
@@ -22,6 +21,8 @@ namespace MooVC.Syntax
         [SuppressMessage("Style", "IDE0041:Use 'is null' check", Justification = "False Positive")]
         public static IEnumerable<XAttribute> ToXmlAttribute<T>(this T value, string name, Predicate<T> include = default, bool toLower = false)
         {
+            _ = name.MustNotBeNullOrWhiteSpace(message: XmlAttributeNameRequired);
+
             if (ReferenceEquals(value, null) || !(include is null || include(value)))
             {
                 return XAttribute.EmptySequence;

@@ -1,6 +1,7 @@
 ﻿namespace MooVC.Syntax.IdentifierTests;
 
 using static MooVC.Syntax.Identifier;
+using static MooVC.Syntax.Identifier_Resources;
 
 public sealed class WhenToSnippetIsCalled
 {
@@ -13,12 +14,13 @@ public sealed class WhenToSnippetIsCalled
         // Arrange
         var subject = new Identifier(MultiWord);
         Options? options = default;
+        string expected = ToSnippetOptionsRequired.Format(typeof(Identifier));
 
         // Act
-        Func<string> act = () => subject.ToSnippet(options);
+        Action act = () => subject.ToSnippet(options!);
 
         // Assert
-        _ = await Assert.That(act).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), expected);
     }
 
     [Test]
@@ -83,5 +85,21 @@ public sealed class WhenToSnippetIsCalled
 
         // Assert
         _ = await Assert.That(result).IsEqualTo("my_value");
+    }
+
+    [Test]
+    public async Task GivenUnsupportedCasingThenNotSupportedExceptionIsThrown()
+    {
+        // Arrange
+        const string UnsupportedCasing = "Title";
+        var subject = new Identifier(MultiWord);
+        Options options = new Options().WithCasing(UnsupportedCasing);
+
+        // Act
+        Action act = () => subject.ToSnippet(options);
+
+        // Assert
+        NotSupportedException exception = await Assert.That(act).ThrowsExactly<NotSupportedException>().And.IsNotNull();
+        _ = await Assert.That(exception.Message).IsEqualTo(ToStringCasingNotSupported.Format(options.Casing, nameof(Identifier)));
     }
 }

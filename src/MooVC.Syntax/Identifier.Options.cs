@@ -5,9 +5,6 @@ namespace MooVC.Syntax
     using Valuify;
     using Ignore = Valuify.IgnoreAttribute;
 
-    /// <summary>
-    /// Represents a syntax element identifier.
-    /// </summary>
     public partial class Identifier
     {
         /// <summary>

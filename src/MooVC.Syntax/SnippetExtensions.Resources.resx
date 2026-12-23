@@ -120,4 +120,7 @@
   <data name="OptionsRequired" xml:space="preserve">
     <value>The `{0}` for parsing the `{1}` must be provided.</value>
   </data>
+  <data name="StackSnippetsRequired" xml:space="preserve">
+    <value>The snippets to stack cannot include a null snippet.</value>
+  </data>
 </root>

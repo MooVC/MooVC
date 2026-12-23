@@ -7,7 +7,7 @@ namespace MooVC.Syntax.CSharp
     using System.ComponentModel.DataAnnotations;
     using System.Diagnostics.CodeAnalysis;
     using System.Linq;
-    using Ardalis.GuardClauses;
+    using Light.GuardClauses;
     using MooVC.Syntax.Validation;
     using static MooVC.Syntax.CSharp.Type_Resources;
     using Descriptor = Fluentify.DescriptorAttribute;
@@ -158,7 +158,7 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The generated snippet.</returns>
         public Snippet ToSnippet(Options options)
         {
-            _ = Guard.Against.Null(options, message: ToSnippetOptionsRequired.Format(typeof(Type)));
+            _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Type)));
 
             if (IsUndefined)
             {
@@ -176,6 +176,8 @@ namespace MooVC.Syntax.CSharp
         /// <returns>The validation results.</returns>
         public virtual IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            _ = validationContext.MustNotBeNull(message: ValidateContextRequired);
+
             if (IsUndefined)
             {
                 return Array.Empty<ValidationResult>();
@@ -185,7 +187,7 @@ namespace MooVC.Syntax.CSharp
 
             if (Types.OfType<Class>().Any(type => !type.Extensions.IsDefaultOrEmpty))
             {
-                results = results.Append(new ValidationResult(Extension_Resources.ValidateContainerInvalid, new[] { nameof(Types) }));
+                results = results.Append(new ValidationResult(ValidateContainerInvalid, new[] { nameof(Types) }));
             }
 
             return validationContext

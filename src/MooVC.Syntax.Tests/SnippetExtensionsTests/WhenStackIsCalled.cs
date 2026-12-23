@@ -1,6 +1,8 @@
 ﻿namespace MooVC.Syntax.SnippetExtensionsTests;
 
 using System.Collections.Immutable;
+using Light.GuardClauses.Exceptions;
+using static MooVC.Syntax.SnippetExtensions_Resources;
 
 public sealed class WhenStackIsCalled
 {
@@ -37,5 +39,33 @@ public sealed class WhenStackIsCalled
 
         // Assert
         _ = await Assert.That(result).IsStrictlyEqualTo(snippet);
+    }
+
+    [Test]
+    public async Task GivenNullOptionsThenArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        ImmutableArray<Snippet> snippets = [];
+        Snippet.Options? options = default;
+        string expected = OptionsRequired.Format(nameof(Snippet.Options), nameof(snippets));
+
+        // Act
+        Action act = () => snippets.Stack(options!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(options), expected);
+    }
+
+    [Test]
+    public async Task GivenNullSnippetThenExistingItemExceptionIsThrown()
+    {
+        // Arrange
+        ImmutableArray<Snippet> snippets = [null!];
+
+        // Act
+        Action act = () => snippets.Stack(Snippet.Options.Default);
+
+        // Assert
+        await GuardAssert.Throws<ExistingItemException>(act, nameof(snippets), StackSnippetsRequired);
     }
 }

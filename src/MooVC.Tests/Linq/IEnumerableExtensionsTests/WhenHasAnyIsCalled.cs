@@ -1,7 +1,23 @@
 ﻿namespace MooVC.Linq.IEnumerableExtensionsTests;
 
+using static MooVC.Linq.IEnumerableExtensions_Resources;
+
 public sealed class WhenHasAnyIsCalled
 {
+    [Test]
+    public async Task GivenANullPredicateThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        IEnumerable<int> source = [];
+        Func<int, bool>? predicate = default;
+
+        // Act
+        Action act = () => source.HasAny(predicate!);
+
+        // Assert
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(predicate), HasAnyPredicateRequired);
+    }
+
     [Test]
     public async Task GivenAnEmptySourceAndAPredicateThenANegativeResponseIsReturned()
     {

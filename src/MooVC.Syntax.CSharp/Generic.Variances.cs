@@ -3,9 +3,6 @@ namespace MooVC.Syntax.CSharp
     using Fluentify;
     using Monify;
 
-    /// <summary>
-    /// Represents a generic type-parameter declaration.
-    /// </summary>
     public partial class Generic
     {
         /// <summary>

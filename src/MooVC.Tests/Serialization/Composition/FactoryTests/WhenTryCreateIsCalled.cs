@@ -4,6 +4,7 @@ using System.Globalization;
 using Microsoft.Extensions.Configuration;
 using MooVC.Composition;
 using MooVC.Compression;
+using static MooVC.Serialization.Composition.Factory_Resources;
 using Compression = MooVC.Compression.Configuration.Type;
 
 public sealed class WhenTryCreateIsCalled
@@ -213,11 +214,10 @@ public sealed class WhenTryCreateIsCalled
         var factory = new TestFactory([]);
 
         // Act
-        Func<bool> act = () => factory.TryCreate(configuration!, TestFactory.ExpectedType, out _);
+        Action act = () => factory.TryCreate(configuration!, TestFactory.ExpectedType, out _);
 
         // Assert
-        ArgumentNullException exception = await Assert.That(act).Throws<ArgumentNullException>().And.IsNotNull();
-        _ = await Assert.That(exception.ParamName).IsEqualTo(nameof(configuration));
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(configuration), CreateConfigurationRequired);
     }
 
     [Test]

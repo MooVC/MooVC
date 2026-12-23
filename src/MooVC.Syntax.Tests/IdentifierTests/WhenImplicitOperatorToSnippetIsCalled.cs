@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Syntax.IdentifierTests;
 
+using static MooVC.Syntax.Validation.ObjectExtensions_Resources;
+
 public sealed class WhenImplicitOperatorToSnippetIsCalled
 {
     private const string IdentifierName = "Identifier";
@@ -21,12 +23,13 @@ public sealed class WhenImplicitOperatorToSnippetIsCalled
     public async Task GivenNullSubjectThenArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Identifier? identifier = default;
+        Identifier? from = default;
+        string expected = ConversionSourceRequired.Format(typeof(Identifier), typeof(Snippet));
 
         // Act
-        Func<Snippet> result = () => identifier;
+        Action act = () => _ = (Snippet)from!;
 
         // Assert
-        _ = await Assert.That(result).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(from), expected);
     }
 }

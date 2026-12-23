@@ -1,5 +1,7 @@
 ﻿namespace MooVC.Collections.Generic.CollectionExtensionsTests;
 
+using static MooVC.Collections.Generic.ICollectionExtensions_Resources;
+
 public sealed class WhenAddRangeIsCalled
 {
     [Test]
@@ -55,7 +57,7 @@ public sealed class WhenAddRangeIsCalled
         Action act = () => target!.AddRange(items);
 
         // Assert
-        _ = await Assert.That(act).Throws<ArgumentNullException>();
+        await GuardAssert.Throws<ArgumentNullException>(act, nameof(target), AddRangeTargetRequired);
     }
 
     [Test]

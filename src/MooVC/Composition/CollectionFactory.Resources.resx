@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="CreateConfigurationRequired" xml:space="preserve">
+    <value>Provide the configuration for the requested type.</value>
+  </data>
   <data name="CreateNoSuitableInstanceFound" xml:space="preserve">
     <value>No suitable instances of type `{0}` was found.</value>
   </data>

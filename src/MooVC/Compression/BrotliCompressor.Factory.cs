@@ -1,13 +1,12 @@
 ﻿#if NET6_0_OR_GREATER
 namespace MooVC.Compression
 {
+    using Light.GuardClauses;
     using Microsoft.Extensions.Configuration;
     using MooVC.Composition;
     using MooVC.Compression.Configuration;
+    using static MooVC.Compression.BrotliCompressor_Resources;
 
-    /// <summary>
-    /// Represents a factory for creating instances of <see cref="BrotliCompressor"/>.
-    /// </summary>
     public partial class BrotliCompressor
     {
         /// <summary>
@@ -27,6 +26,8 @@ namespace MooVC.Compression
             {
                 if (type == Brotli)
                 {
+                    _ = configuration.MustNotBeNull(message: CreateConfigurationRequired);
+
                     Options options = configuration.Get<Options>();
                     instance = new BrotliCompressor(options);
 

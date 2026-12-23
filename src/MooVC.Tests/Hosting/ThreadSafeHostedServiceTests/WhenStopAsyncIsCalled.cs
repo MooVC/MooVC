@@ -15,6 +15,32 @@ public sealed class WhenStopAsyncIsCalled
     }
 
     [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenACancelledRequestThenTheServiceStateIsPreserved(bool isStarted)
+    {
+        // Arrange
+        if (isStarted)
+        {
+            await _host.StartAsync(CancellationToken.None);
+        }
+
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+
+        // Act
+        Func<Task> act = () => _host.StopAsync(cancellation.Token);
+
+        // Assert
+        await GuardAssert.ThrowsCancellation(act, cancellation.Token);
+        await _service.Received(isStarted ? 1 : 0).StartAsync(Arg.Any<CancellationToken>());
+        await _service.DidNotReceive().StopAsync(Arg.Any<CancellationToken>());
+
+        await _host.StopAsync(CancellationToken.None);
+        await _service.Received(isStarted ? 1 : 0).StopAsync(CancellationToken.None);
+    }
+
+    [Test]
     public async Task GivenARestartThenTheServiceIsStoppedTheSecondTime()
     {
         // Arrange
