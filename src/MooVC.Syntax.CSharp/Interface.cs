@@ -14,6 +14,21 @@ namespace MooVC.Syntax.CSharp
     /// <summary>
     /// Represents a C# interface declaration model.
     /// </summary>
+    /// <example>
+    /// <code>
+    /// Interface writer = Type.New&lt;Interface&gt;()
+    ///     .Named("IMessageWriter")
+    ///     .WithMethods(method =&gt; method
+    ///         .Named("Write")
+    ///         .Accepts((Name: "Message", Type: typeof(string)))
+    ///         .Returns(Result.Void))
+    ///     .IsPartial(false);
+    /// // public interface IMessageWriter
+    /// // {
+    /// //     void Write(string message);
+    /// // }
+    /// </code>
+    /// </example>
     [AutoInitializeWith(nameof(Undefined))]
     [DebuggerDisplay("{GetDebuggerDisplay(),nq}")]
     [Fluentify]

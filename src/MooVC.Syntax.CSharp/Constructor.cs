@@ -46,7 +46,7 @@ namespace MooVC.Syntax.CSharp
         public ImmutableArray<Attribute> Attributes { get; internal set; } = ImmutableArray<Attribute>.Empty;
 
         /// <summary>
-        /// Gets the arguments associated with the Base.
+        /// Gets the initializer arguments passed to a case constructor for a union or to the base constructor for other types.
         /// </summary>
         /// <value>The arguments.</value>
         public ImmutableArray<Snippet> Arguments { get; internal set; } = ImmutableArray<Snippet>.Empty;
@@ -140,7 +140,7 @@ namespace MooVC.Syntax.CSharp
             _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Constructor)));
             _ = type.MustNotBeNull(message: ToStringTypeRequired.Format(nameof(Type), nameof(Constructor)));
 
-            return ToSnippet(type.Declaration.Name, options);
+            return ToSnippet(type.Declaration.Name, options, isUnion: type is Union);
         }
 
         /// <summary>
@@ -183,7 +183,7 @@ namespace MooVC.Syntax.CSharp
                 .Prepend(options, attributes);
         }
 
-        private string ToSnippet(Name name, Type.Options options)
+        private string ToSnippet(Name name, Type.Options options, bool isUnion = false)
         {
             if (IsUndefined)
             {
@@ -198,9 +198,9 @@ namespace MooVC.Syntax.CSharp
                 const string Separator = ", ";
 
                 string arguments = Separator.Combine(Arguments, argument => argument);
-                string @base = string.Concat(snippets.Whitespace, $": base({arguments})");
+                string initializer = isUnion ? "this" : "base";
 
-                signature = signature.Append(options, @base);
+                signature = signature.Append(options, $"{snippets.Whitespace}: {initializer}({arguments})");
             }
 
             return Body.Block(snippets, signature);

@@ -14,6 +14,24 @@ namespace MooVC.Syntax.CSharp
     /// <summary>
     /// Represents a C# class declaration model.
     /// </summary>
+    /// <example>
+    /// <code>
+    /// Class customer = Type.New&lt;Class&gt;()
+    ///     .Named("Customer")
+    ///     .WithParameters((Name: "Name", Type: typeof(string)))
+    ///     .WithProperties(property =&gt; property
+    ///         .Named("Name")
+    ///         .OfType(typeof(string))
+    ///         .WithBehaviours(accessors =&gt; accessors
+    ///             .WithGet("name;")
+    ///             .WithSet(setter =&gt; setter.WithMode(Property.Methods.Setter.Modes.ReadOnly))))
+    ///     .IsPartial(false);
+    /// // public sealed class Customer(string name)
+    /// // {
+    /// //     public string Name =&gt; name;
+    /// // }
+    /// </code>
+    /// </example>
     [AutoInitializeWith(nameof(Undefined))]
     [DebuggerDisplay("{GetDebuggerDisplay(),nq}")]
     [Fluentify]

@@ -227,6 +227,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Unary.Resources.resx</DependentUpon>
     </Compile>
+    <Compile Update="Union.Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Union.Resources.resx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Update="Aliases.Resources.resx">
@@ -388,6 +393,10 @@
     <EmbeddedResource Update="Unary.Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Unary.Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Union.Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Union.Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
 </Project>

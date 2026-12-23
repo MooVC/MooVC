@@ -217,5 +217,30 @@ namespace MooVC.Syntax.CSharp
         /// <param name="options">The options.</param>
         /// <returns>The snippet.</returns>
         protected abstract Snippet PerformToSnippet(Options options);
+
+        /// <summary>
+        /// Renders the members of a concrete type in the standard order, followed by its nested types.
+        /// </summary>
+        /// <param name="options">The formatting options for the type.</param>
+        /// <param name="constructors">The constructors declared by the type.</param>
+        /// <param name="fields">The fields declared by the type.</param>
+        /// <returns>The combined member declarations without the enclosing braces.</returns>
+        private protected Snippet RenderMembers(Options options, ImmutableArray<Constructor> constructors, ImmutableArray<Field> fields)
+        {
+            var members = new Snippet[]
+            {
+                fields.ToSnippet(options),
+                constructors.ToSnippet(options, this),
+                Events.ToSnippet(options),
+                Properties.ToSnippet(options),
+                Indexers.ToSnippet(options),
+                Operators.ToSnippet(options, this),
+                Methods.ToSnippet(options),
+            };
+
+            IEnumerable<Snippet> types = Types.Select(type => type.ToSnippet(options));
+
+            return Snippet.Blank.Combine(options, members.Concat(types).ToArray());
+        }
     }
 }

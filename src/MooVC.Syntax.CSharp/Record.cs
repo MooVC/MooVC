@@ -8,6 +8,17 @@ namespace MooVC.Syntax.CSharp
     /// <summary>
     /// Represents a C# record declaration model.
     /// </summary>
+    /// <example>
+    /// <code>
+    /// Record book = Type.New&lt;Record&gt;()
+    ///     .Named("Book")
+    ///     .WithParameters(
+    ///         (Name: "Title", Type: typeof(string)),
+    ///         (Name: "Year", Type: typeof(int)))
+    ///     .IsPartial(false);
+    /// // public sealed record Book(string Title, int Year);
+    /// </code>
+    /// </example>
     [AutoInitializeWith(nameof(Undefined))]
     [DebuggerDisplay("{GetDebuggerDisplay(),nq}")]
     [Fluentify]

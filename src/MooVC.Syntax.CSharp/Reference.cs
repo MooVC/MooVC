@@ -158,16 +158,7 @@ namespace MooVC.Syntax.CSharp
             Snippet signature = GetSignature(options);
 
             var attributes = Attributes.ToSnippet(options);
-            var constructors = Constructors.ToSnippet(options, this);
-            var events = Events.ToSnippet(options);
-            var fields = Fields.ToSnippet(options);
-            var indexers = Indexers.ToSnippet(options);
-            var operators = Operators.ToSnippet(options, this);
-            var properties = Properties.ToSnippet(options);
-            var methods = Methods.ToSnippet(options);
-            var elements = new Snippet[] { fields, constructors, events, properties, indexers, operators, methods };
-            IEnumerable<Snippet> types = Types.Select(type => type.ToSnippet(options));
-            Snippet body = Snippet.Blank.Combine(options, elements.Concat(types).ToArray());
+            Snippet body = RenderMembers(options, Constructors, Fields);
 
             return Merge(attributes, body, options, signature);
         }

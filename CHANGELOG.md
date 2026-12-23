@@ -8,6 +8,7 @@ and followed [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Added
 
+- Added C# 15 union declarations to [MooVC.Syntax.CSharp](https://github.com/MooVC/MooVC/tree/master/src/MooVC.Syntax.CSharp), including generic cases, interfaces, and custom members.
 - Added localized guard messages.
 - Added validation for required arguments, stream capabilities, and timeout ranges at public entry points.
 
@@ -24,6 +25,8 @@ and followed [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Honored pre-canceled tokens even when returning a cached resource and prevented canceled initialization requests from releasing another caller's lock.
 - Rejected page offsets that would cause integer overflow and safely handled extraction counts larger than the collection size.
 - Reported the offending parameter for invalid compression levels.
+- Preserved generic arguments and nullable value types when converting CLR types to C# symbols.
+- Allowed static properties and events in C# syntax validation.
 
 # [10.1.2] - 2026-12-10
 

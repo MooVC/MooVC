@@ -21,8 +21,8 @@ namespace MooVC.Syntax.CSharp
     /// </summary>
     /// <remarks>
     /// Implicit conversions create an instance from CLR type metadata, a qualification, or
-    /// <c>(Moniker Name, Qualifier Qualifier)</c> tuple. CLR metadata records array and nullable shape in addition to
-    /// the qualified name, while tuple input supplies only the name and qualifier.
+    /// <c>(Moniker Name, Qualifier Qualifier)</c> tuple. CLR metadata supplies the qualified name, constructed
+    /// generic arguments, and array and nullable modifiers. Tuple input supplies only the name and qualifier.
     /// </remarks>
     [AutoInitializeWith(nameof(Undefined))]
     [DebuggerDisplay("{GetDebuggerDisplay(),nq}")]
@@ -111,10 +111,17 @@ namespace MooVC.Syntax.CSharp
         {
             _ = type.MustNotBeNullForConversionTo(typeof(Symbol));
 
-            return new Symbol()
+            CType underlying = Nullable.GetUnderlyingType(type);
+            CType element = underlying ?? (type.IsArray ? type.GetElementType() : type);
+
+            var symbol = new Symbol()
                 .IsArray(type.IsArray)
-                .IsNullable(Nullable.GetUnderlyingType(type) is object)
-                .Named(type);
+                .IsNullable(underlying is object)
+                .Named(element);
+
+            return element.IsConstructedGenericType
+                ? symbol.WithArguments(element.GetGenericArguments().Select(argument => (Symbol)argument).ToArray())
+                : symbol;
         }
 
         /// <summary>

@@ -18,6 +18,19 @@ namespace MooVC.Syntax.CSharp
     /// <summary>
     /// Represents a C# struct declaration model.
     /// </summary>
+    /// <example>
+    /// <code>
+    /// Struct distance = Type.New&lt;Struct&gt;()
+    ///     .Named("Distance")
+    ///     .WithBehavior(Struct.Kinds.ReadOnly)
+    ///     .WithProperties((Name: "Meters", Type: typeof(double)))
+    ///     .IsPartial(false);
+    /// // public readonly struct Distance
+    /// // {
+    /// //     public double Meters { get; init; }
+    /// // }
+    /// </code>
+    /// </example>
     [AutoInitializeWith(nameof(Undefined))]
     [DebuggerDisplay("{GetDebuggerDisplay(),nq}")]
     [Fluentify]
@@ -118,16 +131,7 @@ namespace MooVC.Syntax.CSharp
             Snippet signature = GetSignature(options);
 
             var attributes = Attributes.ToSnippet(options);
-            var constructors = Constructors.ToSnippet(options, this);
-            var events = Events.ToSnippet(options);
-            var fields = Fields.ToSnippet(options);
-            var indexers = Indexers.ToSnippet(options);
-            var operators = Operators.ToSnippet(options, this);
-            var properties = Properties.ToSnippet(options);
-            var methods = Methods.ToSnippet(options);
-            var elements = new Snippet[] { fields, constructors, events, properties, indexers, operators, methods };
-            IEnumerable<Snippet> types = Types.Select(type => type.ToSnippet(options));
-            Snippet body = Snippet.Blank.Combine(options, elements.Concat(types).ToArray());
+            Snippet body = RenderMembers(options, Constructors, Fields);
 
             return body
                 .Block(options, signature)
