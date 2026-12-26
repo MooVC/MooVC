@@ -12,6 +12,7 @@ on:
       - hotfix/*
     paths:
       - '.github/workflows/**'
+      - 'README.md'
       - 'build/**'
       - 'src/**'
   schedule:

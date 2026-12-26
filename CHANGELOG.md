@@ -4,11 +4,12 @@ We recorded all notable changes to [MooVC](https://github.com/MooVC/MooVC) in th
 We used the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format
 and followed [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-# [Unreleased]
+# [11.0.0] - 2026-12-26
 
 ## Added
 
 - Added C# 15 union declarations to [MooVC.Syntax.CSharp](https://github.com/MooVC/MooVC/tree/master/src/MooVC.Syntax.CSharp), including generic cases, interfaces, and custom members.
+- Added tested README examples for C# generation, project files, and Roslyn incremental source generators.
 - Added localized guard messages.
 - Added validation for required arguments, stream capabilities, and timeout ranges at public entry points.
 
