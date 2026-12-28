@@ -165,7 +165,7 @@ namespace MooVC.Syntax.CSharp
 
         private Snippet GetSignature(Options options)
         {
-            var clauses = Declaration.Arguments.ToSnippet(parameter => parameter.ToSnippet(options), options);
+            var clauses = Declaration.Arguments.ToSnippet(options);
             string extensibility = Extensibility;
             Snippet inheritance = GetInheritance(options);
             string name = Declaration;

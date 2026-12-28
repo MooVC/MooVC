@@ -11,6 +11,31 @@ public sealed class WhenToSnippetIsCalled
     private const string TypeName = "Widget";
 
     [Test]
+    public async Task GivenMultipleGenericConstraintsThenSeparateWhereClausesAreRendered()
+    {
+        // Arrange
+        var subject = new TestReference
+        {
+            Declaration = ((Declaration)TypeName).WithArguments(
+                Generic.Undefined.Named("TSource").WithConstraints(Constraint.Unspecified.WithNature(Natures.Class)),
+                Generic.Undefined.Named("TResult").WithConstraints(Constraint.Unspecified.WithNature(Natures.Struct))),
+        };
+        string expected = $$"""
+            public sealed partial widget {{TypeName}}<TSource, TResult>
+                where TSource : class
+                where TResult : struct
+            {
+            }
+            """;
+
+        // Act
+        string result = subject.ToSnippet(Type.Options.Default);
+
+        // Assert
+        _ = await Assert.That(result).IsEqualTo(expected);
+    }
+
+    [Test]
     public async Task GivenMultipleInterfacesAndBaseThenReturnsSignatureWithBaseBeforeInterfaces()
     {
         // Arrange

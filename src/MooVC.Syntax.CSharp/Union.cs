@@ -132,7 +132,7 @@ namespace MooVC.Syntax.CSharp
                     yield break;
                 }
 
-                var options = Qualification.Options.Default.WithFormat(Qualification.Options.Formats.Full);
+                Qualification.Options options = Qualification.Options.Default.WithFormat(Qualification.Options.Formats.Full);
 
                 if (Cases.Select(symbol => RenderCase(symbol, options)).Distinct().Count() != Cases.Length)
                 {
@@ -258,13 +258,9 @@ namespace MooVC.Syntax.CSharp
                     result = result.Append(options, Snippet.From(options, $": {interfaces}").Shift(options));
                 }
 
-                foreach (Generic argument in Declaration.Arguments.Where(item => !item.Constraints.IsDefaultOrEmpty))
-                {
-                    string constraints = Separator.Combine(argument.Constraints, constraint => constraint.ToSnippet(options));
-                    result = result.Append(options, Snippet.From(options, $"where {argument.Name} : {constraints}").Shift(options));
-                }
+                var clauses = Declaration.Arguments.ToSnippet(options);
 
-                return result;
+                return clauses.IsEmpty ? result : result.Append(options, clauses.Shift(options));
             }
         }
 

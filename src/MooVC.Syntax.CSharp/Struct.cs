@@ -141,7 +141,7 @@ namespace MooVC.Syntax.CSharp
         private Snippet GetSignature(Options options)
         {
             Behavior.ToString(out string left, out string right);
-            var clauses = Declaration.Arguments.ToSnippet(parameter => parameter.ToSnippet(options), options);
+            var clauses = Declaration.Arguments.ToSnippet(options);
             string partial = IsPartial.Partial();
             string name = Declaration;
             var parameters = Parameters.ToSnippet(Parameter.Options.Pascal);

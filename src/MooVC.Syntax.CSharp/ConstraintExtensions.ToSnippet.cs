@@ -1,31 +1,26 @@
 namespace MooVC.Syntax.CSharp
 {
     using System.Collections.Immutable;
-    using System.Linq;
+    using MooVC.Syntax.Formatting;
 
     /// <summary>
     /// Provides snippet conversion helpers for <see cref="Constraint"/> values.
     /// </summary>
     public static partial class ConstraintExtensions
     {
+        private const string Separator = ", ";
+
         /// <summary>
-        /// Creates a snippet representation of the C# generic syntax.
+        /// Renders the comma-separated constraints for one type parameter.
         /// </summary>
         /// <param name="constraints">The constraints.</param>
         /// <param name="options">The options.</param>
         /// <returns>The generated snippet.</returns>
-        internal static Snippet ToSnippet(this ImmutableArray<Constraint> constraints, Snippet.Options options)
+        internal static Snippet ToSnippet(this ImmutableArray<Constraint> constraints, Qualification.Options options)
         {
-            if (constraints.IsDefaultOrEmpty)
-            {
-                return Snippet.Empty;
-            }
+            string snippet = Separator.Combine(constraints, constraint => constraint.ToSnippet(options));
 
-            string[] clauses = constraints
-                .Select(constraint => constraint.ToString())
-                .ToArray();
-
-            return Snippet.From(options, clauses);
+            return Snippet.From(options, snippet);
         }
     }
 }

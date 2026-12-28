@@ -146,16 +146,11 @@ namespace MooVC.Syntax.CSharp
         {
             _ = options.MustNotBeNull(message: ToSnippetOptionsRequired.Format(typeof(Generic)));
 
-            if (Constraints.IsDefaultOrEmpty)
-            {
-                return Snippet.Empty;
-            }
+            var constraints = Constraints.ToSnippet(options);
 
-            string[] clauses = Constraints
-                .Select(constraint => $"where {Name} : {constraint.ToSnippet(options)}")
-                .ToArray();
-
-            return Snippet.From(options, clauses);
+            return constraints.IsEmpty
+                ? Snippet.Empty
+                : Snippet.From(options, $"where {Name} : {constraints}");
         }
 
         /// <summary>

@@ -78,11 +78,7 @@ namespace MooVC.Syntax.CSharp
         private Snippet GetSignature(Options options)
         {
             var attributes = Attributes.ToSnippet(options);
-
-            Snippet clauses = Declaration.Arguments.IsDefaultOrEmpty
-                ? Snippet.Empty
-                : Snippet.Empty.Combine(options, Declaration.Arguments.Select(parameter => parameter.ToSnippet(options)).ToArray());
-
+            var clauses = Declaration.Arguments.ToSnippet(options);
             string name = Declaration.ToSnippet(options, parameter => parameter.ToVariantName());
             string partial = IsPartial.Partial();
             string scope = Scope;

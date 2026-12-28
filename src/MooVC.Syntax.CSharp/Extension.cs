@@ -134,7 +134,7 @@ namespace MooVC.Syntax.CSharp
             var arguments = Arguments.ToSnippet(Generic.Names, options);
             string generics = arguments.IsEmpty ? string.Empty : $"<{arguments}>";
             var signature = Snippet.From(options, $"extension{generics}({receiver})");
-            Snippet clauses = Snippet.Empty.Combine(options, Arguments.Select(argument => argument.ToSnippet(options)).ToArray());
+            var clauses = Arguments.ToSnippet(options);
 
             if (!clauses.IsEmpty)
             {

@@ -94,6 +94,32 @@ public sealed class WhenToSnippetIsCalled
     }
 
     [Test]
+    public async Task GivenConstrainedAndUnconstrainedParametersThenEachWhereClauseIsOnItsOwnLine()
+    {
+        // Arrange
+        Declaration declaration = ((Declaration)MethodTestsData.DefaultName).WithArguments(
+            Generic.Undefined.Named("TInput").WithConstraints(Constraint.Unspecified.WithNature(Natures.Class).WithNew(New.Required)),
+            Generic.Undefined.Named("TContext"),
+            Generic.Undefined.Named("TResult").WithConstraints(Constraint.Unspecified.WithNature(Natures.Struct)));
+        Method subject = MethodTestsData.Create(name: declaration, body: Snippet.From("return value.ToString();"));
+
+        // Act
+        string representation = subject.ToSnippet(Method.Options.Default);
+
+        // Assert
+        const string Expected = """
+            public string Perform<TInput, TContext, TResult>(int value)
+                where TInput : class, new()
+                where TResult : struct
+            {
+                return value.ToString();
+            }
+            """;
+
+        _ = await Assert.That(representation).IsEqualTo(Expected);
+    }
+
+    [Test]
     public async Task GivenGenericConstraintsThenWhereClauseIsIncluded()
     {
         // Arrange

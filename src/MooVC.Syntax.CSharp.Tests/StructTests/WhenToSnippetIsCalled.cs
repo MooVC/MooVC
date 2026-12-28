@@ -13,14 +13,38 @@ public sealed class WhenToSnippetIsCalled
     public async Task GivenImplementedInterfacesThenQualifiedNamesFollowTheDeclaration()
     {
         // Arrange
-        var subject = StructTestsData.Create().Implements(Symbol.Undefined.Named("Example.IComponent"), Symbol.Undefined.Named("Example.IPayload"));
-        var options = Type.Options.Default.WithQualifications(qualifications => qualifications.WithFormat(Qualification.Options.Formats.Global));
+        Struct subject = StructTestsData.Create().Implements(Symbol.Undefined.Named("Example.IComponent"), Symbol.Undefined.Named("Example.IPayload"));
+        Type.Options options = Type.Options.Default.WithQualifications(qualifications => qualifications.WithFormat(Qualification.Options.Formats.Global));
 
         // Act
         string result = subject.ToSnippet(options);
 
         // Assert
         _ = await Assert.That(result).Contains(": global::Example.IComponent, global::Example.IPayload");
+    }
+
+    [Test]
+    public async Task GivenMultipleGenericConstraintsThenSeparateWhereClausesAreRendered()
+    {
+        // Arrange
+        Declaration declaration = ((Declaration)StructName).WithArguments(
+            Generic.Undefined.Named("TSource").WithConstraints(Constraint.Unspecified.WithNature(Natures.Class)),
+            Generic.Undefined.Named("TResult").WithConstraints(Constraint.Unspecified.WithNature(Natures.Struct)));
+        Struct subject = StructTestsData.Create(name: declaration);
+        string expected = $$"""
+            public struct {{StructName}}<TSource, TResult>
+
+                where TSource : class
+                where TResult : struct
+            {
+            }
+            """;
+
+        // Act
+        string result = subject.ToSnippet(Type.Options.Default);
+
+        // Assert
+        _ = await Assert.That(result).IsEqualTo(expected);
     }
 
     [Test]
