@@ -2,7 +2,6 @@ namespace MooVC.Syntax.CSharp
 {
     using System.Collections.Immutable;
     using System.Linq;
-    using MooVC.Syntax.Formatting;
 
     /// <summary>
     /// Provides snippet conversion helpers for <see cref="Parameter"/> values.
@@ -29,7 +28,10 @@ namespace MooVC.Syntax.CSharp
                 .ThenByDescending(parameter => parameter.Default.IsEmpty)
                 .ToImmutableArray();
 
-            string snippet = Separator.Combine(ordered, parameter => parameter.ToSnippet(options));
+            // Preserve the leading line break before a conditional attribute on the first parameter.
+            string snippet = string.Join(Separator, ordered
+                .Select(parameter => parameter.ToSnippet(options).ToString())
+                .Where(parameter => !string.IsNullOrWhiteSpace(parameter)));
 
             return Snippet.From(options, snippet);
         }

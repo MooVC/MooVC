@@ -60,6 +60,20 @@ public sealed class WhenValidateIsCalled
     }
 
     [Test]
+    public async Task GivenAMultilineConditionThenValidationFails()
+    {
+        // Arrange
+        Attribute subject = AttributeTestsData.Create().WithCondition(Snippet.From("DEBUG", "#endif"));
+
+        // Act
+        ValidationResult[] results = [.. subject.Validate(new(subject))];
+
+        // Assert
+        _ = await Assert.That(results).HasSingleItem();
+        _ = await Assert.That(results[0].MemberNames).Contains(nameof(Attribute.Condition));
+    }
+
+    [Test]
     public async Task GivenUnspecifiedAttributeThenNoValidationErrorsReturned()
     {
         // Arrange

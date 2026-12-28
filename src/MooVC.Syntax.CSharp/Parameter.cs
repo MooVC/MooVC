@@ -219,11 +219,18 @@ namespace MooVC.Syntax.CSharp
         {
             const string separator = " ";
 
-            string attributes = Attributes.ToSnippet(options);
+            var attributes = Attributes.ToSnippet(options);
             string @default = GetDefault();
             string modifier = Modifier;
             string name = Name.IsUnnamed ? fallbackName : Name.ToSnippet(options).ToString();
             Snippet type = Type.IsUndefined ? fallbackType : Type.ToSnippet(options);
+
+            if (attributes.IsMultiLine)
+            {
+                string declaration = separator.Combine(modifier, type, name, @default);
+
+                return Snippet.Blank.Append(options, attributes, Snippet.From(options, declaration));
+            }
 
             return separator.Combine(attributes, modifier, type, name, @default);
         }

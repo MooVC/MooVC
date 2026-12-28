@@ -25,6 +25,20 @@ public sealed class WhenValidateIsCalled
     }
 
     [Test]
+    public async Task GivenAMultilineWarningThenValidationFails()
+    {
+        // Arrange
+        Constructor subject = ConstructorTestsData.Create().SuppressWarnings(Snippet.From("CS8604", "CS8625"));
+
+        // Act
+        ValidationResult[] results = [.. subject.Validate(new(subject))];
+
+        // Assert
+        _ = await Assert.That(results).HasSingleItem();
+        _ = await Assert.That(results[0].MemberNames).Contains(nameof(Constructor.SuppressedWarnings));
+    }
+
+    [Test]
     public async Task GivenUndefinedThenNoValidationErrorsReturned()
     {
         // Arrange

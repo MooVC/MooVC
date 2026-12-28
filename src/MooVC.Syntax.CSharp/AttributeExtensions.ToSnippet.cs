@@ -24,21 +24,29 @@ namespace MooVC.Syntax.CSharp
                 return Snippet.Empty;
             }
 
-            IEnumerable<Snippet> renderings = attributes
-                .OrderBy(attribute => attribute.Name)
-                .Select(attribute => attribute.ToSnippet(options));
+            IEnumerable<Attribute> ordered = attributes.OrderBy(attribute => attribute.Name);
 
-            if (options.Format.IsSeparate)
+            if (options.Format.IsInline && attributes.All(attribute => attribute.Condition.IsEmpty))
             {
-                return renderings
-                    .Select(attribute => Snippet.From($"[{attribute[0]}]"))
-                    .ToImmutableArray()
-                    .Stack(options);
+                string content = string.Join(Separator, ordered.Select(attribute => attribute.ToSnippet(options).ToString()));
+
+                return Snippet.From(options, $"[{content}]");
             }
 
-            string content = string.Join(Separator, renderings.Select(attribute => attribute[0]));
+            Snippet[] declarations = ordered
+                .Select(attribute => RenderDeclaration(attribute, options))
+                .ToArray();
 
-            return Snippet.From(options, $"[{content}]");
+            return Snippet.Empty.Combine(options, declarations);
+        }
+
+        private static Snippet RenderDeclaration(Attribute attribute, Attribute.Options options)
+        {
+            string declaration = $"[{attribute.ToSnippet(options)}]";
+
+            return attribute.Condition.IsEmpty
+                ? Snippet.From(options, declaration)
+                : Snippet.From(options, $"#if {attribute.Condition}", declaration, "#endif");
         }
     }
 }

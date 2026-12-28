@@ -4,6 +4,13 @@ We recorded all notable changes to [MooVC](https://github.com/MooVC/MooVC) in th
 We used the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format
 and followed [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+# [11.0.3] - 2026-12-28
+
+## Added
+
+- Choose `this(...)`, `base(...)` or no initializer for a constructor, including calls with no arguments. Existing constructors keep their automatic initializer selection.
+- Apply conditional compilation to individual attributes and scope warning suppression to a constructor in `MooVC.Syntax.CSharp`.
+
 # [11.0.2] - 2026-12-28
 
 ## Fixed

@@ -94,6 +94,53 @@ public sealed class WhenToSnippetIsCalled
     }
 
     [Test]
+    public async Task GivenConditionalAndUnconditionalAttributesThenOnlyTheConditionalAttributeIsGuarded()
+    {
+        // Arrange
+        Attribute marker = Symbol.Undefined.Named("MarkerAttribute");
+        Method subject = MethodTestsData.Create(body: Snippet.Empty)
+            .AttributedWith(typeof(ObsoleteAttribute), marker.WithCondition("DEBUG && TRACE"));
+
+        // Act
+        string result = subject.ToSnippet(Method.Options.Default);
+
+        // Assert
+        const string Expected = """
+            #if DEBUG && TRACE
+            [Marker]
+            #endif
+            [Obsolete]
+            public string Perform(int value);
+            """;
+
+        _ = await Assert.That(result).IsEqualTo(Expected);
+    }
+
+    [Test]
+    public async Task GivenConditionalParameterAttributeThenDirectivesStartOnSeparateLines()
+    {
+        // Arrange
+        Attribute marker = Symbol.Undefined.Named("MarkerAttribute");
+        Parameter parameter = Parameter.Undefined.Named("Value").OfType(typeof(int))
+            .AttributedWith(marker.WithCondition("DEBUG"));
+        Method subject = MethodTestsData.Create(parameters: [parameter], body: Snippet.Empty);
+
+        // Act
+        string result = subject.ToSnippet(Method.Options.Default);
+
+        // Assert
+        const string Expected = """
+            public string Perform(
+            #if DEBUG
+            [Marker]
+            #endif
+            int value);
+            """;
+
+        _ = await Assert.That(result).IsEqualTo(Expected);
+    }
+
+    [Test]
     public async Task GivenConstrainedAndUnconstrainedParametersThenEachWhereClauseIsOnItsOwnLine()
     {
         // Arrange

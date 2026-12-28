@@ -191,7 +191,7 @@ namespace MooVC.Syntax.CSharp
                         yield return new ValidationResult(ValidateConstructorParametersInvalid, new[] { nameof(Constructors) });
                     }
 
-                    if (constructor.Arguments.IsDefaultOrEmpty)
+                    if (!constructor.ResolveInitializer(isUnion: true).IsThis)
                     {
                         yield return new ValidationResult(ValidateConstructorInitializerRequired, new[] { nameof(Constructors) });
                     }

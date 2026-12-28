@@ -54,6 +54,12 @@ namespace MooVC.Syntax.CSharp
         public ImmutableArray<Argument> Arguments { get; internal set; } = ImmutableArray<Argument>.Empty;
 
         /// <summary>
+        /// Gets the optional preprocessor condition for this attribute in a declaration.
+        /// </summary>
+        /// <value>A single-line expression without <c>#if</c>, or an empty snippet for an unconditional attribute.</value>
+        public Snippet Condition { get; internal set; } = Snippet.Empty;
+
+        /// <summary>
         /// Gets a value indicating whether the Attribute is unspecified.
         /// </summary>
         /// <value>A value indicating whether the Attribute is unspecified.</value>
@@ -197,6 +203,7 @@ namespace MooVC.Syntax.CSharp
 
             return validationContext
                 .IncludeIf(!Arguments.IsDefaultOrEmpty, nameof(Arguments), argument => !argument.IsUndefined, Arguments)
+                .AndIf(!Condition.IsEmpty, nameof(Condition), condition => condition.IsSingleLine && !string.IsNullOrWhiteSpace(condition), Condition)
                 .And(nameof(Name), _ => !Name.IsUndefined, Name)
                 .Results;
         }
@@ -230,6 +237,7 @@ namespace MooVC.Syntax.CSharp
         {
             return $"{nameof(Attribute)} {{ " +
                 $"{nameof(Arguments)} = `{DebuggerDisplayFormatter.Format(Arguments)}`, " +
+                $"{nameof(Condition)} = `{DebuggerDisplayFormatter.Format(Condition)}`, " +
                 $"{nameof(IsUnspecified)} = `{DebuggerDisplayFormatter.Format(IsUnspecified)}`, " +
                 $"{nameof(Name)} = `{DebuggerDisplayFormatter.Format(Name)}`, " +
                 $"{nameof(Target)} = `{DebuggerDisplayFormatter.Format(Target)}` }}";

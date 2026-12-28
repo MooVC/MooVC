@@ -60,6 +60,40 @@ public sealed partial class WhenValidateIsCalled
     }
 
     [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenArgumentsWithoutThisDelegationThenValidationErrorIsReturned(bool useBase)
+    {
+        // Arrange
+        Constructor.Initializers initializer = useBase ? Constructor.Initializers.Base : Constructor.Initializers.None;
+        Constructor constructor = CreateTwoParameterConstructor()
+            .WithArguments("first + second")
+            .WithInitializer(initializer);
+        Union subject = Create().WithConstructors(constructor);
+
+        // Act
+        ValidationResult[] results = [.. subject.Validate(new(subject))];
+
+        // Assert
+        await AssertError(results, nameof(Union.Constructors), ValidateConstructorInitializerRequired);
+    }
+
+    [Test]
+    public async Task GivenExplicitDelegationToAParameterlessConstructorThenNoValidationErrorsAreReturned()
+    {
+        // Arrange
+        Union subject = Create().WithConstructors(
+            Constructor.Undefined.WithArguments("1"),
+            CreateTwoParameterConstructor().WithInitializer(Constructor.Initializers.This));
+
+        // Act
+        IEnumerable<ValidationResult> results = subject.Validate(new(subject));
+
+        // Assert
+        _ = await Assert.That(results).IsEmpty();
+    }
+
+    [Test]
     public async Task GivenFieldLikeInstanceEventThenValidationErrorIsReturned()
     {
         // Arrange

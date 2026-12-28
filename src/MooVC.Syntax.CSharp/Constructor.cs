@@ -39,14 +39,14 @@ namespace MooVC.Syntax.CSharp
         }
 
         /// <summary>
-        /// Gets the attributes associated with the Property.
+        /// Gets the attributes applied to the constructor.
         /// </summary>
         /// <value>The attributes.</value>
         [Descriptor("AttributedWith")]
         public ImmutableArray<Attribute> Attributes { get; internal set; } = ImmutableArray<Attribute>.Empty;
 
         /// <summary>
-        /// Gets the initializer arguments passed to a case constructor for a union or to the base constructor for other types.
+        /// Gets the arguments passed to the constructor selected by <see cref="Initializer"/>.
         /// </summary>
         /// <value>The arguments.</value>
         public ImmutableArray<Snippet> Arguments { get; internal set; } = ImmutableArray<Snippet>.Empty;
@@ -62,6 +62,12 @@ namespace MooVC.Syntax.CSharp
         /// </summary>
         /// <value>The extensibility.</value>
         public Modifiers Extensibility { get; internal set; } = Modifiers.Implicit;
+
+        /// <summary>
+        /// Gets the constructor initializer to render before the body.
+        /// </summary>
+        /// <value>The initializer, defaulting to <see cref="Initializers.Automatic"/>.</value>
+        public Initializers Initializer { get; internal set; } = Initializers.Automatic;
 
         /// <summary>
         /// Gets a value indicating whether the Constructor is undefined.
@@ -81,6 +87,13 @@ namespace MooVC.Syntax.CSharp
         /// </summary>
         /// <value>The scope.</value>
         public Scopes Scope { get; internal set; } = Scopes.Public;
+
+        /// <summary>
+        /// Gets the warning identifiers to disable for this constructor, including its attributes and initializer.
+        /// </summary>
+        /// <value>Warning identifiers to restore immediately after the declaration.</value>
+        [Descriptor("SuppressWarnings")]
+        public ImmutableArray<Snippet> SuppressedWarnings { get; internal set; } = ImmutableArray<Snippet>.Empty;
 
         /// <summary>
         /// Defines an implicit conversion from <see cref="Constructor" /> to <see cref="string" />.
@@ -160,12 +173,29 @@ namespace MooVC.Syntax.CSharp
 
             return validationContext
                 .IncludeIf(!Parameters.IsDefaultOrEmpty, nameof(Parameters), parameter => !parameter.IsUndefined, Parameters)
+                .AndIf(!Attributes.IsDefaultOrEmpty, nameof(Attributes), attribute => !attribute.IsUnspecified, Attributes)
+                .AndIf(!SuppressedWarnings.IsDefaultOrEmpty, nameof(SuppressedWarnings), warning => warning.IsSingleLine && !string.IsNullOrWhiteSpace(warning), SuppressedWarnings)
                 .Results;
         }
 
         IEnumerator IEnumerable.GetEnumerator()
         {
             return GetEnumerator();
+        }
+
+        internal Initializers ResolveInitializer(bool isUnion)
+        {
+            if (!Initializer.IsAutomatic)
+            {
+                return Initializer;
+            }
+
+            if (Arguments.IsDefaultOrEmpty)
+            {
+                return Initializers.None;
+            }
+
+            return isUnion ? Initializers.This : Initializers.Base;
         }
 
         private Snippet GetSignature(Name name, Type.Options options)
@@ -192,18 +222,30 @@ namespace MooVC.Syntax.CSharp
 
             Snippet signature = GetSignature(name, options);
             Snippet.Options snippets = FormatBlockStyle(options);
+            Initializers initializer = ResolveInitializer(isUnion);
 
-            if (!Arguments.IsDefaultOrEmpty)
+            if (!initializer.IsNone)
             {
                 const string Separator = ", ";
 
                 string arguments = Separator.Combine(Arguments, argument => argument);
-                string initializer = isUnion ? "this" : "base";
-
                 signature = signature.Append(options, $"{snippets.Whitespace}: {initializer}({arguments})");
             }
 
-            return Body.Block(snippets, signature);
+            Snippet declaration = Body.Block(snippets, signature);
+
+            string warnings = ", ".Combine(SuppressedWarnings, warning => warning);
+
+            if (warnings.Length == 0)
+            {
+                return declaration;
+            }
+
+            return Snippet.Blank.Combine(
+                options,
+                Snippet.From(options, $"#pragma warning disable {warnings}"),
+                declaration,
+                Snippet.From(options, $"#pragma warning restore {warnings}"));
         }
 
         private Snippet.Options FormatBlockStyle(Snippet.Options options)
@@ -224,9 +266,11 @@ namespace MooVC.Syntax.CSharp
                 $"{nameof(Arguments)} = `{DebuggerDisplayFormatter.Format(Arguments)}`, " +
                 $"{nameof(Body)} = `{DebuggerDisplayFormatter.Format(Body)}`, " +
                 $"{nameof(Extensibility)} = `{DebuggerDisplayFormatter.Format(Extensibility)}`, " +
+                $"{nameof(Initializer)} = `{DebuggerDisplayFormatter.Format(Initializer)}`, " +
                 $"{nameof(IsUndefined)} = `{DebuggerDisplayFormatter.Format(IsUndefined)}`, " +
                 $"{nameof(Parameters)} = `{DebuggerDisplayFormatter.Format(Parameters)}`, " +
-                $"{nameof(Scope)} = `{DebuggerDisplayFormatter.Format(Scope)}` }}";
+                $"{nameof(Scope)} = `{DebuggerDisplayFormatter.Format(Scope)}`, " +
+                $"{nameof(SuppressedWarnings)} = `{DebuggerDisplayFormatter.Format(SuppressedWarnings)}` }}";
         }
     }
 }
