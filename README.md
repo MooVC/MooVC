@@ -139,7 +139,7 @@ In `Orders.Generator/Orders.Generator.csproj`, the `IncludeGeneratorDependencies
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.4.0"
                       PrivateAssets="all" ExcludeAssets="runtime" />
-    <PackageReference Include="MooVC.Syntax.CSharp" Version="11.0.1" PrivateAssets="all" />
+    <PackageReference Include="MooVC.Syntax.CSharp" Version="11.0.2" PrivateAssets="all" />
   </ItemGroup>
   <Target Name="IncludeGeneratorDependencies"
           BeforeTargets="GetTargetPathWithTargetPlatformMoniker"

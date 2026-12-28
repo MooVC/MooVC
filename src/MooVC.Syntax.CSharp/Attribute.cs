@@ -1,5 +1,6 @@
 namespace MooVC.Syntax.CSharp
 {
+    using System;
     using System.Collections;
     using System.Collections.Generic;
     using System.Collections.Immutable;
@@ -167,7 +168,7 @@ namespace MooVC.Syntax.CSharp
                     .Append(':');
             }
 
-            string name = Name.ToSnippet(options);
+            string name = GetName(options);
 
             value = value.Append(name);
 
@@ -232,6 +233,24 @@ namespace MooVC.Syntax.CSharp
                 $"{nameof(IsUnspecified)} = `{DebuggerDisplayFormatter.Format(IsUnspecified)}`, " +
                 $"{nameof(Name)} = `{DebuggerDisplayFormatter.Format(Name)}`, " +
                 $"{nameof(Target)} = `{DebuggerDisplayFormatter.Format(Target)}` }}";
+        }
+
+        private string GetName(Qualification.Options options)
+        {
+            const string Suffix = nameof(Attribute);
+            Symbol symbol = Name;
+            Qualification name = symbol.Name;
+            string moniker = name.Moniker;
+
+            if ((name.Qualifier.IsUnqualified || options.Format.IsMinimum)
+                && moniker.Length > Suffix.Length
+                && moniker.EndsWith(Suffix, StringComparison.Ordinal))
+            {
+                string shortened = moniker.Substring(0, moniker.Length - Suffix.Length);
+                symbol = symbol.Named(name.KnownAs(shortened));
+            }
+
+            return symbol.ToSnippet(options);
         }
     }
 }

@@ -312,13 +312,6 @@ namespace MooVC.Syntax.CSharp
         {
             if (Qualifier.IsUnqualified || options.Format == Options.Formats.Minimum)
             {
-                const int SuffixLength = 9;
-
-                if (signature.Length > SuffixLength && signature.EndsWith(nameof(Attribute), StringComparison.Ordinal))
-                {
-                    signature = signature.Substring(0, signature.Length - SuffixLength);
-                }
-
                 return signature;
             }
 

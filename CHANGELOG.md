@@ -4,6 +4,12 @@ We recorded all notable changes to [MooVC](https://github.com/MooVC/MooVC) in th
 We used the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format
 and followed [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+# [11.0.2] - 2026-12-28
+
+## Fixed
+
+- Preserved the `Attribute` suffix in C# type references, including generic type arguments. Only attribute usages can use the short form.
+
 # [11.0.1] - 2026-12-28
 
 ## Fixed
