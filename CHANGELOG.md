@@ -4,6 +4,13 @@ We recorded all notable changes to [MooVC](https://github.com/MooVC/MooVC) in th
 We used the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format
 and followed [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+# [Unreleased]
+
+## Changed
+
+- Updated [Fluentify](https://github.com/MooVC/Fluentify) to `4.0.0`, [Monify](https://github.com/MooVC/Monify) to `2.0.0`, and [Valuify](https://github.com/MooVC/Valuify) to `2.0.0`.
+- Updated the [Graphify](https://github.com/MooVC/Graphify) dependency in `MooVC.Modelling` to `2.0.0`.
+
 # [11.0.3] - 2026-12-28
 
 ## Added
