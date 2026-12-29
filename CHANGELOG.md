@@ -6,9 +6,11 @@ and followed [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 # [Unreleased]
 
+# [11.1.0] - 2026-12-29
+
 ## Changed
 
-- Updated [Fluentify](https://github.com/MooVC/Fluentify) to `4.0.0`, [Monify](https://github.com/MooVC/Monify) to `2.0.0`, and [Valuify](https://github.com/MooVC/Valuify) to `2.0.0`.
+- Updated [Fluentify](https://github.com/MooVC/Fluentify) to `4.1.0`, [Monify](https://github.com/MooVC/Monify) to `2.0.0`, and [Valuify](https://github.com/MooVC/Valuify) to `2.0.0`.
 - Updated the [Graphify](https://github.com/MooVC/Graphify) dependency in `MooVC.Modelling` to `2.0.0`.
 
 # [11.0.3] - 2026-12-28
