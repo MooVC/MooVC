@@ -6,7 +6,9 @@ and followed [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 # [Unreleased]
 
-# [11.0.4] - 2026-12-30
+# [11.1.1] - 2026-12-30
+
+This patch supersedes the incorrectly numbered 11.0.4 packages and retains the dependency updates from 11.1.0.
 
 ## Fixed
 
