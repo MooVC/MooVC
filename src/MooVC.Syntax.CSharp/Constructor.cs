@@ -204,7 +204,8 @@ namespace MooVC.Syntax.CSharp
 
             var attributes = Attributes.ToSnippet(options);
             string extensibility = Extensibility;
-            var parameters = Parameters.ToSnippet(Parameter.Options.Camel);
+            Parameter.Options parameterOptions = Parameter.Options.Camel.WithQualifications(options.Qualifications);
+            var parameters = Parameters.ToSnippet(parameterOptions);
             string scope = Scope;
             string signature = Separator.Combine(scope, extensibility, $"{name}({parameters})");
 

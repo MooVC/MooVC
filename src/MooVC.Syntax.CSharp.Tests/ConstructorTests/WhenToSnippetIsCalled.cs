@@ -2,6 +2,7 @@
 
 using MooVC.Syntax.CSharp.ParameterTests;
 using static MooVC.Syntax.CSharp.Constructor_Resources;
+using ClrType = System.Type;
 
 public sealed class WhenToSnippetIsCalled
 {
@@ -123,6 +124,61 @@ public sealed class WhenToSnippetIsCalled
         string expected = original.ToSnippet(Type.Options.Default, type);
 
         _ = await Assert.That(result).IsEqualTo(expected);
+    }
+
+    [Test]
+    public async Task GivenGlobalQualificationThenADelegatingConstructorQualifiesTheDeclaringType()
+    {
+        // Arrange
+        Constructor subject = ConstructorTestsData.Create(
+            parameters:
+            [
+                ParameterTestsData.Create(name: "Name", type: typeof(string)),
+                ParameterTestsData.Create(name: "DeclaringType", type: typeof(ClrType)),
+            ])
+            .WithInitializer(Constructor.Initializers.This)
+            .WithArguments("name");
+        Type type = ConstructorTestsData.CreateType();
+        Type.Options options = Type.Options.Default
+            .WithQualifications(qualifications => qualifications.WithFormat(Qualification.Options.Formats.Global));
+
+        // Act
+        string result = subject.ToSnippet(options, type);
+
+        // Assert
+        const string Expected = """
+            public Widget(string name, global::System.Type declaringType)
+                : this(name)
+            {
+                Initialize();
+            }
+            """;
+
+        _ = await Assert.That(result).IsEqualTo(Expected);
+    }
+
+    [Test]
+    public async Task GivenFullQualificationThenGenericArgumentsAndArrayTypesAreQualified()
+    {
+        // Arrange
+        Parameter parameter = ParameterTestsData.Create(name: "SupportedVersions", type: typeof(List<Version>[]));
+        Constructor subject = ConstructorTestsData.Create(parameters: [parameter]);
+        Type type = ConstructorTestsData.CreateType();
+        Type.Options options = Type.Options.Default
+            .WithQualifications(qualifications => qualifications.WithFormat(Qualification.Options.Formats.Full));
+
+        // Act
+        string result = subject.ToSnippet(options, type);
+
+        // Assert
+        const string Expected = """
+            public Widget(System.Collections.Generic.List<System.Version>[] supportedVersions)
+            {
+                Initialize();
+            }
+            """;
+
+        _ = await Assert.That(result).IsEqualTo(Expected);
     }
 
     [Test]

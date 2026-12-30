@@ -6,6 +6,12 @@ and followed [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 # [Unreleased]
 
+# [11.0.4] - 2026-12-30
+
+## Fixed
+
+- Constructor parameters in `MooVC.Syntax.CSharp` now follow the enclosing type's qualification settings. Full and global names are preserved for parameter types and nested generic arguments.
+
 # [11.1.0] - 2026-12-29
 
 ## Changed
